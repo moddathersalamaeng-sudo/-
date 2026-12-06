@@ -210,7 +210,7 @@ try:
                [at3['score'], exp, at3['pending_review']])
         go(page, f'/assessments/{PA["slug"]}'); page.locator('details.prev > summary').click(); page.wait_for_selector('.prev [data-human-reviewed]')
         ptxt = page.inner_text('.prev')
-        record('the result shows the reviewer\'s name, levels and feedback; the self-review form is read-only now', 'Reviewer One' in ptxt and 'عمل جيد' in ptxt and page.locator('.prev .rv19-self input:not([disabled])').count() == 0, ptxt[:120])
+        record('the result shows the reviewer\'s name, levels and feedback; the self-review form is read-only now; no stray "null" text', 'Reviewer One' in ptxt and 'null' not in page.inner_text('main') and 'عمل جيد' in ptxt and page.locator('.prev .rv19-self input:not([disabled])').count() == 0, ptxt[:120])
         page.screenshot(path=str(EVID / 'p19-reviewed-ar.png'), full_page=True)
         # limits
         lid = USERS['tok-learner']['id']

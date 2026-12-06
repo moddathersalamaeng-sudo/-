@@ -99,7 +99,7 @@ export function practicalReviewBlock(ctx, { assessment, questions, attempt, cont
 function renderHumanResult(ctx, box, attempt, manual, rubricOf) {
   const { t, i18n } = ctx; const hr = attempt.human_review;
   box.dataset.state = 'completed';
-  box.append(h('p', { class: 'oksum' }, t('rv19.reviewedBy', { name: hr.reviewer_name || t('rv19.aReviewer'), date: hr.completed_at ? i18n.date(hr.completed_at) : '', ref: hr.reference })),
+  box.append(...[h('p', { class: 'oksum' }, t('rv19.reviewedBy', { name: hr.reviewer_name || t('rv19.aReviewer'), date: hr.completed_at ? i18n.date(hr.completed_at) : '', ref: hr.reference })),
     ...manual.map(q => {
       const r = hr.items?.[q.id] || {}; const rubric = rubricOf(q);
       return h('div', { class: 'rv19-hres', dataset: { question: q.id } },
@@ -107,12 +107,12 @@ function renderHumanResult(ctx, box, attempt, manual, rubricOf) {
         h('ul', { class: 'plain' }, rubric.map(c => h('li', null, L(ctx, c.criterion), ': ', r.picks?.[c.id] ? Badge({ label: t('rv19.level.' + r.picks[c.id]), tone: levelTone[r.picks[c.id]] }) : '—'))),
         r.feedback ? h('blockquote', { class: 'rv19-fb', dir: 'auto' }, r.feedback) : null);
     }),
-    hr.overall ? h('div', null, h('p', { class: 'eyebrow' }, t('rv19.overall')), h('blockquote', { class: 'rv19-fb', dir: 'auto' }, hr.overall)) : null);
+    hr.overall ? h('div', null, h('p', { class: 'eyebrow' }, t('rv19.overall')), h('blockquote', { class: 'rv19-fb', dir: 'auto' }, hr.overall)) : null].filter(Boolean));
 }
 
 async function renderRequest(ctx, box, { assessment, questions, attempt, rubricOf, complete, onApplied }) {
   const { t, i18n } = ctx; const api = cloudApi(ctx);
-  const set = (state, ...kids) => { box.dataset.state = state; box.replaceChildren(box.firstChild, ...kids); };
+  const set = (state, ...kids) => { box.dataset.state = state; box.replaceChildren(box.firstChild, ...kids.filter(Boolean)); };
   if (!(await api.available())) return set('off', h('p', { class: 'note' }, t('rv19.off')));
   const user = await api.user();
   if (!user) return set('signed-out', h('p', null, t('rv19.signInLede')), signInForm(ctx, api, () => renderRequest(ctx, box, { assessment, questions, attempt, rubricOf, complete, onApplied })));
@@ -192,7 +192,7 @@ export function signInForm(ctx, api, onDone) {
 export function myRequestsPanel(ctx) {
   const { t, i18n } = ctx; const api = cloudApi(ctx);
   const root = h('section', { class: 'rv19-mine', 'aria-labelledby': 'rv19-mine-h' }, h('h2', { id: 'rv19-mine-h' }, t('rv19.myRequests')), h('p', { class: 'note' }, t('rv19.loading')));
-  const body = (...k) => root.replaceChildren(root.firstChild, ...k);
+  const body = (...k) => root.replaceChildren(root.firstChild, ...k.filter(Boolean));
   const load = async () => {
     if (!(await api.available())) return body(h('p', { class: 'note' }, t('rv19.off')));
     if (!(await api.user())) return body(h('p', null, t('rv19.mineSignIn')), signInForm(ctx, api, load));
@@ -226,7 +226,7 @@ export function reviewQueueView(ctx) {
     pageHead(ctx, { eyebrow: t('rv19.q.eyebrow'), title: t('rv19.q.title'), lede: t('rv19.q.lede') }));
   const main = h('div', { class: 'stack' }, h('p', { class: 'note' }, t('rv19.loading')));
   root.append(main);
-  const show = (...k) => main.replaceChildren(...k);
+  const show = (...k) => main.replaceChildren(...k.filter(Boolean));
   const load = async () => {
     if (!(await api.available())) return show(h('p', { class: 'note' }, t('rv19.off')));
     if (!(await api.user())) return show(h('p', null, t('rv19.q.signIn')), signInForm(ctx, api, load));

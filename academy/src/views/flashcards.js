@@ -81,13 +81,13 @@ function session(ctx, { queue, courses, today, onDone }) {
       card3d.querySelectorAll('input').forEach(x => { x.disabled = true; });
       card3d.querySelectorAll('[data-option]').forEach(x => { if ([].concat(q.correct_answer).includes(x.dataset.option)) x.closest('label').classList.add('is-correct'); else if (x.checked) x.closest('label').classList.add('is-wrong'); });
       back.hidden = false;
-      back.replaceChildren(
+      back.replaceChildren(...[
         h('p', { class: 'rv-verdict ' + (ok ? 'oksum' : 'errsum'), dataset: { result: ok ? 'right' : 'wrong' } }, icon(ok ? 'check' : 'close'), ' ', ok ? t('p7.asm.correct') : answer === UNKNOWN ? t('rv17.unknownBack') : t('p7.asm.incorrect')),
         f?.chosen && !ok && f.chosen.why ? h('p', null, h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.why)) : null,
         f?.correct ? h('p', null, h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), f.correct.why ? [' — ', L(ctx, f.correct.why)] : null) : null,
         q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null,
         h('p', { class: 'rv-sched' }, icon('calendar'), ' ', next.mastered ? t('rv17.nextMastered', { date: i18n.date(next.due) }) : t('rv17.nextOn', { date: i18n.date(next.due), n: i18n.number(next.box) }),
-          ' · ', h('a', { href: questionHref(q, courses), dataset: { action: 'rv-study' } }, icon('book'), ' ', t('rv17.study'))));
+          ' · ', h('a', { href: questionHref(q, courses), dataset: { action: 'rv-study' } }, icon('book'), ' ', t('rv17.study')))].filter(Boolean)); // DOM replaceChildren would print "null"
       card3d.classList.add('is-turned');
       live.textContent = ok ? t('p7.asm.correct') : t('p7.asm.incorrect');
       foot.replaceChildren(Button({ label: i + 1 < queue.length ? t('rv17.next') : t('rv17.finish'), variant: 'primary', iconName: 'chevron', attrs: { 'data-action': 'rv-next' }, onClick: () => { i++; show(); } }));

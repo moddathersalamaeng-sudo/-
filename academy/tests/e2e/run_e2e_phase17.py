@@ -78,6 +78,7 @@ try:
         record('session: empty answer blocked with a message; number keys pick options; "I don\'t know" counts as wrong; the card turns and marks the correct option',
                blocked and key_ok and v1 == 'wrong' and marked, [blocked, key_ok, v1, marked])
         page.click('[data-action=rv-next]'); c2 = answer(page, True); v2 = page.get_attribute('[data-result]', 'data-result')
+        record('the back of a correct card shows no stray "null" text (fix 6 Dec 2026)', 'null' not in page.inner_text('.rv-back'), page.inner_text('.rv-back')[:160])
         page.locator('.rv-session').screenshot(path=str(EVID / 'p17-card-right-ar.png'))
         page.click('[data-action=rv-next]'); c3 = answer(page, False)
         page.locator('.rv-session').screenshot(path=str(EVID / 'p17-card-wrong-ar.png'))
