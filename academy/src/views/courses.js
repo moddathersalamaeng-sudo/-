@@ -540,7 +540,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   const blockEls = l.source
     ? (srcItem ? guideItemBody(ctx, srcGuide, srcItem, { compact: true }) : [h('p', { class: 'banner banner-warn', role: 'note' }, t('gd.sourceMissing'))])
     : blocks.map(b => h('section', { class: ['lblock', 'lblock-' + b.type], dataset: { block: b.type } },
-      h('h2', null, t('p7.block.' + (LESSON_BLOCKS.includes(b.type) ? b.type : 'other'))), h('p', null, L(ctx, b.text))));
+      h('h2', null, t('p7.block.' + (LESSON_BLOCKS.includes(b.type) ? b.type : 'other'))), ...String(L(ctx, b.text)).split(/\n{2,}/).map(x => h('p', null, x))));
   /* Explanatory figures (Phase 9): placed after the first block, numbered within the lesson. */
   const lfigs = lessonFigures(l, c, content.figures, content.lessonFigures);
   if (lfigs.length) {

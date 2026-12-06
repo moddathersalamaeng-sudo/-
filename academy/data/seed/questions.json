@@ -99105,6 +99105,2886 @@
         "approval_basis": "owner_approval_after_ai_prereview",
         "approved_hash": "7d964365d113e32172f62f53a667c5c46bcef01283880f8c9e4e23d6ede4f604"
       }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L05",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما الفرق بين برنامج التدقيق وخطة التدقيق؟",
+        "en": "What is the difference between the audit programme and an audit plan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لا فرق؛ مسميان لشيء واحد",
+            "en": "None; two names for the same thing"
+          },
+          "why": {
+            "ar": "هما مستويان مختلفان.",
+            "en": "They are different levels."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "البرنامج يحدد ماذا يُدقق ومتى عبر السنة، والخطة تخص تدقيقًا واحدًا بأهدافه ونطاقه ومعاييره",
+            "en": "The programme decides what is audited and when over the year; the plan covers one audit's objectives, scope and criteria"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الخطة سنوية والبرنامج يومي",
+            "en": "The plan is yearly and the programme daily"
+          },
+          "why": {
+            "ar": "العكس هو الصحيح.",
+            "en": "It is the other way round."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "البرنامج للمدققين الخارجيين فقط",
+            "en": "The programme is only for external auditors"
+          },
+          "why": {
+            "ar": "للتدقيق الداخلي برنامج أيضًا.",
+            "en": "Internal audit has a programme too."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "البرنامج يوزع التدقيقات حسب الأهمية والنتائج والتغييرات؛ والخطة تفصّل تدقيقًا واحدًا.",
+        "en": "The programme spreads audits by importance, results and change; the plan details one audit."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "7304f87a96d2f57962c78e2a2c29156055b1c2841effd945da68f454edf29716"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L06",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما أقوى دليل موضوعي؟",
+        "en": "Which is the strongest objective evidence?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "إفادة المدير وحدها",
+            "en": "The manager's statement alone"
+          },
+          "why": {
+            "ar": "مصدر واحد غير مؤكد.",
+            "en": "One unconfirmed source."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "انطباع المدقق العام",
+            "en": "The auditor's general impression"
+          },
+          "why": {
+            "ar": "ليس دليلًا قابلًا للتحقق.",
+            "en": "Not verifiable."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تقاطع ما قيل وما شوهد وما سُجل",
+            "en": "Where what was said, seen and recorded agree"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "وجود الإجراء المكتوب",
+            "en": "That a written procedure exists"
+          },
+          "why": {
+            "ar": "يثبت التوثيق لا التطبيق.",
+            "en": "Shows documentation, not practice."
+          }
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": {
+        "ar": "الدليل الأقوى تؤكده مصادر مستقلة متعددة.",
+        "en": "The strongest evidence is confirmed by several independent sources."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "7f07ce86ca20b2aa8ae77c7144a60b9a65f80b133a021be2fbf732ebe8b1a3e9"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L07",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "easy",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "أي سؤال هو الأفضل في مقابلة تدقيق؟",
+        "en": "Which question is best in an audit interview?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أنتم تفحصون كل دفعة، أليس كذلك؟",
+            "en": "You test every batch, don't you?"
+          },
+          "why": {
+            "ar": "سؤال موحٍ.",
+            "en": "A leading question."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "هل لديكم إجراء للفحص؟",
+            "en": "Do you have an inspection procedure?"
+          },
+          "why": {
+            "ar": "مغلق ويثبت التوثيق فقط.",
+            "en": "Closed; shows documentation only."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أرني آخر دفعة فُحصت وكيف قررتم الإفراج عنها",
+            "en": "Show me the last batch inspected and how you decided to release it"
+          },
+          "why": {
+            "ar": "صحيح: مفتوح ويطلب دليلًا.",
+            "en": "Correct: open and evidence-seeking."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "هل أنت راضٍ عن نظام الجودة؟",
+            "en": "Are you happy with the QMS?"
+          },
+          "why": {
+            "ar": "يطلب رأيًا لا دليلًا.",
+            "en": "Asks for an opinion."
+          }
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": {
+        "ar": "الأسئلة المفتوحة التي تطلب الدليل تكشف الممارسة الفعلية.",
+        "en": "Open, evidence-seeking questions reveal actual practice."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "2374f509e21e365ecdfb06ed3e5a7bf4063a7c30feb7b4271274bfa47d12ac07"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L08",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "وجدت تعليمات عمل بإصدار قديم معلقة في موقع العمل. في أي مجال تقع الملاحظة؟",
+        "en": "You find an obsolete revision of a work instruction posted at the workplace. Which area is the finding in?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "ضبط المعلومات الموثقة",
+            "en": "Control of documented information"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "رضا العملاء",
+            "en": "Customer satisfaction"
+          },
+          "why": {
+            "ar": "ليس المجال المباشر.",
+            "en": "Not the direct area."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "مراجعة الإدارة",
+            "en": "Management review"
+          },
+          "why": {
+            "ar": "غير مرتبط مباشرة.",
+            "en": "Not directly related."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "الاتصال الخارجي",
+            "en": "External communication"
+          },
+          "why": {
+            "ar": "غير مرتبط.",
+            "en": "Not related."
+          }
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": {
+        "ar": "الإصدار الخاطئ في موقع الاستخدام خلل في ضبط المعلومات الموثقة.",
+        "en": "A wrong revision at the point of use is a document-control failure."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "4faf6bc26a12e180ad5ec393faf09267b89f38acb601b8d8728ec95f550944c4"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L09",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما الأجزاء الثلاثة لعدم المطابقة الجيدة؟",
+        "en": "What are the three parts of a good nonconformity?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "المشكلة والسبب والحل",
+            "en": "Problem, cause and solution"
+          },
+          "why": {
+            "ar": "الحل ليس من مهمة المدقق.",
+            "en": "The solution is not the auditor's job."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "المتطلب والدليل والفجوة",
+            "en": "Requirement, evidence and gap"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "اسم الموظف والخطأ والعقوبة",
+            "en": "Employee name, error and penalty"
+          },
+          "why": {
+            "ar": "لوم للأشخاص.",
+            "en": "Blames people."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "البند والرأي والتوصية",
+            "en": "Clause, opinion and recommendation"
+          },
+          "why": {
+            "ar": "الرأي ليس دليلًا.",
+            "en": "Opinion is not evidence."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "المتطلب + الدليل المحدد + الفجوة تجعل الملاحظة قابلة للتحقق.",
+        "en": "Requirement + specific evidence + gap make a finding verifiable."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "0f7fd8053d03df9fb145d44b41ac6faa2ee5f4be53399136a9b060a34ce88723"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-L10",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "متى تُغلق ملاحظة عدم المطابقة؟",
+        "en": "When is a nonconformity closed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "عند توقيع خطة الإجراء",
+            "en": "When the action plan is signed"
+          },
+          "why": {
+            "ar": "مبكر جدًا.",
+            "en": "Too early."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "عند تنفيذ الإجراء",
+            "en": "When the action is implemented"
+          },
+          "why": {
+            "ar": "التنفيذ لا يثبت الفعالية.",
+            "en": "Implementation does not prove effectiveness."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "بعد التحقق من أن الإجراء منع التكرار",
+            "en": "After verifying the action prevented recurrence"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "بعد مرور 30 يومًا",
+            "en": "After 30 days"
+          },
+          "why": {
+            "ar": "الزمن وحده لا يكفي.",
+            "en": "Time alone is not enough."
+          }
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": {
+        "ar": "الإغلاق يعتمد على دليل الفعالية لا على الورق.",
+        "en": "Closure depends on effectiveness evidence, not paperwork."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "1df15cc47b1b7e16b90bf7f1e10141b043cfdf4dafdcbc5e550a2a912a7cae9a"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B01",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "لديك يوم واحد لتدقيق مصنع فيه 12 عملية. ثلاث منها تغيرت هذا العام وواحدة عليها شكاوى. ما الخطة الأنسب؟",
+        "en": "You have one day to audit a plant with 12 processes. Three changed this year and one has complaints. What is the best plan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "ساعة متساوية لكل عملية",
+            "en": "Equal time for each process"
+          },
+          "why": {
+            "ar": "يتجاهل المخاطر.",
+            "en": "Ignores risk."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تركيز معظم الوقت على العمليات المتغيرة والتي عليها شكاوى مع مرور سريع على الباقي",
+            "en": "Most time on the changed and complained-about processes, a short look at the rest"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تدقيق العمليات التي لم تُدقق منذ مدة فقط",
+            "en": "Only the processes not audited for a while"
+          },
+          "why": {
+            "ar": "معيار واحد ناقص.",
+            "en": "One criterion is not enough."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "ترك القرار للمدقَّق",
+            "en": "Let the auditee decide"
+          },
+          "why": {
+            "ar": "يفقد التدقيق استقلاليته.",
+            "en": "Loses independence."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "يُوزع الوقت حسب المخاطر والتغيير ونتائج الأداء.",
+        "en": "Time follows risk, change and performance results."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "f21a14adda361e617c97d19cc1ff7d3b5419b3e3b5ef0d16fef12d34573c435d"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B02",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "طُلب منك تدقيق عملية كنت مسؤولًا عنها حتى الشهر الماضي. ما التصرف الصحيح؟",
+        "en": "You are asked to audit a process you were responsible for until last month. What should you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تقبل لأنك تعرف العملية جيدًا",
+            "en": "Accept because you know it well"
+          },
+          "why": {
+            "ar": "يخل بالاستقلالية.",
+            "en": "Breaks independence."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تعتذر وتقترح مدققًا مستقلًا، ويمكنك أن تكون مرجعًا فنيًا عند الحاجة",
+            "en": "Decline, propose an independent auditor, and act as a technical resource if needed"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تقبل بشرط ألا تكتب ملاحظات رئيسية",
+            "en": "Accept but write no major findings"
+          },
+          "why": {
+            "ar": "يشوه النتائج.",
+            "en": "Distorts results."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تدقق وتطلب من مديرك مراجعة التقرير",
+            "en": "Audit and ask your manager to check the report"
+          },
+          "why": {
+            "ar": "لا يعالج تعارض المصالح.",
+            "en": "Does not fix the conflict."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "لا يدقق المدقق عمله الشخصي؛ الاستقلالية شرط للموضوعية.",
+        "en": "Auditors do not audit their own work; independence underpins objectivity."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "cc76da0237270f5a20e1e40da87790e92b45e0249208d25cec1ab497fbfce337"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B03",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "easy",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "أي مما يلي يُعد من معايير التدقيق؟",
+        "en": "Which of these is an audit criterion?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "رأي المدقق في أفضل الممارسات",
+            "en": "The auditor's view of best practice"
+          },
+          "why": {
+            "ar": "ليس معيارًا متفقًا عليه.",
+            "en": "Not an agreed criterion."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "متطلبات العميل التعاقدية",
+            "en": "The customer's contractual requirements"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "عدد الموظفين في القسم",
+            "en": "Headcount in the department"
+          },
+          "why": {
+            "ar": "معلومة لا معيار.",
+            "en": "Information, not a criterion."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "نتيجة التدقيق السابق",
+            "en": "The previous audit result"
+          },
+          "why": {
+            "ar": "مدخل للتخطيط لا معيار.",
+            "en": "A planning input, not a criterion."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "المعايير: المواصفة، وإجراءات المنظمة، ومتطلبات العملاء والقوانين.",
+        "en": "Criteria: the standard, own procedures, customer and legal requirements."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "7da1bf13fb43874a47568d7919d23f809ec0dec47b233a076e5695cd468cee26"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B04",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "أي مدخل يجب أن يغير خطة التدقيق القادم أكثر من غيره؟",
+        "en": "Which input should change the next audit plan the most?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تحديث شعار الشركة",
+            "en": "A new company logo"
+          },
+          "why": {
+            "ar": "لا أثر على الجودة.",
+            "en": "No quality effect."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "مورد مواد رئيسي جديد مع ارتفاع المرتجعات",
+            "en": "A new key material supplier with rising returns"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "انتقال قسم الموارد البشرية لمبنى آخر",
+            "en": "HR moving to another building"
+          },
+          "why": {
+            "ar": "أثر محدود.",
+            "en": "Limited effect."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "نتيجة تدقيق سابق نظيفة في الأرشفة",
+            "en": "A clean previous result in filing"
+          },
+          "why": {
+            "ar": "يقلل الأولوية لا يزيدها.",
+            "en": "Lowers priority."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "التغيير المرتبط بمؤشر تراجع يرفع المخاطر على العميل.",
+        "en": "A change linked to a falling indicator raises customer risk."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "d8b7648471ca3af5cc7c1c57b89e87fbf06540d045405cb3b7b2af741bf2bf99"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B05",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "لماذا يجب كتابة نطاق التدقيق بدقة؟",
+        "en": "Why must the audit scope be written precisely?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لزيادة طول التقرير",
+            "en": "To lengthen the report"
+          },
+          "why": {
+            "ar": "ليس الغرض.",
+            "en": "Not the purpose."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "ليعرف الجميع ما هو مشمول وما ليس مشمولًا وتُتجنب الخلافات",
+            "en": "So everyone knows what is and is not covered and disputes are avoided"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لأن المواصفة تشترط عدد صفحات",
+            "en": "Because the standard sets a page count"
+          },
+          "why": {
+            "ar": "لا يوجد شرط كهذا.",
+            "en": "No such rule."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لتقليل عدد الملاحظات",
+            "en": "To reduce findings"
+          },
+          "why": {
+            "ar": "ليس الغرض.",
+            "en": "Not the purpose."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "النطاق الواضح (مواقع، عمليات، فترة) يحدد حدود الحكم.",
+        "en": "A clear scope (sites, processes, period) sets the limits of the judgement."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "6307d812ce3d517b08cf017cb881a9d68547b64308fba30d08d84b6e9829cf50"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B06",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "اقترح المدقَّق طلبًا \"نموذجيًا\" لتتبعه. ماذا تفعل؟",
+        "en": "The auditee suggests a \"typical\" order to trace. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تتبعه وحده لتوفير الوقت",
+            "en": "Trace it alone to save time"
+          },
+          "why": {
+            "ar": "عينة منحازة.",
+            "en": "A biased sample."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تختار طلبًا أو أكثر بنفسك من السجل، ويمكن إضافة المقترح",
+            "en": "Pick one or more yourself from the register; the suggested one can be added"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "ترفض أي تتبع",
+            "en": "Refuse to trace anything"
+          },
+          "why": {
+            "ar": "يضيع أقوى أداة.",
+            "en": "Loses the strongest tool."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تطلب أقدم طلب في الأرشيف",
+            "en": "Ask for the oldest order in the archive"
+          },
+          "why": {
+            "ar": "غير ممثل للوضع الحالي.",
+            "en": "Not representative now."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "المدقق يختار العينة ليضمن تمثيلها.",
+        "en": "The auditor chooses the sample to keep it representative."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "3eab7d040305be84b525360373cdc3775b65a52346f844f2c51fc46a00afae53"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B07",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-02",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "في التتبع وجدت أن تعديل العميل موجود في نظام المبيعات ولم يصل إلى بطاقة التشغيل. أين الخلل؟",
+        "en": "On a trail, the customer's change is in the sales system but never reached the job card. Where is the gap?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "في مهارة العامل",
+            "en": "In the operator's skill"
+          },
+          "why": {
+            "ar": "العامل نفذ ما وصله.",
+            "en": "The operator did what he received."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "في التواصل وضبط التغييرات بين العمليات",
+            "en": "In communication and control of changes between processes"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "في المعايرة",
+            "en": "In calibration"
+          },
+          "why": {
+            "ar": "غير مرتبط.",
+            "en": "Not related."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا يوجد خلل لأن التغيير مسجل",
+            "en": "There is no gap because the change is recorded"
+          },
+          "why": {
+            "ar": "لم يصل لمن يحتاجه.",
+            "en": "It did not reach those who need it."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الثغرات غالبًا في نقاط التسليم بين العمليات.",
+        "en": "Gaps often sit at the handovers between processes."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "3321f7746b88b61c024dd7e5ebfc0f8d4d0587c1f06207831d6c4bcba2e1e2f3"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B08",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "وجدت خللًا في 2 من 10 سجلات. ما الخطوة التالية الأنسب قبل الحكم؟",
+        "en": "You find a gap in 2 of 10 records. What is the best next step before judging?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "إصدار ملاحظة رئيسية فورًا",
+            "en": "Raise a major finding at once"
+          },
+          "why": {
+            "ar": "حكم متسرع.",
+            "en": "Hasty."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "توسيع العينة لمعرفة هل هو نمط أم حالة فردية",
+            "en": "Enlarge the sample to see if it is a pattern or isolated"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تجاهل الخلل لأنه 20% فقط",
+            "en": "Ignore it, it is only 20%"
+          },
+          "why": {
+            "ar": "تجاهل لدليل.",
+            "en": "Ignores evidence."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "سؤال المدير إن كان يوافق",
+            "en": "Ask the manager if he agrees"
+          },
+          "why": {
+            "ar": "الدليل لا يحتاج موافقة.",
+            "en": "Evidence needs no consent."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "توسيع العينة يحدد حجم المشكلة وتصنيفها.",
+        "en": "Enlarging the sample sizes the problem and its grade."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "c4bbadfed7a6ab36c794f5eb04741ef3b9509b3faa6ac9a418d720ceec4cef15"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B09",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "قال العامل إنه يعرف طريقة المعايرة ولم تجد أي سجل معايرة للجهاز. ما الدليل الذي لديك؟",
+        "en": "An operator explains calibration but there is no calibration record for his gauge. What evidence do you have?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أن الجهاز معاير لأن العامل يعرف",
+            "en": "That the gauge is calibrated because he knows how"
+          },
+          "why": {
+            "ar": "المعرفة لا تثبت المعايرة.",
+            "en": "Knowledge does not prove calibration."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "غياب دليل على صلاحية الجهاز المستخدم",
+            "en": "No evidence that the gauge in use is valid"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أن العامل غير كفء",
+            "en": "That the operator is incompetent"
+          },
+          "why": {
+            "ar": "لا دليل على ذلك.",
+            "en": "No evidence for it."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا شيء يستحق التسجيل",
+            "en": "Nothing worth noting"
+          },
+          "why": {
+            "ar": "غياب السجل دليل بحد ذاته.",
+            "en": "The missing record is evidence."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الحكم يكون على الدليل المتاح: صلاحية القياس غير مثبتة.",
+        "en": "Judge on the evidence available: measurement validity is not established."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "597750734a73f840ea61857cdc554231f1ca0666bb01c734e0c0c506024ac13e"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B10",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "easy",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "أي ملاحظة تدقيق مكتوبة بشكل صحيح؟",
+        "en": "Which audit note is correctly written?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "معظم السجلات ناقصة",
+            "en": "Most records are incomplete"
+          },
+          "why": {
+            "ar": "غير محدد.",
+            "en": "Not specific."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "السجلات 114 و118 و121 بلا توقيع المراجع (أسبوع 42)",
+            "en": "Records 114, 118 and 121 lack the reviewer's signature (week 42)"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الموظفون مهملون",
+            "en": "Staff are careless"
+          },
+          "why": {
+            "ar": "رأي ولوم.",
+            "en": "Opinion and blame."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "يبدو أن هناك مشكلة في التوثيق",
+            "en": "There seems to be a documentation problem"
+          },
+          "why": {
+            "ar": "انطباع.",
+            "en": "An impression."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الملاحظة الجيدة محددة بأرقام وتواريخ.",
+        "en": "A good note is specific, with numbers and dates."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "ecc8b227ddb6c53bf58129b5f553ed9115bb5ab92b6a788dd448d9b44896c9b8"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B11",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "المدير يجيب عن كل سؤال توجهه للموظف. ما التصرف الأنسب؟",
+        "en": "The manager answers every question you ask the employee. What is the best response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تتوقف عن المقابلة",
+            "en": "Stop the interview"
+          },
+          "why": {
+            "ar": "لا يحل المشكلة.",
+            "en": "Does not solve it."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تشكر المدير بلطف وتطلب سماع الموظف لأنه من يؤدي العمل، ويمكن للمدير الإضافة بعده",
+            "en": "Thank the manager politely and ask to hear from the employee who does the work; the manager can add afterwards"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تكتب ملاحظة على المدير",
+            "en": "Write a finding against the manager"
+          },
+          "why": {
+            "ar": "ليس عدم مطابقة.",
+            "en": "Not a nonconformity."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تكتفي بإجابات المدير",
+            "en": "Accept the manager's answers"
+          },
+          "why": {
+            "ar": "تفقد الدليل من مصدره.",
+            "en": "Loses first-hand evidence."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "المقابلة مع من يؤدي العمل تكشف الممارسة الفعلية.",
+        "en": "Interviewing the person who does the work reveals actual practice."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "8231898afe62f37a77ada2449fe69da100aaf0693b46aa17281db1e602e43fce"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B12",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "easy",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "لماذا تُتجنب الأسئلة الموحية؟",
+        "en": "Why avoid leading questions?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لأنها طويلة",
+            "en": "Because they are long"
+          },
+          "why": {
+            "ar": "ليس السبب.",
+            "en": "Not the reason."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "لأنها تدفع إلى الإجابة المتوقعة بدل الواقع",
+            "en": "Because they push the expected answer instead of reality"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لأن المواصفة تمنعها",
+            "en": "Because the standard forbids them"
+          },
+          "why": {
+            "ar": "لا يوجد نص كهذا.",
+            "en": "No such text."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لأنها تزعج المدقَّق",
+            "en": "Because they annoy the auditee"
+          },
+          "why": {
+            "ar": "ليس السبب الأساسي.",
+            "en": "Not the main reason."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "السؤال الموحي يقلل موضوعية الدليل.",
+        "en": "A leading question weakens the evidence."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "60df182a6aeeed22a740750a1b4f78d689ac7622e035766919856974f81144bb"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B13",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "قطع مرفوضة \"تُصلّح دائمًا\" ثم تُشحن دون سجل قرار أو إعادة فحص. ما الأهم؟",
+        "en": "Rejected parts are \"always repaired\" and shipped with no decision record or re-inspection. What matters most?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أن الإصلاح يتم بسرعة",
+            "en": "That repairs are fast"
+          },
+          "why": {
+            "ar": "ليس الخطر.",
+            "en": "Not the risk."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "غياب ضبط المخرجات غير المطابقة والتحقق بعد الإصلاح",
+            "en": "No control of nonconforming outputs or verification after repair"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نقص في عدد العاملين",
+            "en": "Too few staff"
+          },
+          "why": {
+            "ar": "استنتاج بلا دليل.",
+            "en": "Unsupported."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا مشكلة طالما العميل لم يشتكِ",
+            "en": "No problem while the customer is not complaining"
+          },
+          "why": {
+            "ar": "الخطر قائم.",
+            "en": "The risk remains."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "المنتج المُصلح يجب أن يُتحقق من مطابقته قبل الإفراج.",
+        "en": "A repaired product must be verified before release."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "0e54175a38dae168f8d84ce25e015d387075daa4a618dfa9a475c2f45345e9e3"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B14",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "أين تتحقق من أن تعليمات العمل المستخدمة هي الإصدار المعتمد؟",
+        "en": "Where do you verify that the work instruction in use is the approved revision?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "في النظام الإلكتروني فقط",
+            "en": "Only in the electronic system"
+          },
+          "why": {
+            "ar": "لا يثبت ما يُستخدم.",
+            "en": "Does not show what is used."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "في موقع العمل بمقارنة الإصدار المستخدم بالمعتمد",
+            "en": "At the workplace, comparing the revision in use with the approved one"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "في محضر مراجعة الإدارة",
+            "en": "In management review minutes"
+          },
+          "why": {
+            "ar": "غير مرتبط.",
+            "en": "Not related."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "بسؤال مدير الجودة",
+            "en": "By asking the quality manager"
+          },
+          "why": {
+            "ar": "لا يغني عن الملاحظة.",
+            "en": "No substitute for seeing it."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "نقطة الاستخدام هي حيث يظهر الخلل.",
+        "en": "The point of use is where the gap shows."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "cb679230b9d51339e3675821ee7756aa0c7f3efe9958996304801e83ce196435"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B15",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M02",
+      "competency": "LDR-01",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "الملصق يقول \"الجودة أولًا\" والعاملون يقولون إنهم أُمروا بشحن قطع فاشلة. كيف تتعامل؟",
+        "en": "The poster says \"quality first\"; operators say they were told to ship failed parts. How do you proceed?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تكتب ملاحظة فورًا بناءً على كلامهم",
+            "en": "Write a finding at once on their word"
+          },
+          "why": {
+            "ar": "يحتاج تأكيدًا.",
+            "en": "Needs corroboration."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تبحث عن سجلات الشحن والفحص والاستثناءات لتأكيد الإفادات",
+            "en": "Look for dispatch, inspection and concession records to corroborate the statements"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تتجاهل الأمر لأنه خارج النطاق",
+            "en": "Ignore it as out of scope"
+          },
+          "why": {
+            "ar": "الثقافة ضمن النطاق.",
+            "en": "Culture is in scope."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تسأل المدير العام فقط",
+            "en": "Ask only the general manager"
+          },
+          "why": {
+            "ar": "مصدر واحد.",
+            "en": "One source."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "ثقافة الجودة تُدقق بأدلة متقاطعة لا بالانطباع.",
+        "en": "Quality culture is audited with corroborated evidence, not impressions."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "eb33beadc54681dbd7b856605eafeee1122c9bd4a0d30741807044368a830f52"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B16",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M02",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "كيف تتحقق من فعالية التعامل مع المخاطر والفرص؟",
+        "en": "How do you verify that risks and opportunities are addressed effectively?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "وجود سجل مخاطر محدث",
+            "en": "An updated risk register exists"
+          },
+          "why": {
+            "ar": "وجود السجل لا يكفي.",
+            "en": "Existence is not enough."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تتبع بنود من السجل إلى تغيير فعلي في العملية وتقييم نتيجته",
+            "en": "Trace items from the register to an actual process change and its result"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "عدد البنود في السجل",
+            "en": "The number of items in the register"
+          },
+          "why": {
+            "ar": "الكم ليس فعالية.",
+            "en": "Quantity is not effectiveness."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "توقيع الإدارة على السجل",
+            "en": "Management signature on the register"
+          },
+          "why": {
+            "ar": "لا يثبت الأثر.",
+            "en": "Does not show effect."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الفعالية تظهر في التغيير ونتيجته.",
+        "en": "Effectiveness shows in the change and its result."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "540e97d1054ccd28c336bbebf2b314ecd92cdf0a5fab7c116cd50222e3b1d9d7"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B17",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M02",
+      "competency": "QM-03",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "لوحة المؤشرات ممتازة لكن لا يوجد أي قرار اتُخذ بسببها. ما الاستنتاج؟",
+        "en": "The KPI dashboard is impressive but no decision was ever taken because of it. What do you conclude?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "النظام فعال لأن المؤشرات تُجمع",
+            "en": "The system works because KPIs are collected"
+          },
+          "why": {
+            "ar": "الجمع ليس استخدامًا.",
+            "en": "Collecting is not using."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الحلقة تنكسر بين التحليل والقرار؛ يُتحقق من تحليل البيانات ومخرجات مراجعة الإدارة",
+            "en": "The loop breaks between analysis and decision; check data analysis and management-review outputs"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "يجب تقليل عدد المؤشرات",
+            "en": "KPIs should be reduced"
+          },
+          "why": {
+            "ar": "حل وليس استنتاجًا.",
+            "en": "A solution, not a conclusion."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا شأن للمدقق بذلك",
+            "en": "None of the auditor's business"
+          },
+          "why": {
+            "ar": "ضمن تقييم الأداء.",
+            "en": "Part of performance evaluation."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "البيانات يجب أن تُحلل وتُستخدم في القرارات.",
+        "en": "Data must be analysed and used for decisions."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "d0eb24346c09d240c894052055363809f267ef5ead9d58283191645a3889b4fe"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B18",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M02",
+      "competency": "QM-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "في عينة إجراءات تصحيحية أُغلقت 4 من 6 دون تحقق من الفعالية. ما الملاحظة؟",
+        "en": "In a CAPA sample 4 of 6 were closed without effectiveness checks. What is the finding?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "عدم تحقق من فعالية الإجراءات التصحيحية مع ذكر الأرقام",
+            "en": "Effectiveness of corrective actions not verified, citing the numbers"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الإجراءات كثيرة",
+            "en": "Too many actions"
+          },
+          "why": {
+            "ar": "ليس متطلبًا.",
+            "en": "Not a requirement."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "مسؤول الجودة مقصر",
+            "en": "The quality officer failed"
+          },
+          "why": {
+            "ar": "لوم شخص.",
+            "en": "Blames a person."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا ملاحظة لأن الإجراءات مغلقة",
+            "en": "No finding; actions are closed"
+          },
+          "why": {
+            "ar": "الإغلاق الشكلي ليس فعالية.",
+            "en": "Paper closure is not effectiveness."
+          }
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": {
+        "ar": "مراجعة فعالية الإجراء التصحيحي متطلب أساسي.",
+        "en": "Reviewing corrective-action effectiveness is a core requirement."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "552fdd2b430924657784be6e24675a7c3311e727fb0fc443d7f43e82b19124fb"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B19",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "نفس الخلل البسيط في التوقيع وُجد في أربعة أقسام. كيف تصنفه؟",
+        "en": "The same small signing lapse appears in four departments. How do you grade it?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أربع ملاحظات ثانوية منفصلة",
+            "en": "Four separate minor findings"
+          },
+          "why": {
+            "ar": "يخفي النمط.",
+            "en": "Hides the pattern."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "ملاحظة واحدة تبين النمط عبر الأقسام، ويُقيّم أثره على النظام لتحديد التصنيف",
+            "en": "One finding showing the pattern across departments, graded by its effect on the system"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "فرصة تحسين لأن كل حالة صغيرة",
+            "en": "An opportunity, each case is small"
+          },
+          "why": {
+            "ar": "يقلل من النمط.",
+            "en": "Understates the pattern."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تجاهلها",
+            "en": "Ignore it"
+          },
+          "why": {
+            "ar": "تجاهل لدليل.",
+            "en": "Ignores evidence."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "النمط المتكرر يشير إلى ضعف نظامي وقد يرفع التصنيف.",
+        "en": "A repeated pattern signals a systemic weakness and may raise the grade."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "97ecddff0f3923cd1ed24c28f2d4f37131058392df9a748220432ac67360ecb7"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B20",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "متى تكون الملاحظة رئيسية عادةً؟",
+        "en": "When is a finding usually major?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "عندما يغضب المدير",
+            "en": "When the manager is upset"
+          },
+          "why": {
+            "ar": "ليس معيارًا.",
+            "en": "Not a criterion."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "عند غياب متطلب كليًا أو تعطله في النظام أو وجود خطر مباشر على مطابقة المنتج أو العميل",
+            "en": "When a requirement is absent, has broken down system-wide, or poses a direct risk to product conformity or the customer"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "عند وجود أي خطأ إملائي",
+            "en": "For any typo"
+          },
+          "why": {
+            "ar": "مبالغة.",
+            "en": "Excessive."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "عندما تكون أول ملاحظة في التقرير",
+            "en": "When it is first in the report"
+          },
+          "why": {
+            "ar": "الترتيب ليس تصنيفًا.",
+            "en": "Order is not grade."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "التصنيف يتبع الأثر على النظام والعميل.",
+        "en": "Grading follows effect on the system and customer."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "46d7f7b97ab7abae5783340312cac35f590dbe92e1fb1a02a3b7f01c9d750519"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B21",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "أي صياغة لعدم المطابقة هي الأفضل؟",
+        "en": "Which nonconformity wording is best?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "يجب شراء برنامج معايرة",
+            "en": "Buy calibration software"
+          },
+          "why": {
+            "ar": "حل لا ملاحظة.",
+            "en": "A fix, not a finding."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الموظفون لا يهتمون بالمعايرة",
+            "en": "Staff do not care about calibration"
+          },
+          "why": {
+            "ar": "رأي.",
+            "en": "Opinion."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "3 من 12 جهازًا (G-114 وG-117 وG-120) تجاوزت تاريخ المعايرة، واستُخدم G-117 لفحص الدفعة 5532، خلافًا للإجراء PR-QC-04",
+            "en": "3 of 12 gauges (G-114, G-117, G-120) past calibration; G-117 used on batch 5532, contrary to PR-QC-04"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "المعايرة غير منضبطة",
+            "en": "Calibration is out of control"
+          },
+          "why": {
+            "ar": "غير محدد.",
+            "en": "Not specific."
+          }
+        }
+      ],
+      "correct_answer": "c",
+      "explanation": {
+        "ar": "الصياغة الجيدة تحمل المتطلب والدليل والفجوة.",
+        "en": "Good wording carries requirement, evidence and gap."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "30a1efeff30c0f75e23bb77d0f460c56a046166dfe47831bfa952d459bbf28fe"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B22",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "easy",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما فرصة التحسين؟",
+        "en": "What is an opportunity for improvement?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "عدم مطابقة مخففة",
+            "en": "A softened nonconformity"
+          },
+          "why": {
+            "ar": "ليست مخالفة.",
+            "en": "It is not a breach."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "ملاحظة لا مخالفة فيها لكنها ترفع الكفاءة أو تقلل خطرًا محتملًا",
+            "en": "A note with no breach that could raise efficiency or cut a potential risk"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "توصية ملزمة",
+            "en": "A binding recommendation"
+          },
+          "why": {
+            "ar": "ليست ملزمة.",
+            "en": "Not binding."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "شكوى عميل",
+            "en": "A customer complaint"
+          },
+          "why": {
+            "ar": "مفهوم مختلف.",
+            "en": "A different concept."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "فرصة التحسين ليست مخالفة.",
+        "en": "An opportunity is not a breach."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "48ee61d5e53e9262bc3d2151d37a0c781f88fba14b7304d202ecc901ba456885"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B23",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "يطلب المدير حذف ملاحظة لأن العميل سيقرأ التقرير. ما الرد المهني؟",
+        "en": "The manager asks you to drop a finding because the customer will read the report. What is the professional response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "تحذفها حفاظًا على العلاقة",
+            "en": "Drop it to keep the relationship"
+          },
+          "why": {
+            "ar": "يخل بالنزاهة.",
+            "en": "Breaks integrity."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تبقيها لأنها مدعومة بالدليل، وتوضح أن التقرير يعكس الأدلة، ويمكن مراجعة الصياغة لتكون محايدة",
+            "en": "Keep it because it is evidenced; explain the report reflects evidence; the wording can be made neutral"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "تحولها إلى فرصة تحسين",
+            "en": "Turn it into an opportunity"
+          },
+          "why": {
+            "ar": "تغيير تصنيف بلا مبرر.",
+            "en": "Unjustified regrade."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "تؤجل التقرير",
+            "en": "Delay the report"
+          },
+          "why": {
+            "ar": "لا يعالج المسألة.",
+            "en": "Does not resolve it."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "النزاهة والاستناد إلى الأدلة مبدآن أساسيان للتدقيق.",
+        "en": "Integrity and evidence-based approach are core audit principles."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "3fffa97089afaf09231ea8a42dae6730ce7a3e057d449d5598ff1e966e31eef6"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B24",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "خطة إجراء تصحيحي تقول \"السبب: خطأ بشري، الإجراء: تنبيه الموظف\" لمشكلة تكررت ثلاث مرات. ما تقييمك؟",
+        "en": "A corrective plan says \"cause: human error; action: warn the employee\" for a problem that recurred three times. Your view?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "مقبولة لأنها سريعة",
+            "en": "Acceptable because it is quick"
+          },
+          "why": {
+            "ar": "لا تمنع التكرار.",
+            "en": "Does not prevent recurrence."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "غير مقبولة؛ الخطأ البشري عَرَض ويجب البحث عن سبب نظامي وإجراء يمنع التكرار",
+            "en": "Not acceptable; human error is a symptom — find the system cause and an action that prevents recurrence"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "مقبولة إذا وقّع الموظف",
+            "en": "Acceptable if the employee signs"
+          },
+          "why": {
+            "ar": "التوقيع ليس فعالية.",
+            "en": "A signature is not effectiveness."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "مقبولة إذا أُضيف خصم من الراتب",
+            "en": "Acceptable with a pay deduction"
+          },
+          "why": {
+            "ar": "عقوبة لا علاج.",
+            "en": "A penalty, not a fix."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "السبب الجذري يُبحث في النظام لا في الشخص.",
+        "en": "Root cause is sought in the system, not the person."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "d4558300eb96b43f31eb01eeff1f0445af920d74f0dca5003a988ef372b2a9cd"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B25",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ماذا يتضمن تقرير التدقيق المتوازن؟",
+        "en": "What does a balanced audit report include?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "الملاحظات السلبية فقط",
+            "en": "Only negative findings"
+          },
+          "why": {
+            "ar": "غير متوازن.",
+            "en": "Unbalanced."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الأهداف والنطاق والمعايير والنتائج المصنفة ونقاط القوة والقيود",
+            "en": "Objectives, scope, criteria, graded findings, strengths and limitations"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أسماء الموظفين المقصرين",
+            "en": "Names of staff at fault"
+          },
+          "why": {
+            "ar": "لوم أشخاص.",
+            "en": "Blames people."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "توصيات شراء",
+            "en": "Purchase recommendations"
+          },
+          "why": {
+            "ar": "ليست من مهمة التقرير.",
+            "en": "Not the report's job."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "التقرير المتوازن يعرض الصورة كاملة بما فيها الممارسات الجيدة.",
+        "en": "A balanced report shows the full picture, good practice included."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "00f67e33f5b05b5b6e863442a2da72d79c5bf676ef5c96e9bc44a8648f685786"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B26",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M04",
+      "competency": "AUD-03",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما الفرق بين التصحيح والإجراء التصحيحي؟",
+        "en": "What is the difference between correction and corrective action?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لا فرق",
+            "en": "No difference"
+          },
+          "why": {
+            "ar": "مختلفان.",
+            "en": "They differ."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "التصحيح يعالج الحالة الحالية، والإجراء التصحيحي يزيل السبب لمنع التكرار",
+            "en": "Correction fixes the current case; corrective action removes the cause to prevent recurrence"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الإجراء التصحيحي يُتخذ قبل حدوث المشكلة",
+            "en": "Corrective action is taken before a problem occurs"
+          },
+          "why": {
+            "ar": "هذا وقائي.",
+            "en": "That is preventive."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "التصحيح مسؤولية المدقق",
+            "en": "Correction is the auditor's job"
+          },
+          "why": {
+            "ar": "مسؤولية المدقَّق.",
+            "en": "The auditee's job."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "التصحيح للأثر، والإجراء التصحيحي للسبب.",
+        "en": "Correction treats the effect; corrective action treats the cause."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "79a173b7a3a37a6ebdbffa1e02dc5e046b2d5c135c7de0ab8b6d7adc99586f9d"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B27",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-02",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "في تتبع طلب خدمة صيانة، أي نقطة تسليم تتحقق منها؟",
+        "en": "Tracing a maintenance service order, which handover do you check?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "من استلام البلاغ إلى جدولة الفني ثم إغلاق البلاغ بتوقيع العميل",
+            "en": "From call receipt to technician scheduling to closure signed by the customer"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "من شراء الأثاث إلى تركيبه",
+            "en": "From buying furniture to installing it"
+          },
+          "why": {
+            "ar": "خارج المسار.",
+            "en": "Off the trail."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "من تعيين المدير إلى ترقيته",
+            "en": "From hiring the manager to promoting him"
+          },
+          "why": {
+            "ar": "غير مرتبط.",
+            "en": "Not related."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "من إعداد الميزانية إلى اعتمادها",
+            "en": "From budget preparation to approval"
+          },
+          "why": {
+            "ar": "ليس مسار العميل.",
+            "en": "Not the customer trail."
+          }
+        }
+      ],
+      "correct_answer": "a",
+      "explanation": {
+        "ar": "التتبع يتبع رحلة العميل عبر العمليات.",
+        "en": "A trail follows the customer's journey across processes."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "1bfea3e0a36c6a86f97fd7507003b38f8795cded01f991976201460407ccfc19"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B28",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "AUD-02",
+      "difficulty": "hard",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "تقول المشرفة إن كل دفعة تُفحص قبل الإفراج، وتلاحظ تحميل دفعات قبل وصول نتيجة المختبر، و4 من 10 شهادات إفراج مؤرخة بعد الشحن. ما قوة الدليل؟",
+        "en": "The supervisor says every batch is tested before release; you see batches loaded before lab results, and 4 of 10 release certificates are dated after dispatch. How strong is the evidence?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "ضعيف لأنه يخالف إفادة المشرفة",
+            "en": "Weak, it contradicts the supervisor"
+          },
+          "why": {
+            "ar": "الإفادة وحدها أضعف.",
+            "en": "Her word alone is weaker."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "قوي لأن الملاحظة والسجلات تتقاطع وتدحض الإفادة",
+            "en": "Strong: observation and records agree and refute the statement"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "يحتاج موافقة المدير العام",
+            "en": "Needs the GM's agreement"
+          },
+          "why": {
+            "ar": "الدليل لا يحتاج موافقة.",
+            "en": "Evidence needs no consent."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "غير كافٍ لأن العينة 10 فقط",
+            "en": "Insufficient, only 10 samples"
+          },
+          "why": {
+            "ar": "العينة كافية ومتنوعة.",
+            "en": "The sample is adequate and varied."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "مصدران مستقلان يتفقان على خلاف الإفادة.",
+        "en": "Two independent sources agree against the statement."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "ba9ded2d0d8d6b064e39c8956d70bfe2446f3a08190f86cbdbe8b0c2a6169dbb"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B29",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M01",
+      "competency": "AUD-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "scenario",
+      "prompt": {
+        "ar": "متى يُرافق المدقق خبير فني؟",
+        "en": "When should an auditor be joined by a technical expert?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "دائمًا",
+            "en": "Always"
+          },
+          "why": {
+            "ar": "غير ضروري.",
+            "en": "Not necessary."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "عندما تتطلب العملية معرفة فنية لا يملكها المدقق لتقييم الأدلة",
+            "en": "When the process needs technical knowledge the auditor lacks to judge the evidence"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "عندما يطلب المدقَّق ذلك فقط",
+            "en": "Only when the auditee asks"
+          },
+          "why": {
+            "ar": "القرار للبرنامج.",
+            "en": "The programme decides."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "لا يُسمح بذلك في التدقيق الداخلي",
+            "en": "Not allowed in internal audit"
+          },
+          "why": {
+            "ar": "مسموح ومفيد.",
+            "en": "Allowed and useful."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الكفاءة الجماعية للفريق شرط لتدقيق موثوق.",
+        "en": "Team competence is needed for a reliable audit."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "bfbfdddccf9b007216ebb0c1acfec94ec902fee860e5713735acae4de2e436ed"
+      }
+    },
+    {
+      "id": "Q-ISO-9001-AUD-B30",
+      "category": "iso",
+      "course_id": "CRS-ISO-9001-AUD",
+      "module_id": "CRS-ISO-9001-AUD-M03",
+      "competency": "ISO-01",
+      "difficulty": "medium",
+      "type": "single_choice",
+      "format": "knowledge",
+      "prompt": {
+        "ar": "ما الذي يجب التحقق منه عند الإفراج عن المنتج؟",
+        "en": "What must be verified at product release?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أن العميل دفع",
+            "en": "That the customer has paid"
+          },
+          "why": {
+            "ar": "ليس متطلب جودة.",
+            "en": "Not a quality requirement."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "أن معايير القبول تحققت وأن من أفرج مخول وأن ذلك موثق",
+            "en": "That acceptance criteria were met, the releaser is authorised, and it is recorded"
+          },
+          "why": {
+            "ar": "صحيح.",
+            "en": "Correct."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أن المنتج مغلف بلون الشركة",
+            "en": "That the product is in company colours"
+          },
+          "why": {
+            "ar": "غير مرتبط.",
+            "en": "Not related."
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "ar": "أن المدير العام وقّع",
+            "en": "That the GM signed"
+          },
+          "why": {
+            "ar": "ليس شرطًا عامًا.",
+            "en": "Not a general rule."
+          }
+        }
+      ],
+      "correct_answer": "b",
+      "explanation": {
+        "ar": "الإفراج بعد تحقق موثق ومن شخص مخول.",
+        "en": "Release follows recorded verification by an authorised person."
+      },
+      "reference": "SRC-CIA-ISO",
+      "weight": 1,
+      "version": "1.0.0",
+      "status": "active",
+      "governance": {
+        "content_status": "published",
+        "content_source": "owner",
+        "version": "1.0.0",
+        "reviewer": "مدثر سلامه",
+        "review_date": "2026-12-06",
+        "drafted_by": "ai_draft",
+        "approval_basis": "owner_approval_after_ai_prereview",
+        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
+        "approved_hash": "72acbe3d44a9c40504804241a51a8427f4de303e01f0915cc198bc5660382899"
+      }
     }
   ]
 }
