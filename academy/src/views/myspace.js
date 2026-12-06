@@ -4,6 +4,7 @@
  * addresses redirect here). A newcomer is offered the 60-second onboarding and a first course in every tab — never an
  * empty dead end. Everything is read from and saved to this device only (cia:v1:*).
  */
+import { myRequestsPanel } from '../ui/practical-review.js';
 import { h, icon } from '../core/dom.js';
 import { Tabs, dataRegion, ProgressBar, Button, toast } from '../ui/components.js';
 import { loadLight } from '../data/learner-state.js';
@@ -23,7 +24,8 @@ import { myAssignmentsBlock, assignedCoursesFirst } from './company-share.js';
 
 /* Phase 12: the Professional Passport is a My space tab (no new top-level item). */
 /* Phase 13: the coach is the last tab, so the existing tab addresses and indexes are unchanged. */
-export const MY_TABS = ['progress', 'review', 'passport', 'path', 'recommendations', 'competencies', 'profile', 'coach'];
+/* Phase 19: the learner's human-review requests, last again so earlier addresses and indexes stay. */
+export const MY_TABS = ['progress', 'review', 'passport', 'path', 'recommendations', 'competencies', 'profile', 'coach', 'requests'];
 
 function onboardingCard(ctx) {
   const { t } = ctx;
@@ -167,6 +169,7 @@ export function mySpaceView(ctx, match) {
   const tabs = {
     progress: () => progressTab(ctx),
     review: () => reviewPanel(ctx),
+    requests: () => myRequestsPanel(ctx),
     passport: () => passportPanel(ctx, match),
     path: () => h('div', null, planPanel(ctx), embed(learningPathView(ctx, sub))),
     recommendations: () => embed(recommendationsView(ctx, sub)),

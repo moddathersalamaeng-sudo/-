@@ -265,6 +265,7 @@ test('config: backend off by default; no secret or service key in any client fil
     const s = readFileSync(f, 'utf8');
     assert.ok(!/eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/.test(s), `JWT-like string in ${f}`);
     assert.ok(!/service_role|sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY/.test(s), `secret marker in ${f}`);
-    assert.ok(!/supabase\.co/.test(s), `hub project address in ${f}`);
+    /* Phase 19 (D-127): the Academy's CSP may reach Supabase in general (connect-src https://*.supabase.co); no project address is ever hard-coded. */
+    assert.ok(!/[a-z0-9]{12,}\.supabase\.co/.test(s), `hub project address in ${f}`);
   }
 });

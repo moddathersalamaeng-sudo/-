@@ -4,6 +4,7 @@
  * Views are plain functions (ctx, match) → Node; routes are declared once in ROUTES below.
  * © 2026 Modather Salama — Continual Improvement Academy. All rights reserved.
  */
+import { reviewQueueView } from './ui/practical-review.js';
 import { h, clear } from './core/dom.js';
 import { I18n, resolveInitialLocale, SHARED_LANG_KEY, LOCALES } from './core/i18n.js';
 import { Router, canAccess } from './core/router.js';
@@ -72,6 +73,7 @@ const ROUTES = [
   { path: '/certificate/:slug', view: certificateView, titleKey: 'cert11.title', parent: ['/academy/courses', 'courses.title'] },
   /* Phase 16 (D-123): certificate verification — what the QR code opens; public, stores nothing. */
   { path: '/verify', view: verifyView, titleKey: 'cx16.v.title' },
+  { path: '/review-queue', view: reviewQueueView, titleKey: 'rv19.q.title' },
   /* Phase 18 (D-125): video library and one video's page. */
   { path: '/videos', view: videosView, titleKey: 'vd18.title', parent: ['/library', 'nav.items.library'] },
   { path: '/videos/:id', view: videoView, titleKey: 'vd18.title', parent: ['/videos', 'vd18.title'] },
@@ -274,6 +276,8 @@ async function boot() {
       library: new ContentRepository({ adapter: content, collection: 'library-items' }),
       /* Phase 18 (D-125): the owner's videos (catalogue + placements) and the learner's viewing progress. */
       videos: new ContentRepository({ adapter: content, collection: 'videos' }),
+      /* Phase 19 (D-127): generic rubrics for written items that have no course rubric. */
+      rubrics: new ContentRepository({ adapter: content, collection: 'rubrics' }),
       videoProgress: new CollectionRepository({ adapter: userAdapter, collection: 'video_progress' }),
       profile: new CollectionRepository({ adapter: userAdapter, collection: 'profile' }),
       selfLevels: new CollectionRepository({ adapter: userAdapter, collection: 'self_levels' }),

@@ -11,6 +11,7 @@
  * Reading progress is never presented as a professional certification.
  */
 import { practiceLinks } from './labs.js';
+import { honestMethodology } from '../domain/practical-review.mjs';
 import { h, icon } from '../core/dom.js';
 import { dataRegion, EmptyState, Badge, Button, StatusLabel, ProgressBar, toast, Table } from '../ui/components.js';
 import { searchCourses, prerequisiteState, flatLessons, LESSON_BLOCKS } from '../domain/courses.mjs';
@@ -438,7 +439,7 @@ function courseDetail(ctx, c, content, learner, region, guides = {}) {
     /* Phase 13: the course coach (folded) — what to review first from the learner's own wrong answers, and ask. */
     courseCoachPanel(ctx, { course: c, content, learner }),
     isec('c-pre', 'flag', t('p7.course.prerequisites'), prereqList(ctx, c, content, learner.completed)),
-    isec('c-asm', 'question', t('p7.course.assessments'), c.assessment_methodology ? h('p', null, L(ctx, c.assessment_methodology)) : null, assessmentRows(ctx, c, content, learner),
+    isec('c-asm', 'question', t('p7.course.assessments'), c.assessment_methodology ? h('p', null, honestMethodology(L(ctx, c.assessment_methodology))) : null, assessmentRows(ctx, c, content, learner),
       c.passing_criteria ? h('p', { class: 'note' }, L(ctx, c.passing_criteria)) : null),
     c.practical_task ? isec('c-pt', 'clipboard', t('p7.course.practical'),
       h('p', null, L(ctx, c.practical_task.brief)),

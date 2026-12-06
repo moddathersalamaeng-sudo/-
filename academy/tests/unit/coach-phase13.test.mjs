@@ -383,7 +383,7 @@ test('wiring: a My space tab and a page, no new top-level item; stylesheet linke
   assert.equal(nav.filter(e => e.placement === 'top').length, MAX_TOP);
   const c = nav.find(e => e.id === 'coach');
   assert.deepEqual([c.status, c.placement, c.mergedInto], ['active', 'hidden', 'mySpace']);
-  assert.match(text('src/views/myspace.js'), /MY_TABS = \[[^\]]*'coach'\]/);
+  assert.match(text('src/views/myspace.js'), /MY_TABS = \[[^\]]*'coach'(, 'requests')?\]/); // Phase 19 appends 'requests' after the coach
   const main = text('src/main.js');
   assert.match(main, /path: '\/coach\/interview'/);
   for (const col of ['interview_sessions', 'coach_prefs']) assert.match(main, new RegExp(`collection: '${col}'`));

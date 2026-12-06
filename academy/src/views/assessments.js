@@ -23,6 +23,7 @@ import { rubricTable } from './courses.js';
 import { starterCourse, lessonHref } from './home.js';
 import { academyByKey, ACADEMIES, academyOfAssessment, academyOfCourse, ASSESSMENT_TYPE } from '../domain/academies.mjs';
 import { Tabs } from '../ui/components.js';
+import { practicalReviewBlock } from '../ui/practical-review.js';
 import { setHashQuery } from '../ui/academy.js';
 
 const latest = (attempts, id) => attempts.filter(x => x.assessment_id === id).sort((a, b) => String(b.submitted_at).localeCompare(String(a.submitted_at)))[0] || null;
@@ -39,7 +40,7 @@ function assessmentCard(ctx, a, learner) {
   return h('article', { class: 'card', dataset: { assessment: a.id } },
     h('p', { class: 'eyebrow' }, t('p7.asmKind.' + a.kind)),
     h('h3', null, h('a', { href: `#/assessments/${a.slug}` }, L(ctx, a.title))),
-    a.description ? h('p', null, L(ctx, a.description)) : null,
+    a.kind === 'practical' ? h('p', null, t('rv19.practicalLede')) : a.description ? h('p', null, L(ctx, a.description)) : null,
     h('p', { class: 'note' }, t('p7.asm.meta', { n: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score) }), a.estimated_minutes ? ' · ' + minutes(ctx, a.estimated_minutes) : ''),
     h('div', { class: 'badges' }, resultBadge(ctx, at), a.allow_unknown ? Badge({ label: t('p7.asm.unknownAllowed'), tone: 'neutral' }) : null, isReviewer(ctx) ? govBadge(ctx, a) : null));
 }
@@ -224,7 +225,9 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const stageLabel = (s, i) => compName(s.competency) || t('g12b.asm.stageN', { n: i18n.number(i + 1) });
   const restored = sanitizeDraft(draft, { assessmentId: a.id, version: a.governance?.version ?? null, attemptNo, questionIds: ordered.map(q => q.id) });
 
-  const head = pageHead(ctx, { eyebrow: t('p7.asmKind.' + a.kind), title: L(ctx, a.title), lede: a.description ? L(ctx, a.description) : null });
+  /* Phase 19 (D-127): the practical-task description promised a reviewer for every submission; the honest wording replaces it. */
+  const lede = a.kind === 'practical' ? t('rv19.practicalLede') : a.description ? L(ctx, a.description) : null;
+  const head = pageHead(ctx, { eyebrow: t('p7.asmKind.' + a.kind), title: L(ctx, a.title), lede });
   const result = h('section', { class: 'result', id: 'asm-result', tabindex: '-1', 'aria-live': 'polite' });
   const previous = last ? renderResult(ctx, a, ordered, last, content, learner, true) : null;
   const factsPanel = h('details', { class: 'panel gx-facts' }, h('summary', null, t('g12b.asm.details')),
@@ -426,7 +429,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
 function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
   const { t, i18n } = ctx;
   const autoMax = (at.detail || []).filter(d => d.auto).reduce((s, d) => s + d.max, 0);
-  const headline = at.pending_review && !autoMax ? t('p7.asm.allPending')
+  const headline = at.pending_review && !autoMax ? (at.self_review ? t('rv19.allPendingSelf') : t('p7.asm.allPending'))
     : at.pending_review ? t('p7.asm.partPending', { pct: i18n.number(at.score) })
     : t('p7.asm.scoreLine', { pct: i18n.number(at.score), status: at.passed ? t('assessments.passed') : t('assessments.notPassed') });
   const completedIds = learner ? [...completedTargets({ courses: content.courses, progress: learner.progress || [], attempts: learner.attempts || [] })] : [];
@@ -506,9 +509,17 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
       h('li', null, t('g12b.res.m5', { pass: i18n.number(a.scoring.passing_score) })),
       h('li', null, t('g12b.res.m6'))));
 
-  return h('div', { class: 'stack gx-result', dataset: { result: at.id } },
+  /* Phase 19 (D-127): self-review against the rubric and the optional human review, right under the score. */
+  let root = null;
+  const prBlock = practicalReviewBlock(ctx, { assessment: a, questions, attempt: at, content, onChange: at2 => {
+    if (learner) learner.attempts = (learner.attempts || []).map(x => x.id === at2.id ? at2 : x);
+    const next = renderResult(ctx, a, questions, at2, content, learner, isPrevious); root?.replaceWith(next);
+  } });
+  root = h('div', { class: 'stack gx-result', dataset: { result: at.id } },
     h('h2', null, isPrevious ? t('p7.asm.previousResult') : t('p7.asm.yourResult')),
     top,
+    at.human_review ? h('p', { class: 'note', dataset: { humanReviewed: at.human_review.reference } }, icon('shield'), ' ', t('rv19.officialNow', { ref: at.human_review.reference })) : null,
+    prBlock,
     at.unknown ? h('p', { class: 'note' }, t('p7.asm.unknownSummary', { n: i18n.number(at.unknown) })) : null,
     h('h3', null, t('p7.asm.byCompetency')),
     rows.length ? competencyBars(ctx, rows, { nameOf: compName }) : h('p', { class: 'note' }, t('p7.asm.noEvidenceYet')),
@@ -522,6 +533,7 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
     h('div', { class: 'btnrow no-print' }, linkBtn('#/my?tab=path', t('g12b.res.toPath'), 'primary'), linkBtn('#/recommendations', t('nav.items.recommendations')),
       Button({ label: t('g12b.res.print'), variant: 'quiet', iconName: 'download', onClick: () => window.print(), attrs: { 'data-action': 'print-result' } }),
       linkBtn('#/assessments/history', t('assessments.history'), 'quiet')));
+  return root;
 }
 
 /* ------------------------------------------------------------------ history */

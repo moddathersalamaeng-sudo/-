@@ -1,0 +1,45 @@
+/* ---------- Phase 19 — practical work review: self-review, human review, reviewer queue (D-127) */
+.rv19 { display: grid; gap: var(--s-4); border-block-start: 4px solid var(--gold, #C6A15B); }
+.rv19 h2 { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+.rv19 h2 .ico { color: var(--accent-ink, #8A6A2F); }
+.rv19-item { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-md, 12px); background: var(--surface); border: 1px solid var(--line); }
+.rv19-item h3 { margin: 0; line-height: var(--lh-tight); }
+.rv19-answer { border-inline-start: 3px solid var(--line-strong); padding-inline-start: var(--s-3); }
+.rv19-answer .eyebrow { margin: 0 0 var(--s-1); }
+.rv19-answertext { white-space: pre-wrap; overflow-wrap: anywhere; max-block-size: 22rem; overflow: auto; color: var(--ink); }
+.rv19-rubric { display: grid; gap: var(--s-3); }
+.rv19-crit { border: 1px solid var(--line); border-radius: 10px; padding: var(--s-3); margin: 0; min-inline-size: 0; }
+.rv19, .rv19-item, .rv19-human, .rv19-signin { min-inline-size: 0; }
+.rv19-crit legend { max-inline-size: 100%; overflow-wrap: anywhere; }
+.rv19-crit legend { padding-inline: var(--s-1); }
+.rv19-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.rv19-level { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s-2); align-items: start; padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--page); }
+.rv19-level input { margin-block-start: 4px; inline-size: 18px; block-size: 18px; accent-color: var(--navy, #0E2A47); }
+.rv19-lvname { font-weight: 700; }
+.rv19-lvdesc { grid-column: 2; font-size: var(--fs-sm); color: var(--muted); }
+.rv19-level:has(input:checked) { border-color: var(--navy, #0E2A47); box-shadow: 0 0 0 2px var(--navy, #0E2A47) inset; }
+.rv19-level.is-meets:has(input:checked) { background: var(--ok-tint); }
+.rv19-level.is-partial:has(input:checked) { background: var(--info-tint); }
+.rv19-level.is-not_yet:has(input:checked) { background: var(--bad-tint); }
+.rv19-level:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rv19-level:has(input:disabled) { cursor: default; opacity: .85; }
+.rv19-live { margin: 0; font-weight: 600; color: var(--ink-soft); }
+.rv19-human { display: grid; gap: var(--s-3); padding-block-start: var(--s-4); border-block-start: 1px dashed var(--line-strong); }
+.rv19-human .field, .rv19-signin .field, .rv19-score .field { display: grid; gap: 4px; max-inline-size: 30rem; }
+.rv19-human input[type=text], .rv19-signin input, .rv19-score textarea { font: inherit; padding: .6rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); }
+.rv19-score textarea { max-inline-size: none; inline-size: 100%; }
+.rv19-signin { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: 12px; background: var(--surface); border: 1px solid var(--line); max-inline-size: 34rem; }
+.rv19-signin .check { display: flex; gap: var(--s-2); align-items: flex-start; font-size: var(--fs-sm); }
+#rv19-code { letter-spacing: .4em; font-size: var(--fs-lg); max-inline-size: 12rem; text-align: center; }
+.rv19-facts { margin: 0; padding-inline-start: 1.2em; color: var(--ink-soft); }
+.rv19-fb { margin: 0; padding: var(--s-3); border-inline-start: 3px solid var(--gold, #C6A15B); background: var(--surface); white-space: pre-wrap; }
+.rv19-hres { display: grid; gap: var(--s-2); padding-block: var(--s-2); border-block-end: 1px solid var(--line); }
+.rv19-list li, .rv19-qlist li { display: grid; gap: 4px; padding: var(--s-3); border: 1px solid var(--line); border-radius: 10px; margin-block-end: var(--s-2); background: var(--surface); }
+.rv19-list p, .rv19-qlist p { margin: 0; }
+.rv19-qcard.is-assigned { border-inline-start: 4px solid var(--gold, #C6A15B); }
+.rv19-queue section { margin-block: var(--s-4); }
+@media (max-width: 640px) { .rv19-levels { grid-template-columns: 1fr; } .rv19-item { padding: var(--s-3); } }
+@media print { .rv19-human, .rv19 .btnrow { display: none; } }
+.rv19 input[type=text], .rv19 input[type=email], .rv19-signin input:not([type=checkbox]), .rv19 textarea { inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+.rv19-signin, .rv19-signin .field, .rv19-signin .check, .rv19-human .field { min-inline-size: 0; max-inline-size: 100%; }
+.rv19-signin .check { overflow-wrap: anywhere; }
