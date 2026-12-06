@@ -55,6 +55,11 @@ def decode_qr(page):
     img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
     img = cv2.copyMakeBorder(img, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=(255, 255, 255))
     txt, _, _ = cv2.QRCodeDetector().detectAndDecode(img)
+    # OpenCV's detector occasionally misses a valid code at one size (seen once in CI, 6 Dec 2026); retry scaled and grey.
+    for f in (2, 3, 1.5):
+        if txt: break
+        g = cv2.cvtColor(cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_NEAREST), cv2.COLOR_BGR2GRAY)
+        txt, _, _ = cv2.QRCodeDetector().detectAndDecode(g)
     return txt
 def make(page, name):
     page.fill('#cert-name', name); page.click('[data-action=make-certificate]'); page.wait_for_selector('.cx-sheet'); page.wait_for_timeout(250)
