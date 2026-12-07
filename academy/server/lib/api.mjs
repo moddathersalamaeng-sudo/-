@@ -23,6 +23,9 @@ import { serialState } from '../../src/domain/credential.mjs';
 export const API_VERSION = '2.2.0';
 export const CONSENT_TEXT_VERSION = 'co12a-2026-11-12';
 const today = () => new Date().toISOString().slice(0, 10);
+// A person's "today" is their local calendar day; zones run to UTC+14, so a local date can already be
+// tomorrow in UTC. Use this as the upper bound when checking a date typed by a person is not in the future.
+const latestLocalDay = () => new Date(Date.now() + 14 * 3600e3).toISOString().slice(0, 10);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const bad = (code = 'invalid', detail = null) => new HttpError(400, code, detail);
 const forbidden = () => new HttpError(403, 'forbidden');
@@ -385,7 +388,7 @@ export function buildApi({ db, content, config = {} }) {
       const lab = await content.lab(req.lab_id);
       if (!lab) throw bad('unknown_lab');
       const reviews = Object.fromEntries(scores.map(s => [str(s.task_id, 80), { score: s.score, reviewer: req.reviewer_name, date, comment: str(s.comment, 500) }]));
-      const out = reviewLabAttempt(lab, attempt, reviews, { today: today() });
+      const out = reviewLabAttempt(lab, attempt, reviews, { today: latestLocalDay() });
       if (Object.keys(out.errors).length) throw bad('scores', out.errors);
       await c.query('select cia.complete_review($1, $2, $3)', [id, JSON.stringify(scores.map(s => ({ task_id: str(s.task_id, 80), score: Number(out.attempt.reviews[str(s.task_id, 80)].score), comment: str(s.comment, 500), date }))), out.attempt]);
       return { ok: true, status: out.attempt.status, score: out.attempt.score, pending_review: out.attempt.pending_review };
@@ -831,7 +834,7 @@ export function buildApi({ db, content, config = {} }) {
   route('PUT', '/api/v1/admin/verifications/:cert', { limit: 'write' }, async (ctx) => {
     await need('verification.write')(ctx);
     const v = { ...ctx.body, cert_id: ctx.params.cert };
-    const errs = validateCertVerification(v, today()); if (errs.length) throw bad('verification', errs);
+    const errs = validateCertVerification(v, latestLocalDay()); if (errs.length) throw bad('verification', errs);
     if (!(await content.certifications()).some(c => c.id === v.cert_id)) throw notFound();
     return db.asUser(ctx.user.uid, async c => {
       const row = (await c.query(`insert into cia.cert_verifications (cert_id, body, source_url, facts, last_verified, verifier, status, next_review, notes, updated_by, updated_at)
