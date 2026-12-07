@@ -12,7 +12,7 @@ OWNER = "مدثر سلامه"
 NOTE = ("Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), "
         "checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the "
         "platform owner's approval; not an independent expert review.")
-COURSES_DONE = ["crs_iso_9001_aud"]
+COURSES_DONE = ["crs_iso_9001_aud", "crs_iso_9001_f", "crs_iso_45001_f"]
 
 def bi(p): return {"ar": p[0], "en": p[1]}
 def gov(version, old=None):
@@ -20,6 +20,9 @@ def gov(version, old=None):
     g.update({"content_status": "published", "content_source": "owner", "version": version, "reviewer": OWNER, "review_date": TODAY,
               "drafted_by": "ai_draft", "approval_basis": "owner_approval_after_ai_prereview", "change_note": NOTE})
     return g
+import hashlib
+def shift(qid, n): return int(hashlib.sha256(qid.encode()).hexdigest(), 16) % n
+def rot(xs, qid): k = shift(qid, len(xs)); return xs[k:] + xs[:k]
 def seal(rec):
     rec["governance"]["approved_hash"] = content_hash(rec); return rec
 
@@ -75,8 +78,10 @@ for modname in COURSES_DONE:
         rec = {"id": qid, "category": "iso", "course_id": M.COURSE, "module_id": mid, "competency": q["comp"], "difficulty": q["diff"],
                "type": "single_choice", "format": q["fmt"] if q["fmt"] in ("knowledge", "scenario") else "scenario" if q["fmt"] == "application" else "knowledge",
                "prompt": bi(q["prompt"]),
-               "options": [{"id": "abcd"[i], "text": bi(o[0]), "why": bi(o[1])} for i, o in enumerate(q["opts"])],
-               "correct_answer": "abcd"[q["ok"]], "explanation": bi(q["expl"]), "reference": "SRC-CIA-ISO", "weight": 1, "version": "1.0.0",
+               # Balanced answer key: options are rotated by a stable amount from the question id, so the correct letter
+               # is spread across a–d instead of clustering on one position.
+               "options": [{"id": "abcd"[i], "text": bi(o[0]), "why": bi(o[1])} for i, o in enumerate(rot(q["opts"], qid))],
+               "correct_answer": "abcd"[(q["ok"] - shift(qid, len(q["opts"]))) % len(q["opts"])], "explanation": bi(q["expl"]), "reference": "SRC-CIA-ISO", "weight": 1, "version": "1.0.0",
                "status": "active", "governance": gov("1.0.0")}
         qs[qid] = seal(rec)
     # 5. assessments: quiz = every lesson check; final = the course scenario + the bank, 25 items
@@ -85,7 +90,9 @@ for modname in COURSES_DONE:
     quiz = asms[a["quiz"]]; quiz["question_ids"] = checks
     bank = ["Q-" + M.COURSE[4:] + "-" + q["sfx"] for q in M.QUESTIONS if q["sfx"].startswith("B")]
     final = asms[a["final"]]; final["question_ids"] = ([c["scenario_question_id"]] if c.get("scenario_question_id") else []) + bank[:M.FINAL_SIZE - 1]
-    final.setdefault("estimated_minutes", 40); final["estimated_minutes"] = max(final["estimated_minutes"], 40)
+    final["estimated_minutes"] = getattr(M, "FINAL_MINUTES", 40)
+    comps = sorted({qs[i]["competency"] for i in quiz["question_ids"] + final["question_ids"] if i in qs and qs[i].get("competency")})
+    for x in (quiz, final): x["competencies"] = sorted(set(x.get("competencies") or []) | set(comps))
     for x in (quiz, final): x["governance"] = gov("1.1.0", x["governance"]); seal(x)
     # 6. day plan, hours, duration (one day per module; practical + final on the last day)
     days = []
@@ -96,7 +103,7 @@ for modname in COURSES_DONE:
                    {"kind": "exercise", "ref": l["id"], "title": {"en": "Exercise and knowledge check", "ar": "تمرين واختبار معرفي قصير"}, "minutes": 20}]
         if i == len(c["modules"]) - 1:
             ss += [{"kind": "practical", "ref": "practical", "title": {"en": "Practical task (self-review; human review on request)", "ar": "المهمة العملية (تقييم ذاتي؛ ومراجعة بشرية عند الطلب)"}, "minutes": 120},
-                   {"kind": "assessment", "ref": "final", "title": {"en": "Final assessment", "ar": "التقييم الختامي"}, "minutes": 40}]
+                   {"kind": "assessment", "ref": "final", "title": {"en": "Final assessment", "ar": "التقييم الختامي"}, "minutes": getattr(M, "FINAL_MINUTES", 40)}]
         days.append({"day": i + 1, "focus": [m["id"]], "focus_titles": [m["title"]], "sessions": ss, "minutes": sum(s["minutes"] for s in ss)})
     c["daily_schedule"] = days; c["duration_days"] = len(days)
     c["training_hours"] = round(sum(d["minutes"] for d in days) / 60 * 2) / 2
