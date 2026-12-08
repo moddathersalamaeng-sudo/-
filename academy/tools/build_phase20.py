@@ -12,7 +12,7 @@ OWNER = "مدثر سلامه"
 NOTE = ("Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), "
         "checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the "
         "platform owner's approval; not an independent expert review.")
-COURSES_DONE = ["crs_iso_9001_aud", "crs_iso_9001_f", "crs_iso_45001_f", "crs_iso_45001_aud", "crs_iso_14001_f", "crs_iso_14001_aud", "crs_iso_27001_f", "crs_iso_27001_aud", "crs_iso_101", "crs_iso_read", "crs_iso_risk", "crs_iso_ims", "crs_iso_nc", "crs_iso_aud", "crs_iso_9001_imp"]
+COURSES_DONE = ["crs_iso_9001_aud", "crs_iso_9001_f", "crs_iso_45001_f", "crs_iso_45001_aud", "crs_iso_14001_f", "crs_iso_14001_aud", "crs_iso_27001_f", "crs_iso_27001_aud", "crs_iso_101", "crs_iso_read", "crs_iso_risk", "crs_iso_ims", "crs_iso_nc", "crs_iso_aud", "crs_iso_9001_imp", "crs_q_tools", "crs_q_capa", "crs_q_spc", "crs_q_audit", "crs_lss_gb", "crs_cmqoe_prep", "crs_q_coq", "crs_q_supplier", "crs_qms_201"]
 
 def bi(p): return {"ar": p[0], "en": p[1]}
 def gov(version, old=None):

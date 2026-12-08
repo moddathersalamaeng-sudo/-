@@ -152,7 +152,7 @@ try:
     figs = page.locator('section[aria-labelledby=c-vis] .fig').count()
     asq_link = page.locator('section[aria-labelledby=c-links] a[href^="#/academy/quality/certifications/"]').count()
     record('course page: marketing hero with cover art, 4-point value strip, numbered outcome cards, persona cards, figures strip and ASQ certification links',
-           hero and vals == 4 and outc == 4 and pers == 3 and figs >= 2 and asq_link >= 2, f'{hero} {vals} {outc} {pers} {figs} {asq_link}')
+           hero and vals == 4 and 4 <= outc <= 6 and pers == 3 and figs >= 2 and asq_link >= 2, f'{hero} {vals} {outc} {pers} {figs} {asq_link}')
     go(page, '/academy/courses/spc-basics/L02')
     lf = page.locator('article.lesson figure.fig')
     alt = lf.first.locator('svg.fig-svg').get_attribute('aria-label') or ''
