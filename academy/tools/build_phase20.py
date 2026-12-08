@@ -12,7 +12,7 @@ OWNER = "مدثر سلامه"
 NOTE = ("Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), "
         "checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the "
         "platform owner's approval; not an independent expert review.")
-COURSES_DONE = ["crs_iso_9001_aud", "crs_iso_9001_f", "crs_iso_45001_f", "crs_iso_45001_aud", "crs_iso_14001_f", "crs_iso_14001_aud"]
+COURSES_DONE = ["crs_iso_9001_aud", "crs_iso_9001_f", "crs_iso_45001_f", "crs_iso_45001_aud", "crs_iso_14001_f", "crs_iso_14001_aud", "crs_iso_27001_f", "crs_iso_27001_aud", "crs_iso_101", "crs_iso_read", "crs_iso_risk", "crs_iso_ims", "crs_iso_nc", "crs_iso_aud", "crs_iso_9001_imp"]
 
 def bi(p): return {"ar": p[0], "en": p[1]}
 def gov(version, old=None):
@@ -75,13 +75,13 @@ for modname in COURSES_DONE:
         qid = "Q-" + M.COURSE[4:] + "-" + q["sfx"]
         lesson = next(l for m in c["modules"] for l in m["lessons"] if l["id"] == pre + q["lk"])
         mid = next(m["id"] for m in c["modules"] if lesson in m["lessons"])
-        rec = {"id": qid, "category": "iso", "course_id": M.COURSE, "module_id": mid, "competency": q["comp"], "difficulty": q["diff"],
+        rec = {"id": qid, "category": getattr(M, "CATEGORY", "iso"), "course_id": M.COURSE, "module_id": mid, "competency": q["comp"], "difficulty": q["diff"],
                "type": "single_choice", "format": q["fmt"] if q["fmt"] in ("knowledge", "scenario") else "scenario" if q["fmt"] == "application" else "knowledge",
                "prompt": bi(q["prompt"]),
                # Balanced answer key: options are rotated by a stable amount from the question id, so the correct letter
                # is spread across a–d instead of clustering on one position.
                "options": [{"id": "abcd"[i], "text": bi(o[0]), "why": bi(o[1])} for i, o in enumerate(rot(q["opts"], qid))],
-               "correct_answer": "abcd"[(q["ok"] - shift(qid, len(q["opts"]))) % len(q["opts"])], "explanation": bi(q["expl"]), "reference": "SRC-CIA-ISO", "weight": 1, "version": "1.0.0",
+               "correct_answer": "abcd"[(q["ok"] - shift(qid, len(q["opts"]))) % len(q["opts"])], "explanation": bi(q["expl"]), "reference": getattr(M, "REFERENCE", "SRC-CIA-ISO"), "weight": 1, "version": "1.0.0",
                "status": "active", "governance": gov("1.0.0")}
         qs[qid] = seal(rec)
     # 5. assessments: quiz = every lesson check; final = the course scenario + the bank, 25 items

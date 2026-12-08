@@ -117,12 +117,13 @@ test('apply_review_decisions: dry run changes nothing; --apply publishes through
     assert.equal(q.governance.content_status, 'needs_review'); assert.equal(q.review_comments[0].comment, 'Tighten option c.');
     const log = JSON.parse(readFileSync(join(dir, 'data/review-log.json'), 'utf8')).items;
     assert.equal(log.at(-1).approved, 2);
-    // An approval survives a rebuild while the content is unchanged …
+    // An approval survives a rebuild while the content is unchanged … (checked on a Phase 7 question: since Phase 20 the ISO
+    // courses themselves are extended by build_phase20.py, so rebuilding Phase 7 alone legitimately changes their content.)
     execFileSync('python3', ['-I', join(dir, 'tools/build_phase7.py')], { encoding: 'utf8' });
-    assert.equal(JSON.parse(readFileSync(join(dir, 'data/seed/courses.json'), 'utf8')).items.find(x => x.id === 'CRS-ISO-101').governance.content_status, 'published');
+    assert.equal(JSON.parse(readFileSync(join(dir, 'data/seed/questions.json'), 'utf8')).items.find(x => x.id === 'Q-ISO-101-SCN').governance.content_status, 'published');
     // … and is dropped as soon as the content changes.
     const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(join(dir, 'tools'))}); from review_hash import keep_approvals
-old = json.load(open(${JSON.stringify(join(dir, 'data/seed/courses.json'))}))['items']
+old = json.load(open(${JSON.stringify(join(ROOT, 'data/seed/courses.json'))}))['items']
 new = json.loads(json.dumps(old)); c = next(x for x in new if x['id'] == 'CRS-ISO-101'); c['overview']['en'] += ' Edited.'; c['governance'] = {'content_status': 'needs_review'}
 print(json.dumps(keep_approvals(old, new)))`;
     assert.deepEqual(JSON.parse(execFileSync('python3', ['-I', '-c', py], { encoding: 'utf8' })), ['CRS-ISO-101']);
