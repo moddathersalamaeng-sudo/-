@@ -35,7 +35,7 @@ test('Phase 10 courses: seven, each meets the completeness contract, bilingual, 
     assert.deepEqual(validateCourse(c), [], c.id);
     assert.deepEqual(courseCompleteness(c, { questionIds: qIds, assessmentIds: aIds }), [], c.id);
     assert.equal(c.ecosystem, 'efqm'); assert.equal(c.professional_body_reference, 'EFQM'); assert.equal(familyOf(c), 'excellence');
-    assert.equal(c.modules.flatMap(m => m.lessons).length, 4, c.id);
+    assert.equal(c.modules.flatMap(m => m.lessons).length, 10, c.id);
     for (const l of c.modules.flatMap(m => m.lessons)) {
       assert.equal(l.content_blocks.length, 5, l.id);
       for (const b of l.content_blocks) assert.ok(b.text.en.length > 30 && b.text.ar.length > 20, `${l.id}:${b.type}`);
