@@ -227,7 +227,7 @@ test('calculators: domain hours follow the outline weights and keep a practice r
   const c = byId(courses, 'CRS-PM-SSC');
   const w4 = studyWeeks(c, 4), w10 = studyWeeks(c, 10);
   assert.ok(w4.length > w10.length);
-  assert.equal(w4.flatMap(w => w.items).filter(x => x.id !== 'final').length, 4);
+  assert.equal(w4.flatMap(w => w.items).filter(x => x.id !== 'final').length, c.modules.flatMap(m => m.lessons).length);
   assert.equal(w4.at(-1).items.at(-1).id, 'final');
   assert.ok(studyWeeks(c, 'abc').length >= 1, 'invalid hours fall back to a default');
 });
