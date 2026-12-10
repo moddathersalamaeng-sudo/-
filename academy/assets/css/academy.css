@@ -6,6 +6,7 @@
 html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; }
 .phead .badges { margin-block-end: var(--s-3); }
 .phead .btnrow { margin-block-start: var(--s-4); }
+.lesson .phead .btnrow + div { margin-block-start: var(--s-4); }
 .h-sm { font-size: var(--fs-md); font-family: var(--font-body); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--s-4); list-style: none; padding: 0; margin: 0; }
 .cards-tight { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
