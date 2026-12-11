@@ -49,7 +49,7 @@ function assessmentCard(ctx, a, learner) {
 function cardMeta(ctx, a) {
   const { t, i18n } = ctx;
   const ig = assessmentIntegrity(a);
-  if (ig.time_limit_minutes) return h('p', { class: 'note' }, t('ex22.cardMeta', { n: i18n.number(ig.draw_count || a.question_ids.length), pool: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score), m: i18n.number(ig.time_limit_minutes) }));
+  if (ig.timed) return h('p', { class: 'note' }, t('ex22.cardMeta', { n: i18n.number(ig.draw_count || a.question_ids.length), pool: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score), m: i18n.number(ig.time_limit_minutes) }));
   return h('p', { class: 'note' }, t('p7.asm.meta', { n: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score) }), a.estimated_minutes ? ' · ' + minutes(ctx, a.estimated_minutes) : '');
 }
 
@@ -235,7 +235,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const groupKey = integ.draw_by === 'course' ? 'course_id' : 'module_id';
   const paper = integ.draw_count ? drawQuestions(a.question_ids.filter(id => qmap.has(id)), { count: integ.draw_count, keep: integ.draw_keep, seed, groupOf: id => qmap.get(id)?.[groupKey] }) : a.question_ids;
   const ordered = (integ.randomize_questions ? deterministicOrder(paper, seed) : paper).map(id => qmap.get(id)).filter(Boolean);
-  const timed = integ.time_limit_minutes != null;
+  const timed = integ.timed;
   const paperOf = at => Array.isArray(at?.question_ids) ? at.question_ids.map(id => qmap.get(id)).filter(Boolean) : ordered;
   const course = content.byId(content.courses, a.course_id);
   const limitReached = integ.attempt_limit != null && mine.length >= integ.attempt_limit;
@@ -283,7 +283,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const stageOfQ = id => stages.findIndex(s => s.question_ids.includes(id));
 
   /* ---- state */
-  const st = { view: view === 'all' ? 'all' : 'guided', stage: Math.min(restored?.stage || 0, Math.max(0, stages.length - 1)), review: false, visited: new Set([0]), started: view === 'all' };
+  const st = { view: view === 'all' ? 'all' : 'guided', stage: Math.min(restored?.stage || 0, Math.max(0, stages.length - 1)), review: false, visited: new Set([0]), started: view === 'all' && !timed }; /* a timed exam always starts from its start screen, so the clock runs */
   if (restored) for (let i = 0; i <= st.stage; i++) st.visited.add(i);
 
   /* ---- autosave (D-89) */
@@ -328,7 +328,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const back = Button({ label: t('g12b.asm.back'), variant: 'quiet', onClick: () => go(st.review ? stages.length - 1 : st.stage - 1), attrs: { 'data-action': 'asm-back' } });
   const next = Button({ label: t('g12b.asm.next'), variant: 'primary', onClick: () => advance(), attrs: { 'data-action': 'asm-next' } });
   const submitBtn = Button({ label: t('assessments.submit'), type: 'submit', attrs: { 'data-action': 'submit-assessment' } });
-  const viewToggle = h('button', { type: 'button', class: 'linkish', dataset: { action: 'asm-view' }, onclick: () => { st.view = st.view === 'all' ? 'guided' : 'all'; st.started = true; render(); } });
+  const viewToggle = h('button', { type: 'button', class: 'linkish', dataset: { action: 'asm-view' }, onclick: () => { st.view = st.view === 'all' ? 'guided' : 'all'; if (timed && !st.started) return start(); st.started = true; render(); } });
 
   const stageStates = () => {
     const pr = stageProgress(stages, isAnswered);

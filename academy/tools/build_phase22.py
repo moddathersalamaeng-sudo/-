@@ -70,7 +70,7 @@ for modname in B20.COURSES_DONE:
     final["question_ids"] = pool
     final["estimated_minutes"] = getattr(M, "FINAL_MINUTES", 40)
     final["integrity"] = {"randomize_questions": True, "randomize_options": True, "attempt_limit": None,
-                          "time_limit_minutes": getattr(M, "FINAL_MINUTES", 40), "show_answers": "after_submission",
+                          "timed": True, "time_limit_minutes": getattr(M, "FINAL_MINUTES", 40), "show_answers": "after_submission",
                           "draw_count": min(M.FINAL_SIZE, len(pool)), "draw_keep": scn, "draw_by": "module"}
     final["competencies"] = sorted(set(final.get("competencies") or []) | {qs[i]["competency"] for i in pool if qs[i].get("competency")})
     final["governance"] = gov("1.2.0", final["governance"]); seal(final)
@@ -109,7 +109,7 @@ for key, aid, slug, n, minutes, title, desc in MOCKS:
                 "description": bi(desc), "question_ids": pool, "estimated_minutes": minutes, "allow_unknown": False,
                 "competencies": sorted({qs[i]["competency"] for i in pool if qs[i].get("competency")}),
                 "scoring": {"passing_score": 70, "method": "weighted_points", "manual_review_required_for_subjective": True},
-                "integrity": {"randomize_questions": True, "randomize_options": True, "attempt_limit": None, "time_limit_minutes": minutes,
+                "integrity": {"randomize_questions": True, "randomize_options": True, "attempt_limit": None, "timed": True, "time_limit_minutes": minutes,
                               "show_answers": "after_submission", "draw_count": n, "draw_keep": [], "draw_by": "course"},
                 "feedback": {"show_domain_breakdown": True, "show_explanations": True},
                 "governance": gov("1.0.0", rec.get("governance"))})

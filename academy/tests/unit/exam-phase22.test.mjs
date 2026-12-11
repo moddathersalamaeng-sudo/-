@@ -46,8 +46,9 @@ test('clock: seconds left, floor at zero, null when untimed or not started', () 
 });
 
 test('integrity: draw settings read safely', () => {
-  const i = A.assessmentIntegrity({ integrity: { time_limit_minutes: 90, draw_count: 60, draw_keep: ['X'], draw_by: 'course' } });
-  assert.deepEqual([i.time_limit_minutes, i.draw_count, i.draw_keep, i.draw_by], [90, 60, ['X'], 'course']);
+  const i = A.assessmentIntegrity({ integrity: { timed: true, time_limit_minutes: 90, draw_count: 60, draw_keep: ['X'], draw_by: 'course' } });
+  assert.deepEqual([i.timed, i.time_limit_minutes, i.draw_count, i.draw_keep, i.draw_by], [true, 90, 60, ['X'], 'course']);
+  assert.equal(A.assessmentIntegrity({ integrity: { time_limit_minutes: 30 } }).timed, false, 'a time hint without timed:true runs no clock');
   const j = A.assessmentIntegrity({ integrity: { time_limit_minutes: 0, draw_count: 'x' } });
   assert.deepEqual([j.time_limit_minutes, j.draw_count, j.draw_by], [null, null, 'module']);
 });
@@ -75,6 +76,7 @@ test('seed: every Phase 20 final is a timed exam drawn from a bank larger than i
   for (const a of finals) {
     assert.deepEqual(A.validateAssessment(a, [...qids]), [], a.id);
     assert.equal(a.integrity.time_limit_minutes, a.estimated_minutes, a.id);
+    assert.equal(a.integrity.timed, true, a.id);
     assert.ok(a.question_ids.length > a.integrity.draw_count, a.id);
     assert.equal(a.integrity.randomize_options, true, a.id);
     for (const k of a.integrity.draw_keep) assert.ok(a.question_ids.includes(k), a.id);

@@ -115,7 +115,9 @@ with sync_playwright() as p:
     panel = page.locator('.gfrom details').count()
     final = ASSESS[c['assessments']['final']]
     go(page, f'/assessments/{final["slug"]}?view=all')
-    for qid in final['question_ids']: answer(page, qid)
+    # Phase 22: a timed final opens on its start screen and draws its own paper, so answer the questions it shows.
+    if page.locator('[data-action=asm-start]').count(): page.click('[data-action=asm-start]'); page.wait_for_timeout(200)
+    for qid in page.eval_on_selector_all('.asm-form .qcard', 'els => els.map(e => e.dataset.question)'): answer(page, qid)
     page.click('[data-action=submit-assessment]'); page.wait_for_timeout(500)
     att = [a for a in store(page, 'assessment_attempts') if a['assessment_id'] == final['id']]
     go(page, '/academy/courses/read-iso-standards')

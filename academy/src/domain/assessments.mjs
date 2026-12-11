@@ -107,6 +107,8 @@ export function assessmentIntegrity(a) {
   return { randomize_questions: a.integrity?.randomize_questions !== false, randomize_options: a.integrity?.randomize_options === true,
     attempt_limit: a.integrity?.attempt_limit ?? null, time_limit_minutes: Number(a.integrity?.time_limit_minutes) > 0 ? Number(a.integrity.time_limit_minutes) : null,
     show_answers: a.integrity?.show_answers || 'after_submission',
+    /* Phase 22: only an exam marked `timed: true` runs a clock; older seeds carry time_limit_minutes as a hint only. */
+    timed: a.integrity?.timed === true && Number(a.integrity?.time_limit_minutes) > 0,
     draw_count: Number.isInteger(n) && n > 0 ? n : null, draw_keep: Array.isArray(a.integrity?.draw_keep) ? a.integrity.draw_keep : [],
     draw_by: a.integrity?.draw_by === 'course' ? 'course' : 'module' };
 }
