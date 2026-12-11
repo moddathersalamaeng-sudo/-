@@ -25,6 +25,7 @@ export function academyOfCourse(c) {
 export function academyOfAssessment(a, courseById = () => null) {
   const c = a?.course_id ? courseById(a.course_id) : null;
   if (c) return academyOfCourse(c);
+  if (['iso', 'pmi', 'quality', 'excellence'].includes(a?.academy)) return a.academy;
   const id = String(a?.id || '');
   if (/^ASM-(READY-)?ISO/.test(id)) return 'iso';
   if (/^ASM-(READY-)?PM/.test(id)) return 'pmi';
@@ -34,7 +35,7 @@ export function academyOfAssessment(a, courseById = () => null) {
 }
 
 /** Diagnostics and readiness checks are the starting points; quizzes live inside their course. */
-export const ASSESSMENT_TYPE = a => (['diagnostic', 'readiness'].includes(a?.kind) ? 'diagnostic' : a?.kind === 'knowledge_quiz' || a?.kind === 'scenario' ? 'quiz' : 'course');
+export const ASSESSMENT_TYPE = a => (a?.kind === 'mock' ? 'mock' : ['diagnostic', 'readiness'].includes(a?.kind) ? 'diagnostic' : a?.kind === 'knowledge_quiz' || a?.kind === 'scenario' ? 'quiz' : 'course');
 
 /* ------------------------------------------------------------------ goals and onboarding */
 

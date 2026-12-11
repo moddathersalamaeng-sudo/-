@@ -57,9 +57,12 @@ export function sanitizeDraft(draft, { assessmentId, version = null, attemptNo, 
   const allowed = new Set(questionIds);
   const answers = {};
   for (const [k, v] of Object.entries(draft.answers || {})) if (allowed.has(k) && v !== undefined && v !== null) answers[k] = v;
-  if (!Object.keys(answers).length) return null;
+  /* Phase 22: a timed exam keeps its start time even before the first answer, so leaving the page never resets the clock. */
+  const started = Date.parse(draft.started_at || '');
+  const started_at = Number.isFinite(started) && started <= now + 864e5 ? draft.started_at : null;
+  if (!Object.keys(answers).length && !started_at) return null;
   const stage = Number.isInteger(draft.stage) && draft.stage >= 0 ? draft.stage : 0;
-  return { answers, stage, updated_at: draft.updated_at };
+  return started_at ? { answers, stage, updated_at: draft.updated_at, started_at } : { answers, stage, updated_at: draft.updated_at };
 }
 
 /** The band a competency percentage falls in (same thresholds as the learner model). */

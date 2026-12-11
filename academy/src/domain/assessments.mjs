@@ -5,7 +5,7 @@
  * "I don't know" answers (UNKNOWN) are allowed where an assessment sets `allow_unknown`.
  */
 export const QUESTION_TYPES = ['single_choice', 'multiple_choice', 'true_false', 'matching', 'scenario', 'case_study', 'short_answer', 'professional_judgment', 'evidence_review', 'document_review', 'practical_assignment', 'ai_evaluated_response'];
-export const ASSESSMENT_KINDS = ['diagnostic', 'readiness', 'knowledge_quiz', 'scenario', 'practical', 'final'];
+export const ASSESSMENT_KINDS = ['diagnostic', 'readiness', 'knowledge_quiz', 'scenario', 'practical', 'final', 'mock'];
 export const AUTO_TYPES = ['single_choice', 'multiple_choice', 'true_false', 'matching'];
 export const UNKNOWN = '__unknown__';
 const uniq = a => [...new Set(a)];
@@ -103,6 +103,66 @@ export function competencyBreakdown(questions, detail) {
 }
 
 export function assessmentIntegrity(a) {
+  const n = Number(a.integrity?.draw_count);
   return { randomize_questions: a.integrity?.randomize_questions !== false, randomize_options: a.integrity?.randomize_options === true,
-    attempt_limit: a.integrity?.attempt_limit ?? null, time_limit_minutes: a.integrity?.time_limit_minutes ?? null, show_answers: a.integrity?.show_answers || 'after_submission' };
+    attempt_limit: a.integrity?.attempt_limit ?? null, time_limit_minutes: Number(a.integrity?.time_limit_minutes) > 0 ? Number(a.integrity.time_limit_minutes) : null,
+    show_answers: a.integrity?.show_answers || 'after_submission',
+    draw_count: Number.isInteger(n) && n > 0 ? n : null, draw_keep: Array.isArray(a.integrity?.draw_keep) ? a.integrity.draw_keep : [],
+    draw_by: a.integrity?.draw_by === 'course' ? 'course' : 'module' };
+}
+
+/* ------------------------------------------------------------------ Phase 22: exam mode */
+
+/**
+ * Draw `count` questions from a pool for one attempt. Ids in `keep` are always included; the rest are taken in turn from
+ * each group (a module or a course), so every part of the syllabus is covered and no group crowds out the others. The
+ * draw is deterministic for a seed (learner + assessment + attempt number), so a resumed attempt sees the same paper,
+ * and a new attempt sees a different one.
+ */
+export function drawQuestions(ids, { count, keep = [], seed = '', groupOf = () => '' } = {}) {
+  const pool = uniq(ids);
+  if (!count || count >= pool.length) return pool;
+  const kept = uniq(keep).filter(id => pool.includes(id)).slice(0, count);
+  const groups = new Map();
+  for (const id of deterministicOrder(pool.filter(id => !kept.includes(id)), seed)) {
+    const g = String(groupOf(id) ?? '');
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(id);
+  }
+  const keys = deterministicOrder([...groups.keys()], seed + ':groups');
+  const out = [...kept];
+  for (let i = 0; out.length < count; i++) {
+    let added = false;
+    for (const k of keys) { const xs = groups.get(k); if (i < xs.length && out.length < count) { out.push(xs[i]); added = true; } }
+    if (!added) break;
+  }
+  return out;
+}
+
+/** The options of a question in a stable shuffled order for one attempt (ids and the answer key never change). */
+export function orderOptions(options = [], seed = '') {
+  const byId = new Map(options.map(o => [String(o.id), o]));
+  return deterministicOrder([...byId.keys()], seed).map(id => byId.get(id));
+}
+
+/** Whole seconds left on an exam clock; null when the exam is not timed or has not started. */
+export function secondsLeft(startedAt, limitMinutes, now = Date.now()) {
+  const t = Date.parse(startedAt || '');
+  if (!(limitMinutes > 0) || !Number.isFinite(t)) return null;
+  return Math.max(0, Math.floor((t + limitMinutes * 60000 - now) / 1000));
+}
+
+/** Score per group (module or course) for an exam report: [{ key, earned, max, percent, items }]. */
+export function groupBreakdown(questions, detail, groupOf = q => q.module_id) {
+  const out = new Map();
+  for (const q of questions) {
+    const x = detail.find(z => z.question_id === q.id);
+    if (!x || (!x.auto && !x.reviewed)) continue;
+    const k = groupOf(q) || '';
+    const d = out.get(k) || { key: k, earned: 0, max: 0, percent: 0, items: 0 };
+    d.earned += x.earned; d.max += x.max; d.items++;
+    out.set(k, d);
+  }
+  for (const d of out.values()) d.percent = d.max ? Math.round(d.earned / d.max * 100) : 0;
+  return [...out.values()];
 }

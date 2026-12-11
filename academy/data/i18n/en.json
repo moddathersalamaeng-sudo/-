@@ -904,7 +904,8 @@
       "knowledge_quiz": "Knowledge quiz",
       "scenario": "Scenario assessment",
       "practical": "Practical assessment",
-      "final": "Final assessment"
+      "final": "Final assessment",
+      "mock": "Full mock exam"
     },
     "asm": {
       "pendingBody": "Assessments are published only after a named expert checks every question and answer key.",
@@ -5025,5 +5026,29 @@
       "submitted": "submitted {date}",
       "complete": "Finish and send the result"
     }
+  },
+  "ex22": {
+    "start": "Start the exam (the clock starts)",
+    "continue": "Continue the exam",
+    "running": "The clock for this exam has started and keeps running if you leave the page. Time left: {left}.",
+    "cMinutes": "minutes (timed)",
+    "how1": "The exam is timed at {n} minutes. The clock starts when you press Start and keeps running if you leave the page.",
+    "how2": "{n} questions are drawn from a bank of {pool}, spread across every part of the syllabus, so each attempt is a different paper.",
+    "how3": "When the time runs out your answers are submitted as they stand; unanswered questions count as wrong.",
+    "clock": {
+      "left": "Time left",
+      "fiveMin": "Five minutes left in the exam."
+    },
+    "reportTitle": "Exam report",
+    "timeUsed": "You used {used} of {limit} minutes.",
+    "timedOut": "Time ran out and the paper was submitted automatically. {n} questions were unanswered and counted as wrong.",
+    "mins": "{m} min {s} s",
+    "byModule": "Your score in each module of the course (weakest first)",
+    "byCourse": "Your score in each course of the syllabus (weakest first)",
+    "module": "Module",
+    "course": "Course",
+    "mockType": "Full mock exams",
+    "mockLede": "A long, timed exam that draws from every course in the academy. It measures your overall readiness before a certification exam or at the end of the path.",
+    "cardMeta": "{n} questions from a bank of {pool} · pass {pass}% · {m} minutes, timed"
   }
 }

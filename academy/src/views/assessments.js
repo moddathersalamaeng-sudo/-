@@ -12,7 +12,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { dataRegion, EmptyState, Badge, Button, Table, ProgressBar } from '../ui/components.js';
-import { deterministicOrder, scoreAttempt, domainBreakdown, competencyBreakdown, optionFeedback, assessmentIntegrity, AUTO_TYPES, UNKNOWN } from '../domain/assessments.mjs';
+import { deterministicOrder, scoreAttempt, domainBreakdown, competencyBreakdown, optionFeedback, assessmentIntegrity, drawQuestions, orderOptions, secondsLeft, groupBreakdown, AUTO_TYPES, UNKNOWN } from '../domain/assessments.mjs';
 import { MASTERY_THRESHOLD, WEAK_THRESHOLD, completedTargets } from '../domain/learner-model.mjs';
 import { buildStages, stageProgress, sanitizeDraft, resultInsights } from '../domain/guided.mjs';
 import { mistakesBlock } from '../ui/coach.js';
@@ -41,8 +41,16 @@ function assessmentCard(ctx, a, learner) {
     h('p', { class: 'eyebrow' }, t('p7.asmKind.' + a.kind)),
     h('h3', null, h('a', { href: `#/assessments/${a.slug}` }, L(ctx, a.title))),
     a.kind === 'practical' ? h('p', null, t('rv19.practicalLede')) : a.description ? h('p', null, L(ctx, a.description)) : null,
-    h('p', { class: 'note' }, t('p7.asm.meta', { n: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score) }), a.estimated_minutes ? ' · ' + minutes(ctx, a.estimated_minutes) : ''),
+    cardMeta(ctx, a),
     h('div', { class: 'badges' }, resultBadge(ctx, at), a.allow_unknown ? Badge({ label: t('p7.asm.unknownAllowed'), tone: 'neutral' }) : null, isReviewer(ctx) ? govBadge(ctx, a) : null));
+}
+
+/** One line under an assessment card: questions, pass mark and time; a timed exam says how many items its paper draws. */
+function cardMeta(ctx, a) {
+  const { t, i18n } = ctx;
+  const ig = assessmentIntegrity(a);
+  if (ig.time_limit_minutes) return h('p', { class: 'note' }, t('ex22.cardMeta', { n: i18n.number(ig.draw_count || a.question_ids.length), pool: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score), m: i18n.number(ig.time_limit_minutes) }));
+  return h('p', { class: 'note' }, t('p7.asm.meta', { n: i18n.number(a.question_ids.length), pass: i18n.number(a.scoring.passing_score) }), a.estimated_minutes ? ' · ' + minutes(ctx, a.estimated_minutes) : '');
 }
 
 /**
@@ -53,31 +61,34 @@ function assessmentCard(ctx, a, learner) {
 export function assessmentsView(ctx, match = {}) {
   const { t, i18n } = ctx;
   const head = pageHead(ctx, { eyebrow: t('assessments.eyebrow'), title: t('assessments.title'), lede: t('x10a.asm.lede'), actions: [linkBtn('#/assessments/history', t('assessments.history'))] });
-  const q = { academy: match.query?.academy || '', type: match.query?.type === 'course' ? 'course' : 'diagnostic' };
+  const q = { academy: match.query?.academy || '', type: ['course', 'mock'].includes(match.query?.type) ? match.query.type : 'diagnostic' };
   const region = dataRegion({ t, load: () => loadAll(ctx), render: ({ content, learner }) => {
     const xs = content.assessments;
     if (!xs.length) return EmptyState({ title: t('assessments.empty'), body: t('p7.asm.pendingBody'), iconName: 'lock', action: linkBtn('#/library', t('nav.items.library')) });
     const courseById = id => content.byId(content.courses, id);
     const keys = [...ACADEMIES.map(a => a.key), 'general'];
-    const groups = Object.fromEntries(keys.map(k => [k, { diagnostic: [], course: [] }]));
+    const groups = Object.fromEntries(keys.map(k => [k, { diagnostic: [], course: [], mock: [] }]));
     for (const a of xs) {
       const type = ASSESSMENT_TYPE(a);
       if (type === 'quiz') continue;
       const k = academyOfAssessment(a, courseById);
       (groups[k] || groups.general)[type].push(a);
     }
-    const tabsKeys = keys.filter(k => groups[k].diagnostic.length || groups[k].course.length);
+    const tabsKeys = keys.filter(k => groups[k].diagnostic.length || groups[k].course.length || groups[k].mock.length);
     const initial = Math.max(0, tabsKeys.indexOf(q.academy));
     const order = { final: 1, practical: 2 };
     const panel = k => () => {
       const g = groups[k];
       const box = h('div', { class: 'asm-panel', dataset: { academy: k } });
-      const typePick = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': t('x10a.asm.type') }, ['diagnostic', 'course'].map(ty => h('label', { class: 'seg-opt' },
+      const types = ['diagnostic', 'course', ...(g.mock.length ? ['mock'] : [])];
+      const typePick = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': t('x10a.asm.type') }, types.map(ty => h('label', { class: 'seg-opt' },
         h('input', { type: 'radio', name: 'asm-type-' + k, value: ty, checked: q.type === ty, onchange: () => { q.type = ty; paint(); setHashQuery('/assessments', { academy: k, type: ty }); } }),
-        h('span', null, t('x10a.asm.types.' + ty), ' ', h('span', { class: 'note' }, '(', i18n.number(g[ty].length), ')')))));
+        h('span', null, ty === 'mock' ? t('ex22.mockType') : t('x10a.asm.types.' + ty), ' ', h('span', { class: 'note' }, '(', i18n.number(g[ty].length), ')')))));
       const list = h('div', { class: 'asm-list' });
       let paint = () => {
-        if (q.type === 'diagnostic') {
+        if (q.type === 'mock' && g.mock.length) {
+          list.replaceChildren(h('p', { class: 'note' }, icon('clock'), ' ', t('ex22.mockLede')), h('div', { class: 'cards' }, g.mock.map(a => assessmentCard(ctx, a, learner))));
+        } else if (q.type === 'diagnostic') {
           list.replaceChildren(g.diagnostic.length ? h('div', { class: 'cards' }, g.diagnostic.sort((a, b) => (a.kind === 'readiness' ? -1 : 0) - (b.kind === 'readiness' ? -1 : 0)).map(a => assessmentCard(ctx, a, learner)))
             : EmptyState({ title: t('x10a.asm.noneDiag'), body: t('x10a.asm.noneDiagBody'), level: 3 }));
         } else {
@@ -95,7 +106,7 @@ export function assessmentsView(ctx, match = {}) {
       };
       paint();
       const typeHead = h('h2', { class: 'h-sm' });
-      const paintHead = () => { typeHead.textContent = t('x10a.asm.types.' + q.type); };
+      const paintHead = () => { typeHead.textContent = q.type === 'mock' ? t('ex22.mockType') : t('x10a.asm.types.' + q.type); };
       const repaint = paint; paint = () => { paintHead(); repaint(); };
       paintHead();
       box.append(typePick, typeHead, list, h('p', { class: 'note' }, icon('info'), ' ', t('x10a.asm.quizNote')));
@@ -111,13 +122,15 @@ export function assessmentsView(ctx, match = {}) {
 
 /* ------------------------------------------------------------------ take an assessment */
 
-function answerInput(ctx, q, answers, allowUnknown) {
+function answerInput(ctx, q, answers, allowUnknown, optionSeed = null) {
   const { t } = ctx;
   const name = 'q-' + q.id;
   const auto = AUTO_TYPES.includes(q.type);
   let control;
+  /* Phase 22: in exam mode the options of a single-choice item are shown in a shuffled order for each attempt. */
+  const opts = optionSeed && q.type === 'single_choice' ? orderOptions(q.options || [], optionSeed + q.id) : (q.options || []);
   if (q.type === 'single_choice' || q.type === 'true_false') {
-    control = h('div', { class: 'opts' }, (q.options || []).map(o => h('label', { class: 'choice' },
+    control = h('div', { class: 'opts' }, opts.map(o => h('label', { class: 'choice' },
       h('input', { type: 'radio', name, value: String(o.id), onchange: () => { answers[q.id] = o.id; } }), h('span', null, L(ctx, o.text)))));
   } else if (q.type === 'multiple_choice') {
     control = h('div', { class: 'opts' }, h('p', { class: 'note' }, t('p7.asm.selectAll')), (q.options || []).map(o => h('label', { class: 'choice' },
@@ -216,7 +229,14 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const attemptNo = mine.length + 1;
   const qmap = new Map(content.questions.map(q => [q.id, q]));
   const missingQ = a.question_ids.filter(id => !qmap.has(id));
-  const ordered = (integ.randomize_questions ? deterministicOrder(a.question_ids, ctx.session.user.id + a.id + attemptNo) : a.question_ids).map(id => qmap.get(id)).filter(Boolean);
+  /* Phase 22 (exam mode): a timed final or mock exam draws its paper from the whole bank, spread across every module or
+   * course, so a retake is a new paper rather than the same 60 questions again. */
+  const seed = ctx.session.user.id + a.id + attemptNo;
+  const groupKey = integ.draw_by === 'course' ? 'course_id' : 'module_id';
+  const paper = integ.draw_count ? drawQuestions(a.question_ids.filter(id => qmap.has(id)), { count: integ.draw_count, keep: integ.draw_keep, seed, groupOf: id => qmap.get(id)?.[groupKey] }) : a.question_ids;
+  const ordered = (integ.randomize_questions ? deterministicOrder(paper, seed) : paper).map(id => qmap.get(id)).filter(Boolean);
+  const timed = integ.time_limit_minutes != null;
+  const paperOf = at => Array.isArray(at?.question_ids) ? at.question_ids.map(id => qmap.get(id)).filter(Boolean) : ordered;
   const course = content.byId(content.courses, a.course_id);
   const limitReached = integ.attempt_limit != null && mine.length >= integ.attempt_limit;
   const last = latest(learner.attempts, a.id);
@@ -229,7 +249,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const lede = a.kind === 'practical' ? t('rv19.practicalLede') : a.description ? L(ctx, a.description) : null;
   const head = pageHead(ctx, { eyebrow: t('p7.asmKind.' + a.kind), title: L(ctx, a.title), lede });
   const result = h('section', { class: 'result', id: 'asm-result', tabindex: '-1', 'aria-live': 'polite' });
-  const previous = last ? renderResult(ctx, a, ordered, last, content, learner, true) : null;
+  const previous = last ? renderResult(ctx, a, paperOf(last), last, content, learner, true) : null;
   const factsPanel = h('details', { class: 'panel gx-facts' }, h('summary', null, t('g12b.asm.details')),
     facts([
       [t('p7.asm.questions'), i18n.number(ordered.length)],
@@ -254,7 +274,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       h('p', { class: 'eyebrow' }, t('p7.asm.qnum', { n: i18n.number(i + 1), total: i18n.number(ordered.length) }), ' · ', t('p7.qtype.' + q.type), ' · ', t('p7.asm.points', { n: i18n.number(q.weight || 1) })),
       q.scenario ? h('p', { class: 'scenario' }, L(ctx, q.scenario)) : null,
       h('h2', { class: 'qprompt', id: 'qp-' + q.id }, L(ctx, q.prompt)),
-      answerInput(ctx, q, answers, a.allow_unknown === true),
+      answerInput(ctx, q, answers, a.allow_unknown === true, integ.randomize_options ? seed : null),
       h('p', { class: 'err', id: 'qe-' + q.id, 'aria-live': 'polite' }));
     applyAnswer(card, q, answers[q.id]);
     return card;
@@ -269,10 +289,32 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   /* ---- autosave (D-89) */
   const saveLine = h('p', { class: 'note gx-save', role: 'status', 'aria-live': 'polite', dataset: { saved: restored ? 'restored' : 'idle' } }, restored ? t('g12b.asm.restored') : '');
   let saveTimer = null;
+  /* ---- Phase 22: exam clock. The time starts when the learner presses Start and keeps running if they leave the page;
+   * when it reaches zero the paper is submitted as it stands (unanswered items score zero). */
+  const clock = { startedAt: timed ? (restored?.started_at || null) : null, timer: null, warned: false, done: false };
+  const clockBox = h('div', { class: 'exam-clock', role: 'timer', hidden: true, dataset: { state: 'idle' } });
+  const clockLive = h('p', { class: 'sr-only', 'aria-live': 'assertive' });
+  const fmtClock = sec => { const m = Math.floor(sec / 60), x = sec % 60; return i18n.number(m) + ':' + String(x).padStart(2, '0').replace(/\d/g, d => i18n.number(Number(d))); };
+  const tick = () => {
+    if (!clock.startedAt || clock.done) return;
+    if (clock.timer && !clockBox.isConnected) { clearInterval(clock.timer); clock.timer = null; return; } /* the learner left the page; the start time is saved */
+    const left = secondsLeft(clock.startedAt, integ.time_limit_minutes);
+    clockBox.hidden = false;
+    clockBox.dataset.state = left <= 300 ? 'warn' : 'run';
+    clockBox.replaceChildren(icon('clock'), ' ', h('span', null, t('ex22.clock.left')), ' ', h('strong', { dir: 'ltr' }, fmtClock(left)));
+    if (left <= 300 && !clock.warned) { clock.warned = true; clockLive.textContent = t('ex22.clock.fiveMin'); }
+    if (left <= 0) { clock.done = true; clearInterval(clock.timer); clock.timer = null; submit({ timedOut: true }); }
+  };
+  const startClock = () => {
+    if (!timed) return;
+    if (!clock.startedAt) { clock.startedAt = new Date().toISOString(); saveNow(); }
+    if (!clock.timer) clock.timer = setInterval(tick, 1000);
+    tick();
+  };
   const saveNow = async () => {
     if (!ctx.repos.assessmentDrafts) return;
     try {
-      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString() });
+      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString(), ...(clock.startedAt ? { started_at: clock.startedAt } : {}) });
       saveLine.dataset.saved = 'ok'; saveLine.textContent = t('g12b.asm.saved');
     } catch { saveLine.dataset.saved = 'error'; saveLine.textContent = t('g12b.asm.saveFailed'); }
   };
@@ -353,10 +395,11 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       })));
   }
 
-  const submit = async () => {
+  const submit = async ({ timedOut = false } = {}) => {
+    if (submit.busy) return;
     const open = ordered.filter(q => !answered(q, answers[q.id]));
     clearErrors(ordered.map(q => q.id));
-    if (open.length) {
+    if (open.length && !timedOut) {
       markOpen(open.map(q => q.id));
       const jump = q => { if (st.view === 'guided') go(stageOfQ(q.id)); cardOf(q.id)?.querySelector('input:not([disabled]),textarea,select')?.focus(); };
       summary.replaceChildren(h('p', null, t('p7.asm.unanswered', { n: i18n.number(open.length) })), h('ul', null, open.map(q => h('li', null,
@@ -365,12 +408,19 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       return;
     }
     summary.hidden = true;
+    submit.busy = true;
     clearTimeout(saveTimer);
+    if (clock.timer) { clearInterval(clock.timer); clock.timer = null; }
+    clock.done = true; clockBox.hidden = true;
     const s = scoreAttempt(a, ordered, answers);
+    const now = new Date();
     const attempt = {
-      id: `${a.id}-${Date.now()}`, assessment_id: a.id, attempt_no: attemptNo, submitted_at: new Date().toISOString(), answers,
+      id: `${a.id}-${Date.now()}`, assessment_id: a.id, attempt_no: attemptNo, submitted_at: now.toISOString(), answers,
       score: s.percent, earned: s.earned, max: s.max, passed: s.passed, pending_review: s.pending_review, unknown: s.unknown,
-      competency_breakdown: competencyBreakdown(ordered, s.detail), domain_breakdown: domainBreakdown(ordered, s.detail), detail: s.detail
+      competency_breakdown: competencyBreakdown(ordered, s.detail), domain_breakdown: domainBreakdown(ordered, s.detail), detail: s.detail,
+      question_ids: ordered.map(q => q.id),
+      ...(timed ? { time_limit_minutes: integ.time_limit_minutes, started_at: clock.startedAt, timed_out: timedOut, unanswered: open.length,
+        seconds_used: clock.startedAt ? Math.min(integ.time_limit_minutes * 60, Math.max(0, Math.round((now - Date.parse(clock.startedAt)) / 1000))) : null } : {})
     };
     await ctx.repos.assessmentAttempts.save(attempt);
     try { await ctx.repos.assessmentDrafts?.remove(a.id); } catch { /* a failed clean-up never blocks the result */ }
@@ -386,7 +436,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
 
   const form = h('form', { class: 'asm-form', novalidate: true, dataset: { view: st.view }, onsubmit: e => { e.preventDefault(); submit(); },
     oninput: queueSave, onchange: () => { queueSave(); if (st.view === 'guided') { const { pr, rail } = stageStates(); railBox.querySelectorAll('.gx-step').forEach((el, i) => { if (rail[i]) el.className = 'gx-step is-' + rail[i].state; }); progressBox.querySelector('[role=progressbar]')?.setAttribute('aria-valuenow', String(pr.answered)); const fill = progressBox.querySelector('.pbar-fill'); if (fill) fill.style.inlineSize = (pr.total ? pr.answered / pr.total * 100 : 0).toFixed(1) + '%'; const meta = progressBox.querySelector('.pbar-meta span[aria-hidden]'); if (meta) meta.textContent = t('g12b.asm.answeredOf', { n: i18n.number(pr.answered), total: i18n.number(pr.total) }); } } },
-    h('div', { class: 'gx-formtop' }, progressBox, viewToggle),
+    h('div', { class: 'gx-formtop' }, progressBox, viewToggle), clockBox, clockLive,
     railBox, summary, stageTitle, items, reviewBox,
     missingQ.length && isReviewer(ctx) ? h('p', { class: 'note' }, t('p7.asm.missingQuestions', { ids: missingQ.join(', ') })) : null,
     h('div', { class: 'btnrow gx-nav' }, back, next, submitBtn),
@@ -394,8 +444,14 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
 
   /* ---- start screen (L-A1, L-A6) */
   const pr0 = stageProgress(stages, isAnswered);
-  const start = () => { st.started = true; if (restored && st.view === 'guided' && stageProgress(stages, isAnswered).complete) return showReview(); render(); stageTitle.focus({ preventScroll: true }); };
+  const start = () => {
+    st.started = true;
+    if (timed) { startClock(); if (clock.done) return; }
+    if (restored && st.view === 'guided' && stageProgress(stages, isAnswered).complete) return showReview();
+    render(); stageTitle.focus({ preventScroll: true });
+  };
   const restart = async () => {
+    if (timed && clock.startedAt) return start(); /* a timed paper cannot be restarted to win time back */
     for (const k of Object.keys(answers)) delete answers[k];
     items.forEach((card, i) => { card.querySelectorAll('input').forEach(x => { x.checked = false; x.disabled = false; }); card.querySelectorAll('select').forEach(x => { x.value = ''; }); card.querySelectorAll('textarea').forEach(x => { x.value = ''; }); });
     st.stage = 0; st.visited = new Set([0]); st.review = false;
@@ -407,17 +463,21 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     h('h2', { id: 'gx-intro-h' }, t('g12b.asm.introTitle')),
     counterStrip(ctx, [
       [ordered.length, t('g12b.asm.cQuestions'), 'question'],
-      [a.estimated_minutes ? i18n.number(a.estimated_minutes) : '—', t('g12b.asm.cMinutes'), 'clock'],
+      timed ? [i18n.number(integ.time_limit_minutes), t('ex22.cMinutes'), 'clock'] : [a.estimated_minutes ? i18n.number(a.estimated_minutes) : '—', t('g12b.asm.cMinutes'), 'clock'],
       [i18n.number(a.scoring.passing_score) + '%', t('g12b.asm.cPass'), 'target'],
       stages.length > 1 ? [stages.length, t('g12b.asm.cStages'), 'steps'] : null
     ], { label: t('g12b.asm.introTitle') }),
-    h('ol', { class: 'gx-how' }, [t('g12b.asm.how1'), t('g12b.asm.how2'), t('g12b.asm.how3')].map(x => h('li', null, x))),
+    h('ol', { class: 'gx-how' }, (timed ? [t('ex22.how1', { n: i18n.number(integ.time_limit_minutes) }), integ.draw_count ? t('ex22.how2', { n: i18n.number(ordered.length), pool: i18n.number(a.question_ids.length) }) : null, t('ex22.how3'), t('g12b.asm.how3')].filter(Boolean)
+      : [t('g12b.asm.how1'), t('g12b.asm.how2'), t('g12b.asm.how3')]).map(x => h('li', null, x))),
+    timed && clock.startedAt ? h('p', { class: 'banner banner-warn', dataset: { clockStarted: 'true' } }, t('ex22.running', { left: fmtClock(secondsLeft(clock.startedAt, integ.time_limit_minutes) ?? 0) })) : null,
     h('p', { class: 'note gx-honest' }, icon('shield'), ' ', t('g12b.asm.honest')),
-    restored && pr0.answered
+    timed && clock.startedAt
+      ? h('div', { class: 'btnrow' }, Button({ label: t('ex22.continue'), onClick: start, attrs: { 'data-action': 'asm-resume' } }))
+      : restored && pr0.answered
       ? h('div', { class: 'btnrow' },
           Button({ label: t('g12b.asm.resume', { n: i18n.number(pr0.answered), total: i18n.number(pr0.total) }), onClick: start, attrs: { 'data-action': 'asm-resume' } }),
           Button({ label: t('g12b.asm.restart'), variant: 'quiet', onClick: restart, attrs: { 'data-action': 'asm-restart' } }))
-      : h('div', { class: 'btnrow' }, Button({ label: t('g12b.asm.start'), onClick: start, attrs: { 'data-action': 'asm-start' } }),
+      : h('div', { class: 'btnrow' }, Button({ label: timed ? t('ex22.start') : t('g12b.asm.start'), onClick: start, attrs: { 'data-action': 'asm-start' } }),
           h('button', { type: 'button', class: 'linkish', dataset: { action: 'asm-start-all' }, onclick: () => { st.view = 'all'; start(); } }, t('g12b.asm.viewAll'))));
 
   const prevBox = previous ? h('details', { class: 'panel prev' }, h('summary', null, t('p7.asm.previousResult')), previous) : null;
@@ -521,6 +581,7 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
     at.human_review ? h('p', { class: 'note', dataset: { humanReviewed: at.human_review.reference } }, icon('shield'), ' ', t('rv19.officialNow', { ref: at.human_review.reference })) : null,
     prBlock,
     at.unknown ? h('p', { class: 'note' }, t('p7.asm.unknownSummary', { n: i18n.number(at.unknown) })) : null,
+    examReport(ctx, a, questions, at, content),
     h('h3', null, t('p7.asm.byCompetency')),
     rows.length ? competencyBars(ctx, rows, { nameOf: compName }) : h('p', { class: 'note' }, t('p7.asm.noEvidenceYet')),
     compTable ? h('details', { class: 'gx-tableview' }, h('summary', null, t('g12b.res.asTable')), compTable) : null,
@@ -534,6 +595,30 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
       Button({ label: t('g12b.res.print'), variant: 'quiet', iconName: 'download', onClick: () => window.print(), attrs: { 'data-action': 'print-result' } }),
       linkBtn('#/assessments/history', t('assessments.history'), 'quiet')));
   return root;
+}
+
+/**
+ * Phase 22: the exam report under the score — time used, unanswered items when the time ran out, and the score for each
+ * module (course final) or course (mock exam), weakest first, so the learner knows exactly what to study before a retake.
+ */
+function examReport(ctx, a, questions, at, content) {
+  const { t, i18n } = ctx;
+  const integ = assessmentIntegrity(a);
+  if (!integ.draw_count && !at.time_limit_minutes) return null;
+  const byCourse = integ.draw_by === 'course';
+  const course = a.course_id ? content.byId(content.courses, a.course_id) : null;
+  const modName = id => { const m = (course?.modules || []).find(x => x.id === id); return m ? L(ctx, m.title) : id; };
+  const crsName = id => { const c = content.byId(content.courses, id); return c ? L(ctx, c.title) : id; };
+  const groups = groupBreakdown(questions, at.detail || [], q => byCourse ? q.course_id : q.module_id).sort((x, y) => x.percent - y.percent);
+  const mm = s => t('ex22.mins', { m: i18n.number(Math.floor(s / 60)), s: i18n.number(s % 60) });
+  return h('section', { class: 'exam-report', 'aria-labelledby': 'ex22-rep-h', dataset: { timedOut: String(!!at.timed_out) } },
+    h('h3', { id: 'ex22-rep-h' }, t('ex22.reportTitle')),
+    at.time_limit_minutes ? h('p', { class: at.timed_out ? 'banner banner-warn' : 'note' },
+      at.timed_out ? t('ex22.timedOut', { n: i18n.number(at.unanswered || 0) }) : t('ex22.timeUsed', { used: mm(at.seconds_used || 0), limit: i18n.number(at.time_limit_minutes) })) : null,
+    groups.length > 1 ? Table({ caption: byCourse ? t('ex22.byCourse') : t('ex22.byModule'), columns: [
+      { key: 'g', label: byCourse ? t('ex22.course') : t('ex22.module') }, { key: 'n', label: t('p7.asm.items'), num: true }, { key: 'p', label: t('p7.asm.percent'), num: true }, { key: 's', label: t('pf.thStatus') }],
+    rows: groups.map(g => { const b = band(g.percent); return { g: byCourse ? crsName(g.key) : modName(g.key), n: i18n.number(g.items), p: i18n.number(g.percent) + '%',
+      s: Badge({ label: t('p7.asm.band.' + b), tone: b === 'mastered' ? 'ok' : b === 'developing' ? 'info' : 'warn' }) }; }) }) : null);
 }
 
 /* ------------------------------------------------------------------ history */
