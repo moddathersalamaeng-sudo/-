@@ -6,7 +6,7 @@ const json = p => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url)
 const items = json('data/seed/questions.json').items;
 const longestIsKey = (q, lang) => q.options.reduce((a, o) => (o.text[lang].length > a.text[lang].length ? o : a)).id === q.correct_answer;
 
-for (const prefix of ['Q-Q-SUPPLIER-', 'Q-Q-CAPA-', 'Q-Q-AUDIT-']) {
+for (const prefix of ['Q-Q-SUPPLIER-', 'Q-Q-CAPA-', 'Q-Q-AUDIT-', 'Q-QMS-201-']) {
   const bank = items.filter(q => q.id.startsWith(prefix) && q.options?.length);
   test(`${prefix} bank: the right answer is no longer given away by being the longest option`, () => {
     for (const lang of ['ar', 'en']) {
