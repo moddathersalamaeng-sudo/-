@@ -79,7 +79,7 @@ for sfx, spec in {**prep_fix_a.FIX, **prep_fix_b.FIX}.items():
 
 # ---- 1b2. stronger wrong options for the other published banks, one module per course (PREFIX + FIX)
 import importlib  # noqa: E402
-BANK_FIXES = ["supplier_fix", "capa_fix", "audit_fix", "qms201_fix", "coq_fix", "lssgb_fix", "tools_fix", "spc_fix", "iso9001f_fix", "iso9001imp_fix", "iso9001aud_fix", "iso14001f_fix", "iso14001aud_fix", "iso45001f_fix", "iso45001aud_fix", "iso27001f_fix", "iso27001aud_fix", "isoims_fix", "iso101_fix", "isonc_fix", "isoread_fix", "isoaud_fix", "isorisk_fix", "pmokpi_fix", "pmodesign_fix", "pmpprep_fix", "pmagile_fix", "p3o_fix", "pm101_fix"]
+BANK_FIXES = ["supplier_fix", "capa_fix", "audit_fix", "qms201_fix", "coq_fix", "lssgb_fix", "tools_fix", "spc_fix", "iso9001f_fix", "iso9001imp_fix", "iso9001aud_fix", "iso14001f_fix", "iso14001aud_fix", "iso45001f_fix", "iso45001aud_fix", "iso27001f_fix", "iso27001aud_fix", "isoims_fix", "iso101_fix", "isonc_fix", "isoread_fix", "isoaud_fix", "isorisk_fix", "pmokpi_fix", "pmodesign_fix", "pmpprep_fix", "pmagile_fix", "p3o_fix", "pm101_fix", "exradar_fix"]
 for mod in BANK_FIXES:
     m = importlib.import_module(mod)
     for sfx, spec in m.FIX.items():
