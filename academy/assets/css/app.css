@@ -7,6 +7,10 @@ h1 { font-size: clamp(var(--fs-xl), 4.2vw, var(--fs-3xl)); letter-spacing: -.01e
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-lg); }
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { letter-spacing: 0; line-height: 1.35; }
+/* Phase 26: page and section titles in Arabic use the display face (Naskh); smaller headings keep the interface face.
+   Zero-specificity selector, so any component that sets its own heading font (drawer, journey, .h-sm) still wins. */
+:where(html[lang="ar"]) :is(h1, h2) { font-family: var(--font-arabic-display); }
+html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.5; }
 p { margin: 0 0 var(--s-4); max-width: var(--measure); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 img, svg { max-width: 100%; }

@@ -519,8 +519,11 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       [i18n.number(a.scoring.passing_score) + '%', t('g12b.asm.cPass'), 'target'],
       stages.length > 1 ? [stages.length, t('g12b.asm.cStages'), 'steps'] : null
     ], { label: t('g12b.asm.introTitle') }),
-    h('ol', { class: 'gx-how' }, (timed ? [t('ex22.how1', { n: i18n.number(integ.time_limit_minutes) }), integ.draw_count ? t('ex22.how2', { n: i18n.number(ordered.length), pool: i18n.number(a.question_ids.length) }) : null, t('ex22.how3'), t('g12b.asm.how3')].filter(Boolean)
-      : [t('g12b.asm.how1'), t('g12b.asm.how2'), t('g12b.asm.how3')]).map(x => h('li', null, x))),
+    /* Phase 26 (simpler start page): the four counters, then the instructions in two short lines; everything else
+       stays under "Details". */
+    h('ol', { class: 'gx-how' }, (timed
+      ? [t('ex22.brief1', { n: i18n.number(integ.time_limit_minutes) }), integ.draw_count ? t('ex22.brief2', { n: i18n.number(ordered.length), pool: i18n.number(a.question_ids.length) }) : t('g12b.asm.how3')]
+      : [t('g12b.asm.brief1'), t('g12b.asm.how3')]).map(x => h('li', null, x))),
     timed && clock.startedAt ? h('p', { class: 'banner banner-warn', dataset: { clockStarted: 'true' } }, t('ex22.running', { left: fmtClock(secondsLeft(clock.startedAt, integ.time_limit_minutes) ?? 0) })) : null,
     h('p', { class: 'note gx-honest' }, icon('shield'), ' ', t('g12b.asm.honest')),
     timed && clock.startedAt

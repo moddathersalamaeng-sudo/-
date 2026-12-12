@@ -4,6 +4,9 @@
 @font-face { font-family: "CIA Arabic"; src: url("../fonts/IBMPlexSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "CIA Arabic"; src: url("../fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "CIA Arabic"; src: url("../fonts/IBMPlexSansArabic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Phase 26: an Arabic display face for the large headings only (h1, h2); the interface stays in IBM Plex Sans Arabic.
+   Noto Naskh Arabic Bold, Arabic subset, SIL Open Font License (assets/fonts/OFL-NotoNaskhArabic.txt). */
+@font-face { font-family: "CIA Arabic Display"; src: url("../fonts/NotoNaskhArabic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 
 :root {
   /* brand */
@@ -18,6 +21,7 @@
   --font-latin-display: Georgia, "Times New Roman", "Noto Serif", serif;
   --font-latin-body: Aptos, Calibri, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-arabic: "CIA Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+  --font-arabic-display: "CIA Arabic Display", var(--font-arabic);
   --font-display: var(--font-latin-display); --font-body: var(--font-latin-body);
   --fs-xs: .8125rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.5625rem; --fs-2xl: 1.953rem; --fs-3xl: 2.441rem;
   --lh-body: 1.6; --lh-tight: 1.2;

@@ -124,7 +124,7 @@ try:
         before_start_hidden = page.locator('.asm-form').is_hidden() and page.locator('.qcard:visible').count() == 0
         honest = page.locator('.gx-intro .gx-honest').count() == 1
         record('start screen: counters (questions, minutes, pass mark, stages), three "how it works" lines, the honesty line; no question shown before Start',
-               vals[:3] == [str(nq), str(READY.get('estimated_minutes', '—')), f'{READY["scoring"]["passing_score"]}%'] and page.locator('.gx-how li').count() == 3 and honest and before_start_hidden, [vals, before_start_hidden])
+               vals[:3] == [str(nq), str(READY.get('estimated_minutes', '—')), f'{READY["scoring"]["passing_score"]}%'] and page.locator('.gx-how li').count() == 2 and honest and before_start_hidden, [vals, before_start_hidden])
 
         # ---------- 2. Stages ----------
         page.click('[data-action=asm-start]'); page.wait_for_timeout(200)
