@@ -77,6 +77,27 @@ for sfx, spec in {**prep_fix_a.FIX, **prep_fix_b.FIX}.items():
         q["version"] = "1.2.0"; q["governance"] = gov("1.2.0", q["governance"]); seal(q)
     fixed += 1
 
+# ---- 1b2. stronger wrong options for the other published banks, one module per course (PREFIX + FIX)
+import importlib  # noqa: E402
+BANK_FIXES = ["supplier_fix"]
+for mod in BANK_FIXES:
+    m = importlib.import_module(mod)
+    for sfx, spec in m.FIX.items():
+        q = qs[m.PREFIX + sfx]
+        before = content_hash(q)
+        for o in q["options"]:
+            if o["id"] in spec.get("o", {}):
+                assert o["id"] != q["correct_answer"], (mod, sfx, o["id"])
+                ar, en, why_ar, why_en = spec["o"][o["id"]]
+                o["text"] = {"ar": ar, "en": en}; o["why"] = {"ar": why_ar, "en": why_en}
+            elif o["id"] == q["correct_answer"] and "r" in spec:
+                o["text"] = bi(spec["r"])
+        if content_hash(q) != before:
+            parts = (q.get("version") or "1.0.0").split(".")
+            nv = f"{parts[0]}.{int(parts[1]) + 1}.0"
+            q["version"] = nv; q["governance"] = gov(nv, q["governance"]); seal(q)
+        fixed += 1
+
 # ---- 1c. an exam-focus block for each CMQ/OE preparation lesson (models, numbers and traps the 2026 BoK applies)
 import cmqoe_exam_focus  # noqa: E402
 crs = courses[COURSE]; before = content_hash(crs); focused = 0
