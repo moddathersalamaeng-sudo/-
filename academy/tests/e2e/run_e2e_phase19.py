@@ -91,6 +91,17 @@ def supabase(route):
                     if (res.get('items', {}).get(it['question_id'], {}).get('picks', {}) or {}).get(c['id']) not in ('meets', 'partial', 'not_yet'): return err(route, 'unscored_criterion')
             r.update(status='completed', result=res, completed_at='2026-12-06T13:00:00Z'); return j(route, r)
         return err(route, 'unknown function', 404)
+    if path == '/rest/v1/user_data':  # the progress mirror (Phase 25): own rows only, like the "user_data: own rows" policy
+        mine = DB.setdefault('user_data', {}).setdefault(me['id'], {})
+        if req.method == 'GET':
+            pat = (q.get('key') or ['like.%'])[0]
+            pre = pat[5:].rstrip('*%') if pat.startswith('like.') else ''
+            return j(route, [{'key': k, 'value': v} for k, v in mine.items() if k.startswith(pre)])
+        if req.method == 'POST':
+            for it in (body if isinstance(body, list) else [body]):
+                if it.get('user_id') != me['id']: return err(route, 'new row violates row-level security policy', 403, '42501')
+                mine[it['key']] = it['value']
+            return j(route, [], 201)
     if path == '/rest/v1/cia_review_requests':
         if req.method == 'GET':
             def visible(x):
@@ -212,6 +223,11 @@ try:
         ptxt = page.inner_text('.prev')
         record('the result shows the reviewer\'s name, levels and feedback; the self-review form is read-only now; no stray "null" text', 'Reviewer One' in ptxt and 'null' not in page.inner_text('main') and 'عمل جيد' in ptxt and page.locator('.prev .rv19-self input:not([disabled])').count() == 0, ptxt[:120])
         page.screenshot(path=str(EVID / 'p19-reviewed-ar.png'), full_page=True)
+        page.wait_for_timeout(2500)  # the progress mirror pushes after a short pause
+        mirror = DB.get('user_data', {}).get(USERS['tok-learner']['id'], {})
+        att_row = json.loads(mirror.get('cia:v1:local:assessment_attempts') or '{"items": []}')['items']
+        record('progress mirror: the signed-in learner\'s attempts are copied to their own account rows, the same as on the device',
+               bool(att_row) and att_row[-1].get('id') == at3.get('id') and USERS['tok-reviewer']['id'] not in DB.get('user_data', {}), sorted(mirror)[:6])
         # limits
         lid = USERS['tok-learner']['id']
         for k in range(3): DB['rows'].append({**DB['rows'][0], 'id': str(uuid.uuid4()), 'attempt_id': f'x-{k}', 'status': 'open', 'reference': f'CIA-R-2612-LIM00{k}', 'learner_id': lid, 'result': None})
