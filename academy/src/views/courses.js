@@ -758,7 +758,7 @@ export function knowledgeCheck(ctx, q, lessonId = null) {
     }
     const verdict = answer === UNKNOWN ? 'unknown' : ok ? 'ok' : 'bad';
     fb.replaceChildren(h('div', { class: ['kc-fb', 'kc-fb-' + verdict] },
-      h('p', { class: 'kc-verdict' }, icon(verdict === 'ok' ? 'check' : verdict === 'bad' ? 'close' : 'info'), ' ',
+      h('p', { class: ['kc-verdict', verdict === 'ok' ? 'oksum' : verdict === 'bad' ? 'errsum' : null] }, icon(verdict === 'ok' ? 'check' : verdict === 'bad' ? 'close' : 'info'), ' ',
         answer === UNKNOWN ? t('p7.asm.unknownFeedback') : ok ? t('p7.asm.correct') : t('p7.asm.incorrect')),
       f?.chosen && !ok ? h('p', null, h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.why)) : null,
       f?.correct ? h('p', null, h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), ' — ', L(ctx, f.correct.why)) : null,

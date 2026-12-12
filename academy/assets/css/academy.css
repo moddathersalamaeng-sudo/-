@@ -476,7 +476,7 @@ html[lang="ar"] .lesson .lblock p, html[lang="ar"] .lesson .lblock li { line-hei
 .lesson-obj .h-sm { display: flex; align-items: center; gap: var(--s-2); margin-block-end: var(--s-2); }
 
 /* Questions: each option is a card with a letter; the pick is filled; after checking, right and wrong are marked in place. */
-.opts .choice, .kc .choice { position: relative; display: flex; align-items: center; gap: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); background: var(--surface); cursor: pointer; min-block-size: 52px; margin: 0; transition: border-color .15s, background-color .15s; }
+.opts .choice, .kc .choice { position: relative; display: flex; align-items: center; gap: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); background: var(--surface); cursor: pointer; min-block-size: 52px; margin: 0; transition: border-color .15s; }
 .opts .choice:hover, .kc .choice:hover { border-color: var(--line-strong); }
 .opts .choice:has(input:checked), .kc .choice:has(input:checked) { border-color: var(--ink); background: var(--accent-tint); }
 .opts .choice:has(input:focus-visible), .kc .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -497,6 +497,7 @@ html[lang="ar"] .lesson .lblock p, html[lang="ar"] .lesson .lblock li { line-hei
 .kc-fb-ok { border-inline-start-color: var(--ok); }
 .kc-fb-bad { border-inline-start-color: var(--bad); }
 .kc-fb-unknown { border-inline-start-color: var(--info); }
+.kc-fb .kc-verdict { border: 0; background: none; padding: 0; margin: 0 0 var(--s-2); }
 .kc-verdict { display: flex; align-items: center; gap: var(--s-2); font-weight: 700; font-size: var(--fs-md); }
 .kc-fb-ok .kc-verdict { color: var(--ok); } .kc-fb-bad .kc-verdict { color: var(--bad); } .kc-fb-unknown .kc-verdict { color: var(--info); }
 .qcard .qprompt { line-height: 1.8; }
