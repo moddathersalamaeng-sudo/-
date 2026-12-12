@@ -488,9 +488,9 @@ html[lang="ar"] .lesson .lblock p, html[lang="ar"] .lesson .lblock li { line-hei
 .kc .fs.opts { gap: var(--s-2); }
 .kc .kc-prompt { font-size: var(--fs-md); font-weight: 700; color: var(--ink); line-height: 1.8; margin-block-end: var(--s-3); padding: 0; }
 .choice.is-correct { border-color: var(--ok) !important; background: var(--ok-tint) !important; }
-.choice.is-correct .opt-key { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.choice.is-correct .opt-key, .choice.is-correct:has(input:checked) .opt-key { background: var(--ok); border-color: var(--ok); color: var(--surface); }
 .choice.is-wrong { border-color: var(--bad) !important; background: var(--bad-tint) !important; }
-.choice.is-wrong .opt-key { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.choice.is-wrong .opt-key, .choice.is-wrong:has(input:checked) .opt-key { background: var(--bad); border-color: var(--bad); color: var(--surface); }
 .kc-fb { border: 1px solid var(--line); border-inline-start-width: 4px; border-radius: var(--r-md); padding: var(--s-4); background: var(--surface); }
 .kc-fb p { margin-block-end: var(--s-2); }
 .kc-fb p:last-child { margin-block-end: 0; }
