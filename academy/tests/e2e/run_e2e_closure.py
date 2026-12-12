@@ -173,7 +173,7 @@ with sync_playwright() as p:
         offline = get('./academy/sw-probe.txt')
         ctx.set_offline(False)
         record('service worker: hub files stay stale-while-revalidate; Academy files are network-first (new build on the first visit) and still served offline from cache',
-               first == ('v1', 'v1') and second == ('v1', 'v2') and offline == 'v2' and any('1.0.2-2026-12-12-academy' in k for k in version), f'{version} {first} {second} {offline}')
+               first == ('v1', 'v1') and second == ('v1', 'v2') and offline == 'v2' and any('1.0.3-2026-12-12-academy' in k for k in version), f'{version} {first} {second} {offline}')
         ctx.close()
     finally:
         hub_probe.unlink(missing_ok=True); aca_probe.unlink(missing_ok=True)

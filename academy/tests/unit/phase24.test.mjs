@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { drawQuestions, drawByQuota, assessmentIntegrity, groupBreakdown } from '../../src/domain/assessments.mjs';
+import { sanitizeDraft } from '../../src/domain/guided.mjs';
+
+const json = p => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
+const asms = json('data/seed/assessments.json').items;
+const qs = new Map(json('data/seed/questions.json').items.map(q => [q.id, q]));
+const mock = asms.find(a => a.id === 'ASM-CMQOE-MOCK-2026');
+
+test('seed: the CMQ/OE 2026 mock draws 165 questions in 258 minutes with the ASQ 2026 area counts', () => {
+  assert.ok(mock, 'mock exists');
+  const i = assessmentIntegrity(mock);
+  assert.equal(i.draw_by, 'bok'); assert.equal(i.draw_count, 165); assert.equal(i.timed, true); assert.equal(mock.integrity.time_limit_minutes, 258);
+  assert.deepEqual(Object.values(i.draw_quota).reduce((x, y) => x + y, 0), 165);
+  const cert = json('data/seed/certifications.json').items.find(c => c.id === mock.certification_id);
+  assert.deepEqual(Object.values(mock.integrity.draw_quota), cert.domains.map(d => d.questions));
+  for (const id of mock.question_ids) {
+    const q = qs.get(id);
+    assert.ok(q && q.type === 'single_choice' && q.governance.content_status === 'published', id);
+    assert.ok(Number.isInteger(mock.bok_areas[id]) && mock.bok_areas[id] >= 0 && mock.bok_areas[id] <= 6, id);
+  }
+  assert.match(mock.description.en, /not ASQ/);
+});
+
+test('draw: a paper meets every area quota and differs between attempts', () => {
+  const groupOf = id => mock.bok_areas[id];
+  const p1 = drawQuestions(mock.question_ids, { count: 165, seed: 'u1:a:1', groupOf, quota: mock.integrity.draw_quota });
+  const p2 = drawQuestions(mock.question_ids, { count: 165, seed: 'u1:a:2', groupOf, quota: mock.integrity.draw_quota });
+  assert.equal(p1.length, 165); assert.equal(new Set(p1).size, 165);
+  const by = {}; for (const id of p1) by[groupOf(id)] = (by[groupOf(id)] || 0) + 1;
+  for (const [k, n] of Object.entries(mock.integrity.draw_quota)) assert.equal(by[k], n, 'area ' + k);
+  assert.notDeepEqual(p1, p2);
+  assert.deepEqual(drawQuestions(mock.question_ids, { count: 165, seed: 'u1:a:1', groupOf, quota: mock.integrity.draw_quota }), p1);
+});
+
+test('draw: a short area is filled from the others so the paper keeps its size', () => {
+  const ids = ['a1', 'b1', 'b2', 'b3', 'b4', 'c1', 'c2', 'c3'];
+  const out = drawByQuota(ids, { count: 6, seed: 's', groupOf: id => id[0], quota: { a: 3, b: 2, c: 1 } });
+  assert.equal(out.length, 6); assert.ok(out.includes('a1'));
+});
+
+test('report: area 0 is scored as its own group', () => {
+  const qq = [{ id: 'x', a: 0 }, { id: 'y', a: 1 }];
+  const g = groupBreakdown(qq, [{ question_id: 'x', auto: true, earned: 1, max: 1 }, { question_id: 'y', auto: true, earned: 0, max: 1 }], q => q.a);
+  assert.deepEqual(g.map(x => [x.key, x.percent]).sort(), [[0, 100], [1, 0]]);
+});
+
+test('new CMQ/OE questions: bilingual, four options with reasons, and the key is not usually the longest option', () => {
+  const nq = [...qs.values()].filter(q => /^Q-CMQOE-PREP-N/.test(q.id));
+  assert.equal(nq.length, 70);
+  let longest = 0;
+  for (const q of nq) {
+    assert.equal(q.options.length, 4, q.id);
+    for (const o of q.options) assert.ok(o.text.ar && o.text.en && o.why.ar && o.why.en, q.id + o.id);
+    assert.ok(q.explanation.ar.length > 60 && q.explanation.en.length > 60, q.id);
+    const max = q.options.reduce((m, o) => o.text.en.length > m.text.en.length ? o : m);
+    if (max.id === q.correct_answer) longest++;
+  }
+  assert.ok(longest / nq.length <= 0.5, `${longest} of ${nq.length} keys are the longest option`);
+});
+
+test('draft: flags survive only for questions on the paper', () => {
+  const now = Date.parse('2026-12-12T10:00:00Z');
+  const base = { assessment_id: 'A', answers: { q1: 'a' }, updated_at: '2026-12-12T09:00:00Z' };
+  assert.deepEqual(sanitizeDraft({ ...base, flags: ['q2', 'zz'] }, { assessmentId: 'A', questionIds: ['q1', 'q2'], now }).flags, ['q2']);
+  assert.equal('flags' in sanitizeDraft({ ...base, flags: ['zz'] }, { assessmentId: 'A', questionIds: ['q1', 'q2'], now }), false);
+});

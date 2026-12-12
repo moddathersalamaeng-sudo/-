@@ -83,10 +83,10 @@ test('seed: every Phase 20 final is a timed exam drawn from a bank larger than i
   }
 });
 
-test('seed: four mock exams, one per academy, listed under their academy', () => {
+test('seed: four mock exams, one per academy, listed under their academy (plus certification mocks from Phase 24)', () => {
   const asm = json('data/seed/assessments.json').items;
   const mocks = asm.filter(a => a.kind === 'mock');
-  assert.deepEqual(mocks.map(a => academyOfAssessment(a)).sort(), ['excellence', 'iso', 'pmi', 'quality']);
+  assert.deepEqual(mocks.filter(a => !a.certification_id).map(a => academyOfAssessment(a)).sort(), ['excellence', 'iso', 'pmi', 'quality']);
   for (const a of mocks) {
     assert.equal(ASSESSMENT_TYPE(a), 'mock');
     assert.ok(a.question_ids.length >= a.integrity.draw_count * 4, a.id);

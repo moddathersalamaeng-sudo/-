@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Phase 24 builder: a full CMQ/OE mock in the 2026 exam format (idempotent). Run on the current seed, then build_phase10a.mjs.
+
+1. 70 new CIA-written CMQ/OE questions for the body-of-knowledge areas that had too few items: Training and Development (26),
+   Customer-focused Organizations (20), Supply Chain Management (12) and Leadership (12). Each has a full explanation and a
+   reason for every option. They join the CMQ/OE preparation course bank (CRS-CMQOE-PREP) and its final.
+2. ASM-CMQOE-MOCK-2026: a timed 165-question paper (4 h 18 min) drawn per attempt from the published quality questions,
+   with the count per area fixed to the ASQ 2026 body of knowledge (28/23/26/31/22/19/16). Each question's area is stored in
+   the assessment's bok_areas map, so the result report scores the paper by area.
+CIA-original wording; no ASQ exam question reproduced; no certification claim."""
+import json, pathlib, sys, collections, importlib
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT / "tools" / "phase24"))
+from review_hash import content_hash  # noqa: E402
+import cmqoe_bank_t, cmqoe_bank_c, cmqoe_bank_s  # noqa: E402
+
+TODAY = "2026-12-12"
+OWNER = "مدثر سلامه"
+NOTE = ("Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole "
+        "plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform "
+        "owner's approval; not an independent expert review and not ASQ exam questions.")
+COURSE = "CRS-CMQOE-PREP"
+MODULE_OF_AREA = {0: "CRS-CMQOE-PREP-M01", 4: "CRS-CMQOE-PREP-M02", 5: "CRS-CMQOE-PREP-M02", 6: "CRS-CMQOE-PREP-M04"}
+QUOTA = {"0": 28, "1": 23, "2": 26, "3": 31, "4": 22, "5": 19, "6": 16}
+MOCK_ID, MOCK_SLUG, MINUTES, SIZE = "ASM-CMQOE-MOCK-2026", "cmqoe-full-mock-2026", 258, 165
+
+def bi(p): return {"ar": p[0], "en": p[1]}
+def gov(version, old=None):
+    g = dict(old or {})
+    g.update({"content_status": "published", "content_source": "owner", "version": version, "reviewer": OWNER, "review_date": TODAY,
+              "drafted_by": "ai_draft", "approval_basis": "owner_approval_after_ai_prereview", "change_note": NOTE})
+    g.pop("approved_hash", None)
+    return g
+def seal(rec):
+    rec["governance"]["approved_hash"] = content_hash(rec); return rec
+
+P = {n: ROOT / "data" / "seed" / f"{n}.json" for n in ("courses", "questions", "assessments")}
+D = {n: json.loads(p.read_text(encoding="utf-8")) for n, p in P.items()}
+courses = {c["id"]: c for c in D["courses"]["items"]}
+qs = {q["id"]: q for q in D["questions"]["items"]}
+asms = {a["id"]: a for a in D["assessments"]["items"]}
+assert COURSE in courses, COURSE
+
+# ---- 1. new questions
+NEW = [(cmqoe_bank_t.AREA, x) for x in cmqoe_bank_t.ITEMS] + [(cmqoe_bank_c.AREA, x) for x in cmqoe_bank_c.ITEMS] \
+    + [(5, x) for x in cmqoe_bank_s.SUPPLY] + [(0, x) for x in cmqoe_bank_s.LEADERSHIP]
+new_area = {}
+for area, x in NEW:
+    qid = f"Q-CMQOE-PREP-N{x['sfx']}"
+    ids = [o[0] for o in x["options"]]
+    assert x["key"] in ids and len(set(ids)) == len(ids) == 4, qid
+    rec = {"id": qid, "category": "quality", "course_id": COURSE, "module_id": MODULE_OF_AREA[area], "competency": x["comp"],
+           "difficulty": x["diff"], "type": "single_choice", "format": "knowledge", "prompt": bi(x["prompt"]),
+           "options": [{"id": o[0], "text": bi((o[1], o[2])), "why": bi((o[3], o[4]))} for o in x["options"]],
+           "correct_answer": x["key"], "explanation": bi(x["expl"]), "reference": "SRC-CIA-Q", "weight": 1,
+           "version": "1.0.0", "status": "active"}
+    old = qs.get(qid)
+    rec["governance"] = gov("1.0.0", old.get("governance") if old else None)
+    qs[qid] = seal(rec)
+    new_area[qid] = area
+new_ids = list(new_area)
+
+final_id = courses[COURSE].get("assessments", {}).get("final")
+if final_id in asms:
+    f = asms[final_id]
+    if any(i not in f["question_ids"] for i in new_ids):
+        f["question_ids"] = list(dict.fromkeys(f["question_ids"] + new_ids))
+        f["competencies"] = sorted(set(f.get("competencies") or []) | {qs[i]["competency"] for i in new_ids})
+        f["governance"] = gov("1.3.0", f["governance"]); seal(f)
+
+# ---- 2. body-of-knowledge area of every published quality question in the pool
+POOL_COURSES = {COURSE, "CRS-QMS-201", "CRS-Q-TOOLS", "CRS-Q-CAPA", "CRS-Q-SPC", "CRS-Q-AUDIT", "CRS-LSS-GB", "CRS-Q-COQ", "CRS-Q-SUPPLIER",
+                "CRS-EFQM-101", "CRS-EX-RADAR", "CRS-EX-EVID", "CRS-EX-SA", "CRS-EX-PLAN", "CRS-EX-AWARD", "CRS-EX-SUSTAIN", "CRS-PM-101",
+                "CRS-M-RCA", "CRS-M-WHY5", "CRS-M-FISH", "CRS-M-CAPA", "CRS-M-PARETO", "CRS-M-PDCA", "CRS-M-A3", "CRS-M-DMAIC", "CRS-M-FMEA",
+                "CRS-M-SWOT", "CRS-M-PESTLE", "CRS-M-STAKE", "CRS-M-LESSONS"}
+AREA_OF_COMP = {"LDR-01": 0, "LDR-02": 1, "PERF-01": 1, "PERF-02": 1, "QM-01": 2, "OE-01": 2, "OE-02": 2, "AUD-01": 2, "AUD-02": 2,
+                "AUD-03": 2, "RSK-01": 2, "RSK-02": 2, "PM-01": 2, "PM-02": 2, "PM-03": 2, "QM-02": 3, "QM-03": 3, "QM-04": 4}
+def area_of(q):
+    if q["id"] in new_area: return new_area[q["id"]]
+    if q["course_id"] == "CRS-Q-SUPPLIER" and q.get("competency") in ("QM-04", "QM-01", "OE-02", "AUD-02", "RSK-01"): return 5
+    return AREA_OF_COMP.get(q.get("competency"))
+published = lambda q: q.get("governance", {}).get("content_status") == "published" and q.get("type") == "single_choice"
+bok = {q["id"]: area_of(q) for q in qs.values() if q.get("course_id") in POOL_COURSES and published(q) and area_of(q) is not None}
+count = collections.Counter(bok.values())
+short = {a: n for a, n in QUOTA.items() if count[int(a)] < n}
+if short: raise SystemExit(f"areas without enough questions for the quota: {short} (have {dict(count)})")
+
+# ---- 3. the mock
+rec = asms.get(MOCK_ID, {})
+rec.update({"id": MOCK_ID, "slug": MOCK_SLUG, "kind": "mock", "course_id": None, "academy": "quality", "certification_id": "CERT-CMQOE",
+    "title": bi(("محاكاة امتحان CMQ/OE بصيغة 2026", "CMQ/OE mock exam in the 2026 format")),
+    "description": bi(("165 سؤالًا في 4 ساعات و18 دقيقة، موزعة على المجالات السبعة بنفس أعداد منهج ASQ لعام 2026 (28، 23، 26، 31، 22، 19، 16). "
+                       "تظهر نتيجتك لكل مجال في النهاية. الأسئلة كتبتها CIA بالعربية والإنجليزية وليست أسئلة ASQ، والامتحان الحقيقي بالإنجليزية فقط.",
+                       "165 questions in 4 hours 18 minutes, spread over the seven areas with the same counts as ASQ's 2026 body of knowledge "
+                       "(28, 23, 26, 31, 22, 19, 16). You get a score per area at the end. Questions written by CIA in Arabic and English, not ASQ "
+                       "questions; the real exam is in English only.")),
+    "question_ids": list(bok), "bok_areas": {k: v for k, v in bok.items()}, "estimated_minutes": MINUTES, "allow_unknown": False,
+    "competencies": sorted({qs[i]["competency"] for i in bok if qs[i].get("competency")}),
+    "scoring": {"passing_score": 70, "method": "weighted_points", "manual_review_required_for_subjective": True},
+    "integrity": {"randomize_questions": True, "randomize_options": True, "attempt_limit": None, "timed": True, "time_limit_minutes": MINUTES,
+                  "show_answers": "after_submission", "draw_count": SIZE, "draw_keep": [], "draw_by": "bok", "draw_quota": QUOTA},
+    "feedback": {"show_domain_breakdown": True, "show_explanations": True}})
+old_hash = (rec.get("governance") or {}).get("approved_hash")
+rec["governance"] = rec.get("governance") or gov("1.0.0")
+if old_hash != content_hash(rec): rec["governance"] = gov("1.0.0", rec["governance"])
+asms[MOCK_ID] = seal(rec)
+
+D["questions"]["items"] = list(qs.values()); D["assessments"]["items"] = list(asms.values())
+for nme in ("questions", "assessments"):
+    p = P[nme]; raw = p.read_text(encoding="utf-8")
+    p.write_text(json.dumps(D[nme], ensure_ascii=False, indent=2) + "\n" if raw.lstrip().startswith("{\n") else json.dumps(D[nme], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+print(f"Phase 24: {len(new_ids)} new questions; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")

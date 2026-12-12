@@ -158,7 +158,13 @@ export function cmqoeCenterView(ctx) {
 
     const routeCourses = (route?.steps || []).filter(s => s.type === 'course').map(s => content.byId(content.courses, s.target_id)).filter(Boolean);
     const finals = routeCourses.map(c => content.byId(content.assessments, c.assessments?.final)).filter(Boolean);
-    const practiceSec = section('cc-practice', t('q9.center.practiceTitle'), h('p', null, t('q9.center.practiceBody')),
+    /* Phase 24: the full mock in the 2026 exam format comes first in the practice tab. */
+    const mock = (content.assessments || []).find(a => a.kind === 'mock' && a.certification_id === 'CERT-CMQOE');
+    const practiceSec = section('cc-practice', t('q9.center.practiceTitle'),
+      mock ? h('div', { class: 'cc-mock', dataset: { mock: mock.id } }, h('h3', null, icon('clipboard'), ' ', t('p24.mock.title')),
+        h('p', null, t('p24.mock.body', { n: mock.integrity?.draw_count || 0, h: Math.floor((mock.integrity?.time_limit_minutes || 0) / 60), m: (mock.integrity?.time_limit_minutes || 0) % 60 })),
+        h('div', { class: 'btnrow' }, linkBtn(`#/assessments/${mock.slug}`, t('p24.mock.cta'), 'primary', { 'data-action': 'cmqoe-mock' }))) : null,
+      h('p', null, t('q9.center.practiceBody')),
       finals.length ? h('ul', { class: 'chips' }, finals.map(a => h('li', null, h('a', { href: `#/assessments/${a.slug}` }, icon('question'), ' ', L(ctx, a.title))))) : h('p', { class: 'note' }, t('p7.pendingShort')));
     const comps = (cert.competencies || []).map(id => content.byId(content.competencies, id)).filter(Boolean);
     const compSec = comps.length ? section('cc-comps', t('q9.center.competenciesTitle'), h('ul', { class: 'chips' }, comps.map(x => h('li', null,

@@ -233,7 +233,9 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
    * course, so a retake is a new paper rather than the same 60 questions again. */
   const seed = ctx.session.user.id + a.id + attemptNo;
   const groupKey = integ.draw_by === 'course' ? 'course_id' : 'module_id';
-  const paper = integ.draw_count ? drawQuestions(a.question_ids.filter(id => qmap.has(id)), { count: integ.draw_count, keep: integ.draw_keep, seed, groupOf: id => qmap.get(id)?.[groupKey] }) : a.question_ids;
+  /* Phase 24: a body-of-knowledge mock groups its questions by the area its record assigns them (a.bok_areas). */
+  const groupOfQ = integ.draw_by === 'bok' ? id => a.bok_areas?.[id] : id => qmap.get(id)?.[groupKey];
+  const paper = integ.draw_count ? drawQuestions(a.question_ids.filter(id => qmap.has(id)), { count: integ.draw_count, keep: integ.draw_keep, seed, groupOf: groupOfQ, quota: integ.draw_quota }) : a.question_ids;
   const ordered = (integ.randomize_questions ? deterministicOrder(paper, seed) : paper).map(id => qmap.get(id)).filter(Boolean);
   const timed = integ.timed;
   const paperOf = at => Array.isArray(at?.question_ids) ? at.question_ids.map(id => qmap.get(id)).filter(Boolean) : ordered;
@@ -284,6 +286,30 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     return card;
   });
   const cardOf = id => items[ordered.findIndex(q => q.id === id)];
+  /* Phase 24 (exam navigator, like a test-centre screen): in a timed exam every question can be flagged "review later",
+     a grid of all question numbers shows answered / open / flagged and jumps anywhere, and no stage is locked. */
+  const flags = new Set((restored?.flags || []).filter(id => qmap.has(id)));
+  const qgrid = h('nav', { class: 'qgrid', 'aria-label': t('p24.grid.label'), hidden: true });
+  const paintGrid = () => {
+    if (!timed) return;
+    const cur = new Set(stages[st.stage]?.question_ids || []);
+    qgrid.replaceChildren(
+      h('p', { class: 'qgrid-legend note' }, h('span', { class: 'qg-key is-done' }), ' ', t('p24.grid.answered'), ' · ', h('span', { class: 'qg-key is-open' }), ' ', t('p24.grid.open'), ' · ', h('span', { class: 'qg-key is-flag' }), ' ', t('p24.grid.flagged')),
+      h('ol', { class: 'qgrid-list' }, shownOrder.map(id => {
+        const q = qmap.get(id); const n = numOf(q); const done = isAnswered(id); const fl = flags.has(id);
+        return h('li', null, h('button', { type: 'button', class: ['qg', done ? 'is-done' : 'is-open', fl ? 'is-flag' : null, !st.review && cur.has(id) ? 'is-cur' : null].filter(Boolean).join(' '),
+          dataset: { qn: String(n) }, 'aria-current': !st.review && cur.has(id) ? 'true' : null,
+          'aria-label': t('p24.grid.item', { n: i18n.number(n), state: done ? t('p24.grid.answered') : t('p24.grid.open') }) + (fl ? ' — ' + t('p24.grid.flagged') : ''),
+          onclick: () => { st.view = 'guided'; go(stageOfQ(id)); cardOf(id)?.scrollIntoView({ block: 'center' }); } }, i18n.number(n)));
+      })));
+  };
+  if (timed) items.forEach((card, i) => {
+    const q = ordered[i];
+    const btn = h('button', { type: 'button', class: 'qflag', dataset: { action: 'asm-flag' }, 'aria-pressed': String(flags.has(q.id)) }, icon('flag'), ' ', h('span', null, t('p24.flag')));
+    btn.addEventListener('click', () => { flags.has(q.id) ? flags.delete(q.id) : flags.add(q.id); btn.setAttribute('aria-pressed', String(flags.has(q.id))); card.classList.toggle('is-flagged', flags.has(q.id)); paintGrid(); queueSave(); });
+    card.classList.toggle('is-flagged', flags.has(q.id));
+    card.querySelector('.eyebrow')?.after(btn);
+  });
   const stageOfQ = id => stages.findIndex(s => s.question_ids.includes(id));
 
   /* ---- state */
@@ -318,7 +344,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const saveNow = async () => {
     if (!ctx.repos.assessmentDrafts) return;
     try {
-      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString(), ...(clock.startedAt ? { started_at: clock.startedAt } : {}) });
+      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString(), ...(clock.startedAt ? { started_at: clock.startedAt } : {}), ...(flags.size ? { flags: [...flags] } : {}) });
       saveLine.dataset.saved = 'ok'; saveLine.textContent = t('g12b.asm.saved');
     } catch { saveLine.dataset.saved = 'error'; saveLine.textContent = t('g12b.asm.saveFailed'); }
   };
@@ -355,7 +381,8 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     const { pr, rail } = stageStates();
     progressBox.replaceChildren(ProgressBar({ value: pr.answered, max: pr.total || 1, label: guided && !st.review ? t('g12b.asm.stageOf', { n: i18n.number(st.stage + 1), total: i18n.number(stages.length) }) : t('g12b.asm.progress'),
       valueText: t('g12b.asm.answeredOf', { n: i18n.number(pr.answered), total: i18n.number(pr.total) }) }));
-    railBox.hidden = !guided || stages.length < 2;
+    railBox.hidden = !guided || stages.length < 2 || timed;
+    qgrid.hidden = !timed || !guided; paintGrid();
     railBox.replaceChildren(stages.length >= 2 ? stepRail(ctx, rail, { label: t('g12b.asm.rail'), onGo: i => go(i), reviewLabel: t('g12b.asm.review'), reviewState: st.review ? 'current' : pr.complete ? 'done' : 'todo', onReview: () => showReview() }) : '');
     const curIds = new Set(stages[st.stage]?.question_ids || []);
     items.forEach((el, i) => { el.hidden = guided && (st.review || !curIds.has(ordered[i].id)); });
@@ -389,11 +416,12 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     reviewBox.replaceChildren(
       h('h2', { id: 'gx-review-h', tabindex: '-1' }, t('g12b.asm.reviewTitle')),
       h('p', { class: 'note' }, pr.complete ? t('g12b.asm.reviewReady') : t('g12b.asm.reviewOpen', { n: i18n.number(pr.total - pr.answered) })),
+      flags.size ? h('p', { class: 'banner banner-info', dataset: { flagged: String(flags.size) } }, icon('flag'), ' ', t('p24.flaggedLeft', { n: i18n.number(flags.size) })) : null,
       h('ol', { class: 'gx-reviewlist' }, [...ordered].sort((x, y) => numOf(x) - numOf(y)).map((q, i) => {
         const v = answers[q.id]; const ok = isAnswered(q.id);
         const state = !ok ? 'open' : v === UNKNOWN ? 'unknown' : 'answered';
-        return h('li', { class: 'is-' + state, dataset: { question: q.id, state } },
-          h('span', { class: 'gx-rvq' }, h('strong', null, i18n.number(i + 1), '. '), L(ctx, q.prompt)),
+        return h('li', { class: 'is-' + state + (flags.has(q.id) ? ' is-flagged' : ''), dataset: { question: q.id, state, flagged: String(flags.has(q.id)) } },
+          h('span', { class: 'gx-rvq' }, h('strong', null, i18n.number(numOf(q)), '. '), flags.has(q.id) ? [icon('flag'), ' '] : null, L(ctx, q.prompt)),
           Badge({ label: t('g12b.asm.state.' + state), tone: state === 'open' ? 'warn' : state === 'unknown' ? 'neutral' : 'ok' }),
           h('button', { type: 'button', class: 'linkish', dataset: { action: 'asm-edit' }, onclick: () => go(stageOfQ(q.id)) }, t('g12b.asm.edit')));
       })));
@@ -439,8 +467,8 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   };
 
   const form = h('form', { class: 'asm-form', novalidate: true, dataset: { view: st.view }, onsubmit: e => { e.preventDefault(); submit(); },
-    oninput: queueSave, onchange: () => { queueSave(); if (st.view === 'guided') { const { pr, rail } = stageStates(); railBox.querySelectorAll('.gx-step').forEach((el, i) => { if (rail[i]) el.className = 'gx-step is-' + rail[i].state; }); progressBox.querySelector('[role=progressbar]')?.setAttribute('aria-valuenow', String(pr.answered)); const fill = progressBox.querySelector('.pbar-fill'); if (fill) fill.style.inlineSize = (pr.total ? pr.answered / pr.total * 100 : 0).toFixed(1) + '%'; const meta = progressBox.querySelector('.pbar-meta span[aria-hidden]'); if (meta) meta.textContent = t('g12b.asm.answeredOf', { n: i18n.number(pr.answered), total: i18n.number(pr.total) }); } } },
-    h('div', { class: 'gx-formtop' }, progressBox, viewToggle), clockBox, clockLive,
+    oninput: queueSave, onchange: () => { queueSave(); paintGrid(); if (st.view === 'guided') { const { pr, rail } = stageStates(); railBox.querySelectorAll('.gx-step').forEach((el, i) => { if (rail[i]) el.className = 'gx-step is-' + rail[i].state; }); progressBox.querySelector('[role=progressbar]')?.setAttribute('aria-valuenow', String(pr.answered)); const fill = progressBox.querySelector('.pbar-fill'); if (fill) fill.style.inlineSize = (pr.total ? pr.answered / pr.total * 100 : 0).toFixed(1) + '%'; const meta = progressBox.querySelector('.pbar-meta span[aria-hidden]'); if (meta) meta.textContent = t('g12b.asm.answeredOf', { n: i18n.number(pr.answered), total: i18n.number(pr.total) }); } } },
+    h('div', { class: 'gx-formtop' }, progressBox, viewToggle), clockBox, clockLive, qgrid,
     railBox, summary, stageTitle, [...shownOrder.map(id => cardOf(id)), ...items.filter((_, i) => !shownOrder.includes(ordered[i].id))].filter(Boolean), reviewBox,
     missingQ.length && isReviewer(ctx) ? h('p', { class: 'note' }, t('p7.asm.missingQuestions', { ids: missingQ.join(', ') })) : null,
     h('div', { class: 'btnrow gx-nav' }, back, next, submitBtn),
@@ -632,18 +660,21 @@ function examReport(ctx, a, questions, at, content) {
   const integ = assessmentIntegrity(a);
   if (!integ.draw_count && !at.time_limit_minutes) return null;
   const byCourse = integ.draw_by === 'course';
+  const byBok = integ.draw_by === 'bok';
+  const cert = byBok && a.certification_id ? content.byId(content.certifications || [], a.certification_id) : null;
+  const bokName = k => { const d = cert?.domains?.[Number(k)]; return d ? `${ctx.i18n.number(Number(k) + 1)}. ${L(ctx, d.name)}` : String(k); };
   const course = a.course_id ? content.byId(content.courses, a.course_id) : null;
   const modName = id => { const m = (course?.modules || []).find(x => x.id === id); return m ? L(ctx, m.title) : id; };
   const crsName = id => { const c = content.byId(content.courses, id); return c ? L(ctx, c.title) : id; };
-  const groups = groupBreakdown(questions, at.detail || [], q => byCourse ? q.course_id : q.module_id).sort((x, y) => x.percent - y.percent);
+  const groups = groupBreakdown(questions, at.detail || [], q => byBok ? a.bok_areas?.[q.id] : byCourse ? q.course_id : q.module_id).sort((x, y) => x.percent - y.percent);
   const mm = s => t('ex22.mins', { m: i18n.number(Math.floor(s / 60)), s: i18n.number(s % 60) });
   return h('section', { class: 'exam-report', 'aria-labelledby': 'ex22-rep-h', dataset: { timedOut: String(!!at.timed_out) } },
     h('h3', { id: 'ex22-rep-h' }, t('ex22.reportTitle')),
     at.time_limit_minutes ? h('p', { class: at.timed_out ? 'banner banner-warn' : 'note' },
       at.timed_out ? t('ex22.timedOut', { n: i18n.number(at.unanswered || 0) }) : t('ex22.timeUsed', { used: mm(at.seconds_used || 0), limit: i18n.number(at.time_limit_minutes) })) : null,
-    groups.length > 1 ? Table({ caption: byCourse ? t('ex22.byCourse') : t('ex22.byModule'), columns: [
-      { key: 'g', label: byCourse ? t('ex22.course') : t('ex22.module') }, { key: 'n', label: t('p7.asm.items'), num: true }, { key: 'p', label: t('p7.asm.percent'), num: true }, { key: 's', label: t('pf.thStatus') }],
-    rows: groups.map(g => { const b = band(g.percent); return { g: byCourse ? crsName(g.key) : modName(g.key), n: i18n.number(g.items), p: i18n.number(g.percent) + '%',
+    groups.length > 1 ? Table({ caption: byBok ? t('p24.byBok') : byCourse ? t('ex22.byCourse') : t('ex22.byModule'), columns: [
+      { key: 'g', label: byBok ? t('p24.bokArea') : byCourse ? t('ex22.course') : t('ex22.module') }, { key: 'n', label: t('p7.asm.items'), num: true }, { key: 'p', label: t('p7.asm.percent'), num: true }, { key: 's', label: t('pf.thStatus') }],
+    rows: groups.map(g => { const b = band(g.percent); return { g: byBok ? bokName(g.key) : byCourse ? crsName(g.key) : modName(g.key), n: i18n.number(g.items), p: i18n.number(g.percent) + '%',
       s: Badge({ label: t('p7.asm.band.' + b), tone: b === 'mastered' ? 'ok' : b === 'developing' ? 'info' : 'warn' }) }; }) }) : null);
 }
 

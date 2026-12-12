@@ -62,7 +62,11 @@ export function sanitizeDraft(draft, { assessmentId, version = null, attemptNo, 
   const started_at = Number.isFinite(started) && started <= now + 864e5 ? draft.started_at : null;
   if (!Object.keys(answers).length && !started_at) return null;
   const stage = Number.isInteger(draft.stage) && draft.stage >= 0 ? draft.stage : 0;
-  return started_at ? { answers, stage, updated_at: draft.updated_at, started_at } : { answers, stage, updated_at: draft.updated_at };
+  const out = started_at ? { answers, stage, updated_at: draft.updated_at, started_at } : { answers, stage, updated_at: draft.updated_at };
+  /* Phase 24: "review later" flags of a timed exam survive leaving the page (only ids on this paper). */
+  const flags = Array.isArray(draft.flags) ? draft.flags.filter(id => allowed.has(id)) : [];
+  if (flags.length) out.flags = flags;
+  return out;
 }
 
 /** The band a competency percentage falls in (same thresholds as the learner model). */

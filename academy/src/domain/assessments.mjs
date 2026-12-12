@@ -110,7 +110,9 @@ export function assessmentIntegrity(a) {
     /* Phase 22: only an exam marked `timed: true` runs a clock; older seeds carry time_limit_minutes as a hint only. */
     timed: a.integrity?.timed === true && Number(a.integrity?.time_limit_minutes) > 0,
     draw_count: Number.isInteger(n) && n > 0 ? n : null, draw_keep: Array.isArray(a.integrity?.draw_keep) ? a.integrity.draw_keep : [],
-    draw_by: a.integrity?.draw_by === 'course' ? 'course' : 'module' };
+    draw_by: ['course', 'bok'].includes(a.integrity?.draw_by) ? a.integrity.draw_by : 'module',
+    /* Phase 24: a mock built on a body of knowledge draws a fixed number of items from each area (e.g. ASQ's 28/23/26/31/22/19/16). */
+    draw_quota: a.integrity?.draw_quota && typeof a.integrity.draw_quota === 'object' && !Array.isArray(a.integrity.draw_quota) ? a.integrity.draw_quota : null };
 }
 
 /* ------------------------------------------------------------------ Phase 22: exam mode */
@@ -121,9 +123,10 @@ export function assessmentIntegrity(a) {
  * draw is deterministic for a seed (learner + assessment + attempt number), so a resumed attempt sees the same paper,
  * and a new attempt sees a different one.
  */
-export function drawQuestions(ids, { count, keep = [], seed = '', groupOf = () => '' } = {}) {
+export function drawQuestions(ids, { count, keep = [], seed = '', groupOf = () => '', quota = null } = {}) {
   const pool = uniq(ids);
   if (!count || count >= pool.length) return pool;
+  if (quota) return drawByQuota(pool, { count, keep, seed, groupOf, quota });
   const kept = uniq(keep).filter(id => pool.includes(id)).slice(0, count);
   const groups = new Map();
   for (const id of deterministicOrder(pool.filter(id => !kept.includes(id)), seed)) {
@@ -136,6 +139,35 @@ export function drawQuestions(ids, { count, keep = [], seed = '', groupOf = () =
   for (let i = 0; out.length < count; i++) {
     let added = false;
     for (const k of keys) { const xs = groups.get(k); if (i < xs.length && out.length < count) { out.push(xs[i]); added = true; } }
+    if (!added) break;
+  }
+  return out;
+}
+
+/**
+ * Phase 24: draw with a quota per group (a body-of-knowledge area): each group gives up to its quota, in a seeded order;
+ * when a group is short, the shortfall is filled round-robin from the other groups so the paper still has `count` items.
+ */
+export function drawByQuota(pool, { count, keep = [], seed = '', groupOf = () => '', quota = {} } = {}) {
+  const kept = uniq(keep).filter(id => pool.includes(id)).slice(0, count);
+  const groups = new Map();
+  for (const id of deterministicOrder(pool.filter(id => !kept.includes(id)), seed)) {
+    const g = String(groupOf(id) ?? '');
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(id);
+  }
+  const taken = new Map([...groups.keys()].map(k => [k, 0]));
+  for (const id of kept) { const g = String(groupOf(id) ?? ''); taken.set(g, (taken.get(g) || 0) + 1); }
+  const out = [...kept];
+  const keys = deterministicOrder([...groups.keys()], seed + ':groups');
+  for (const k of keys) {
+    const want = Math.max(0, Number(quota[k] ?? 0) - (taken.get(k) || 0));
+    const xs = groups.get(k);
+    while (taken.get(k) < Number(quota[k] ?? 0) && xs.length && out.length < count && want > 0) { out.push(xs.shift()); taken.set(k, taken.get(k) + 1); }
+  }
+  for (let i = 0; out.length < count; i++) {
+    let added = false;
+    for (const k of keys) { const xs = groups.get(k); if (xs.length && out.length < count) { out.push(xs.shift()); added = true; } }
     if (!added) break;
   }
   return out;
@@ -160,7 +192,7 @@ export function groupBreakdown(questions, detail, groupOf = q => q.module_id) {
   for (const q of questions) {
     const x = detail.find(z => z.question_id === q.id);
     if (!x || (!x.auto && !x.reviewed)) continue;
-    const k = groupOf(q) || '';
+    const k = groupOf(q) ?? ''; // Phase 24: area 0 is a real group
     const d = out.get(k) || { key: k, earned: 0, max: 0, percent: 0, items: 0 };
     d.earned += x.earned; d.max += x.max; d.items++;
     out.set(k, d);
