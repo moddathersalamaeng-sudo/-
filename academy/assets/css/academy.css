@@ -393,3 +393,5 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
   .ccard .ccard-body { padding: var(--s-3); gap: var(--s-1); }
   .ccard .ccard-body h3 { font-size: var(--fs-md); margin: 0; }
 }
+/* Phase 23: with "Exams" in the top bar the English header was 33 px too wide at 1024 px; below 1180 px the search button shows its icon only. */
+@media (max-width: 1180px) { .hdr [data-action="search"] .lbl { display: none; } }
