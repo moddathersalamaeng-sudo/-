@@ -19,7 +19,7 @@ import { mistakesBlock } from '../ui/coach.js';
 import { counterStrip, stepRail, competencyBars, scoreRing } from '../ui/guided.js';
 import { loadAll, loadQuestions } from '../data/learner-state.js';
 import { L, notAvailable, pageHead, govBadge, previewBanner, linkBtn, section, facts, minutes, hours, isReviewer } from '../ui/academy.js';
-import { rubricTable } from './courses.js';
+import { rubricTable, optionKey } from './courses.js';
 import { starterCourse, lessonHref } from './home.js';
 import { academyByKey, ACADEMIES, academyOfAssessment, academyOfCourse, ASSESSMENT_TYPE } from '../domain/academies.mjs';
 import { Tabs } from '../ui/components.js';
@@ -130,14 +130,14 @@ function answerInput(ctx, q, answers, allowUnknown, optionSeed = null) {
   /* Phase 22: in exam mode the options of a single-choice item are shown in a shuffled order for each attempt. */
   const opts = optionSeed && q.type === 'single_choice' ? orderOptions(q.options || [], optionSeed + q.id) : (q.options || []);
   if (q.type === 'single_choice' || q.type === 'true_false') {
-    control = h('div', { class: 'opts' }, opts.map(o => h('label', { class: 'choice' },
-      h('input', { type: 'radio', name, value: String(o.id), onchange: () => { answers[q.id] = o.id; } }), h('span', null, L(ctx, o.text)))));
+    control = h('div', { class: 'opts' }, opts.map((o, i) => h('label', { class: 'choice' },
+      h('input', { type: 'radio', name, value: String(o.id), onchange: () => { answers[q.id] = o.id; } }), q.type === 'single_choice' ? optionKey(ctx, i) : null, h('span', { class: 'opt-text' }, L(ctx, o.text)))));
   } else if (q.type === 'multiple_choice') {
-    control = h('div', { class: 'opts' }, h('p', { class: 'note' }, t('p7.asm.selectAll')), (q.options || []).map(o => h('label', { class: 'choice' },
+    control = h('div', { class: 'opts' }, h('p', { class: 'note' }, t('p7.asm.selectAll')), (q.options || []).map((o, i) => h('label', { class: 'choice' },
       h('input', { type: 'checkbox', name, value: String(o.id), onchange: e => {
         const s = new Set(Array.isArray(answers[q.id]) ? answers[q.id] : []);
         e.target.checked ? s.add(o.id) : s.delete(o.id); answers[q.id] = [...s];
-      } }), h('span', null, L(ctx, o.text)))));
+      } }), optionKey(ctx, i), h('span', { class: 'opt-text' }, L(ctx, o.text)))));
   } else if (q.type === 'matching') {
     control = h('div', { class: 'opts' }, (q.pairs || []).map((p, i) => h('div', { class: 'field' },
       h('label', { for: `${name}-${i}` }, t('p7.asm.term.' + p.left)),
@@ -589,10 +589,12 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
     else if (d.unknown) { verdict = t('p7.asm.markedUnknown'); tone = 'neutral'; }
     else { verdict = d.correct ? t('p7.asm.correct') : t('p7.asm.incorrect'); tone = d.correct ? 'ok' : 'bad'; }
     const f = (q.type === 'single_choice' || q.type === 'true_false') ? optionFeedback(q, ans) : null;
-    return h('li', { class: 'rv', dataset: { question: q.id } },
-      h('p', null, h('strong', null, i18n.number(i + 1), '. '), L(ctx, q.prompt), ' ', Badge({ label: verdict, tone })),
-      f?.chosen && !d.correct ? h('p', null, h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.text), f.chosen.why ? ' — ' + L(ctx, f.chosen.why) : '') : null,
-      f?.correct ? h('p', null, h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), f.correct.why ? ' — ' + L(ctx, f.correct.why) : '') : null,
+    /* Phase 27: each reviewed question is a card toned by its verdict; the learner's pick and the right answer sit on
+       their own marked lines, so the page reads at a glance. */
+    return h('li', { class: ['rv', 'rv-' + tone], dataset: { question: q.id } },
+      h('p', { class: 'rv-q' }, h('span', { class: 'rv-n' }, i18n.number(i + 1)), h('span', { class: 'rv-prompt' }, L(ctx, q.prompt)), ' ', Badge({ label: verdict, tone })),
+      f?.chosen && !d.correct ? h('p', { class: 'rv-line rv-chosen' }, icon('close'), ' ', h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.text), f.chosen.why ? ' — ' + L(ctx, f.chosen.why) : '') : null,
+      f?.correct ? h('p', { class: 'rv-line rv-correct' }, icon('check'), ' ', h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), f.correct.why ? ' — ' + L(ctx, f.correct.why) : '') : null,
       q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null,
       d.auto && !d.correct ? studyLink(ctx, q, content) : null);
   }).filter(Boolean);

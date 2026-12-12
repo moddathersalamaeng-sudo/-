@@ -439,3 +439,81 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
 /* Phase 25: cloud progress line in the account menu */
 .pop-user .cloud-state { border-block-start: 1px solid var(--line); margin-block-start: var(--s-2); padding-block-start: var(--s-2); font-size: var(--fs-sm); }
 .pop-user .cloud-state .note { display: block; padding: var(--s-2) var(--s-3); overflow-wrap: anywhere; }
+
+/* ---------- Phase 27 (owner request, 12 Dec 2026: much stronger formatting for lessons and questions) ---------- */
+/* Lesson reading: the concept is the main prose; the other blocks are toned callouts, each with an icon. */
+.lesson .lblock { border: 1px solid var(--line); border-inline-start-width: 4px; border-radius: var(--r-md); background: var(--surface); padding: var(--s-4) var(--s-5); margin-block: var(--s-5); }
+.lesson .lblock-concept { border: 0; background: none; padding: 0; }
+.lesson .lblock-worked_example { border-inline-start-color: var(--gold); background: var(--accent-tint); border-color: transparent; border-inline-start-color: var(--gold); }
+.lesson .lblock-scenario { border-color: transparent; border-inline-start-color: var(--info); background: var(--info-tint); }
+.lesson .lblock-common_mistake { border-color: transparent; border-inline-start-color: var(--bad); background: var(--bad-tint); }
+.lesson .lblock-evidence { border-color: transparent; border-inline-start-color: var(--ok); background: var(--ok-tint); }
+.lesson .lblock-exam_focus { border-inline-start-width: 1px; border-block-start: 4px solid var(--gold); padding: var(--s-5); }
+.lblock-h { display: flex; align-items: center; gap: var(--s-3); font-family: var(--font-body); font-size: var(--fs-md); font-weight: 700; margin-block-end: var(--s-3); }
+.lblock-ico { flex: none; inline-size: 2.1rem; block-size: 2.1rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--surface-2); color: var(--ink); }
+.lblock-ico .ico { inline-size: 1.15rem; block-size: 1.15rem; vertical-align: 0; }
+.lblock-concept .lblock-ico { background: var(--navy); color: var(--paper); }
+.lblock-worked_example .lblock-ico, .lblock-exam_focus .lblock-ico { background: var(--gold); color: var(--navy); }
+.lblock-scenario .lblock-ico { background: var(--info); color: var(--surface); }
+.lblock-common_mistake .lblock-ico { background: var(--bad); color: var(--surface); }
+.lblock-evidence .lblock-ico { background: var(--ok); color: var(--surface); }
+.lesson .lblock p { line-height: 1.9; }
+html[lang="ar"] .lesson .lblock p, html[lang="ar"] .lesson .lblock li { line-height: 2; }
+.lesson .lblock p.lead { font-size: var(--fs-lg); color: var(--ink); line-height: 1.8; }
+.lesson .lblock .lterm { color: var(--ink); font-weight: 700; }
+.flow-arrow { color: var(--accent-ink); font-weight: 700; padding-inline: .1em; }
+.lblock-sub { display: flex; align-items: center; gap: var(--s-2); font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-soft); margin: var(--s-4) 0 var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px dashed var(--line); }
+.lblock-sub.is-traps { color: var(--bad); }
+.lesson .lblock-list { list-style: none; padding: 0; margin: 0 0 var(--s-2); }
+.lesson .lblock-list li { position: relative; padding-inline-start: 1.7em; margin-block: 0; padding-block: var(--s-2); }
+.lesson .lblock-list li + li { border-block-start: 1px solid var(--line); }
+.lesson .lblock-list li::before { content: ""; position: absolute; inset-inline-start: .3em; inset-block-start: calc(var(--s-2) + .8em); inline-size: .5em; block-size: .5em; background: var(--gold); transform: rotate(45deg); }
+.lesson .lblock-list.is-traps li::before { content: "✕"; background: none; transform: none; color: var(--bad); font-weight: 700; inset-block-start: var(--s-2); inline-size: auto; block-size: auto; font-size: .9em; }
+.lesson-obj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4) var(--s-5); margin-block-start: var(--s-4); }
+.lesson-obj ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+.lesson-obj li { position: relative; padding-inline-start: 1.6em; }
+.lesson-obj li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--ok); font-weight: 700; }
+.lesson-obj .h-sm { display: flex; align-items: center; gap: var(--s-2); margin-block-end: var(--s-2); }
+
+/* Questions: each option is a card with a letter; the pick is filled; after checking, right and wrong are marked in place. */
+.opts .choice, .kc .choice { position: relative; display: flex; align-items: center; gap: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); background: var(--surface); cursor: pointer; min-block-size: 52px; margin: 0; transition: border-color .15s, background-color .15s; }
+.opts .choice:hover, .kc .choice:hover { border-color: var(--line-strong); }
+.opts .choice:has(input:checked), .kc .choice:has(input:checked) { border-color: var(--ink); background: var(--accent-tint); }
+.opts .choice:has(input:focus-visible), .kc .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice:has(.opt-key) input[type="radio"] { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; margin: 0; }
+.opt-key { flex: none; inline-size: 2rem; block-size: 2rem; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink-soft); font-weight: 700; font-size: var(--fs-sm); line-height: 1; }
+.choice:has(input:checked) .opt-key { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.opt-text { flex: 1; line-height: 1.7; }
+.opts .choice-unknown, .kc .choice-unknown { border-style: dashed; color: var(--ink-soft); margin-block-start: var(--s-1); }
+.kc .fs.opts { gap: var(--s-2); }
+.kc .kc-prompt { font-size: var(--fs-md); font-weight: 700; color: var(--ink); line-height: 1.8; margin-block-end: var(--s-3); padding: 0; }
+.choice.is-correct { border-color: var(--ok) !important; background: var(--ok-tint) !important; }
+.choice.is-correct .opt-key { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.choice.is-wrong { border-color: var(--bad) !important; background: var(--bad-tint) !important; }
+.choice.is-wrong .opt-key { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.kc-fb { border: 1px solid var(--line); border-inline-start-width: 4px; border-radius: var(--r-md); padding: var(--s-4); background: var(--surface); }
+.kc-fb p { margin-block-end: var(--s-2); }
+.kc-fb p:last-child { margin-block-end: 0; }
+.kc-fb-ok { border-inline-start-color: var(--ok); }
+.kc-fb-bad { border-inline-start-color: var(--bad); }
+.kc-fb-unknown { border-inline-start-color: var(--info); }
+.kc-verdict { display: flex; align-items: center; gap: var(--s-2); font-weight: 700; font-size: var(--fs-md); }
+.kc-fb-ok .kc-verdict { color: var(--ok); } .kc-fb-bad .kc-verdict { color: var(--bad); } .kc-fb-unknown .kc-verdict { color: var(--info); }
+.qcard .qprompt { line-height: 1.8; }
+
+/* Results: each reviewed question is a card toned by its verdict. */
+.review { display: grid; gap: var(--s-3); padding: 0; }
+.review .rv { list-style: none; border: 1px solid var(--line); border-inline-start: 4px solid var(--line-strong); border-radius: var(--r-md); padding: var(--s-4); background: var(--surface); }
+.review .rv-ok { border-inline-start-color: var(--ok); }
+.review .rv-bad { border-inline-start-color: var(--bad); }
+.review .rv-info { border-inline-start-color: var(--info); }
+.rv-q { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--s-2) var(--s-3); font-weight: 600; line-height: 1.7; }
+.rv-n { flex: none; inline-size: 1.9rem; block-size: 1.9rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--surface-2); font-size: var(--fs-sm); font-weight: 700; }
+.rv-prompt { flex: 1; min-inline-size: 12rem; }
+.rv-line { padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: 1.8; }
+.rv-chosen { background: var(--bad-tint); } .rv-chosen .ico { color: var(--bad); }
+.rv-correct { background: var(--ok-tint); } .rv-correct .ico { color: var(--ok); }
+@media print { .lesson .lblock { background: none !important; } }
+.lesson .lblock-checks { border-inline-start-color: var(--gold); }
+.lesson .lblock-tips { border-inline-start-color: var(--info); }
+.lesson .gblock > h2, .lesson .gblock > h3 { display: flex; align-items: center; gap: var(--s-2); font-family: var(--font-body); font-size: var(--fs-md); font-weight: 700; }

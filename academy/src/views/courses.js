@@ -39,14 +39,57 @@ import { lessonCoachPanel, courseCoachPanel } from '../ui/coach.js';
 const STATUS_KEY = { 'CIA INTERNAL COURSE': 'cia_internal', 'EXAM PREPARATION COURSE': 'exam_prep', 'EXTERNAL ACCREDITATION PENDING': 'accreditation_pending', 'EXTERNALLY ACCREDITED': 'externally_accredited', 'OFFICIAL PARTNER COURSE': 'official_partner' };
 
 /* Phase 24: lesson text may carry short lists ("- " lines) and a lead line ending in ":"; each paragraph renders as
-   text and/or a list, so an exam-focus block reads as points instead of one long paragraph. */
+   text and/or a list, so an exam-focus block reads as points instead of one long paragraph.
+   Phase 27 (owner request, 12 Dec 2026: "the explanation needs much stronger formatting"): a long paragraph is split
+   at sentence ends into short ones, a short "Term:" opening is set in bold, a lead line ending in ":" becomes a small
+   heading, a list under a "traps / mistakes" lead is marked as such, and flow arrows (←, →) are set off. The words
+   themselves are not changed. */
 const EXTRA_BLOCKS = ['exam_focus'];
-function blockBody(text) {
+const BLOCK_ICON = { concept: 'book', worked_example: 'bulb', scenario: 'route', common_mistake: 'alert', evidence: 'check', exam_focus: 'target' };
+const wordCount = s => s.trim().split(/\s+/).filter(Boolean).length;
+/** Split a paragraph of more than `max` words at sentence ends into chunks of roughly even length (≥ 3 sentences only). */
+export function splitLongParagraph(par, max = 60) {
+  const words = wordCount(par);
+  if (words <= max) return [par];
+  const sents = par.split(/(?<=[^\d\s][.\u061F!?])\s+(?=\S)/);
+  if (sents.length < 3) return [par];
+  const target = Math.ceil(words / Math.ceil(words / 45));
+  const out = []; let cur = [];
+  for (const s of sents) { cur.push(s); if (wordCount(cur.join(' ')) >= target) { out.push(cur.join(' ')); cur = []; } }
+  if (cur.length) { const tail = cur.join(' '); if (out.length && wordCount(tail) < 12) out[out.length - 1] += ' ' + tail; else out.push(tail); }
+  return out;
+}
+/** Inline text: an optional short "Term:" lead in bold, and flow arrows set off. Text nodes only (no markup parsing). */
+export function inlineText(s, { lead = true } = {}) {
+  const parts = []; let rest = s;
+  const m = lead ? /^([^:\n]{2,70}):\s+([\s\S]+)$/.exec(s) : null;
+  if (m && wordCount(m[1]) <= 8 && !/\d$/.test(m[1])) { parts.push(h('strong', { class: 'lterm' }, m[1] + ':'), ' '); rest = m[2]; }
+  for (const seg of rest.split(/( [←→] )/)) {
+    if (/^ [←→] $/.test(seg)) parts.push(' ', h('span', { class: 'flow-arrow' }, seg.trim()), ' ');
+    else if (seg) parts.push(seg);
+  }
+  return parts;
+}
+function blockBody(ctx, text, type = '') {
+  /* a lead such as "Common traps:" marks the list under it as traps; the words come from the locale files */
+  const TRAPS = new RegExp(ctx.t('p27.trapWords'), 'i');
+  let first = true;
   return text.split(/\n{2,}/).flatMap(par => {
-    const out = []; let list = null;
+    const out = []; let list = null; let traps = false;
     for (const line of par.split('\n')) {
-      if (/^- /.test(line)) { if (!list) { list = h('ul', { class: 'lblock-list' }); out.push(list); } list.append(h('li', null, line.slice(2))); }
-      else if (line.trim()) { list = null; out.push(h('p', null, line)); }
+      if (/^- /.test(line)) {
+        if (!list) { list = h('ul', { class: ['lblock-list', traps ? 'is-traps' : null].filter(Boolean) }); out.push(list); }
+        list.append(h('li', null, ...inlineText(line.slice(2))));
+      } else if (line.trim()) {
+        list = null;
+        const tline = line.trim();
+        if (/[:：]$/.test(tline) && wordCount(tline) <= 8) { traps = TRAPS.test(tline); out.push(h('h3', { class: ['lblock-sub', traps ? 'is-traps' : null].filter(Boolean) }, traps ? icon('alert') : null, ' ', tline.replace(/[:：]$/, ''))); continue; }
+        traps = false;
+        splitLongParagraph(tline).forEach((chunk, k) => {
+          out.push(h('p', { class: first && type === 'concept' ? 'lead' : null }, ...inlineText(chunk, { lead: k === 0 })));
+          first = false;
+        });
+      }
     }
     return out;
   });
@@ -614,7 +657,8 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   const blockEls = l.source
     ? (srcItem ? guideItemBody(ctx, srcGuide, srcItem, { compact: true }) : [h('p', { class: 'banner banner-warn', role: 'note' }, t('gd.sourceMissing'))])
     : blocks.map(b => h('section', { class: ['lblock', 'lblock-' + b.type], dataset: { block: b.type } },
-      h('h2', null, t('p7.block.' + (LESSON_BLOCKS.includes(b.type) || EXTRA_BLOCKS.includes(b.type) ? b.type : 'other'))), ...blockBody(String(L(ctx, b.text)))));
+      h('h2', { class: 'lblock-h' }, h('span', { class: 'lblock-ico', 'aria-hidden': 'true' }, icon(BLOCK_ICON[b.type] || 'doc')),
+        t('p7.block.' + (LESSON_BLOCKS.includes(b.type) || EXTRA_BLOCKS.includes(b.type) ? b.type : 'other'))), ...blockBody(ctx, String(L(ctx, b.text)), b.type)));
   /* Explanatory figures (Phase 9): placed after the first block, numbered within the lesson. */
   const lfigs = lessonFigures(l, c, content.figures, content.lessonFigures);
   if (lfigs.length) {
@@ -663,7 +707,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
       h('p', { class: 'eyebrow' }, t('p7.lesson.position', { n: i18n.number(i + 1), total: i18n.number(lessons.length) }), ' · ', minutes(ctx, l.estimated_minutes || 0)),
       h('h1', null, L(ctx, l.title)),
       h('div', { class: 'btnrow' }, BookmarkButton(ctx, { type: 'lesson', id: l.id, href: lessonHref(c, l), title: l.title })),
-      l.objectives?.length ? h('div', null, h('h2', { class: 'h-sm' }, t('p7.lesson.objectives')), h('ul', null, l.objectives.map(o => h('li', null, L(ctx, o))))) : null),
+      l.objectives?.length ? h('div', { class: 'lesson-obj' }, h('h2', { class: 'h-sm' }, icon('target'), ' ', t('p7.lesson.objectives')), h('ul', null, l.objectives.map(o => h('li', null, L(ctx, o))))) : null),
     /* Phase 15 (D-122): the lesson as slides that turn like pages — built from this lesson's own text; the full text follows. */
     /* Phase 18 (D-125): the owner's video for this lesson, above the slide deck. */
     lessonVideos(ctx, l.id, { forLesson }),
@@ -689,29 +733,41 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   return h('div', { class: 'lesson-layout' }, article, outline.el);
 }
 
-/** One question with immediate, explained feedback. Used by the lesson player. */
+/** Option keys shown before each answer (Phase 27): أ ب ج د … in Arabic, A B C D … in English. Display only. */
+export const optionKey = (ctx, i) => h('span', { class: 'opt-key', 'aria-hidden': 'true' }, ctx.t('p27.optionKeys').split(' ')[i] || String(i + 1));
+
+/** One question with immediate, explained feedback. Used by the lesson player.
+    Phase 27: options are cards with a letter; after "check", the right option and a wrong pick are marked in place, and
+    the explanation sits in one panel under them. Changing the answer clears the marks. */
 export function knowledgeCheck(ctx, q, lessonId = null) {
   const { t } = ctx;
   const name = 'kc-' + q.id;
   let answer = null;
   const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
-  const opts = (q.options || []).map(o => h('label', { class: 'choice' },
-    h('input', { type: 'radio', name, value: String(o.id), onchange: () => { answer = o.id; } }), h('span', null, L(ctx, o.text))));
-  const unknown = h('label', { class: 'choice choice-unknown' }, h('input', { type: 'radio', name, value: UNKNOWN, onchange: () => { answer = UNKNOWN; } }), h('span', null, t('p7.asm.unknown')));
+  const clearMarks = () => { for (const el of labels) el.classList.remove('is-correct', 'is-wrong'); fb.replaceChildren(); };
+  const labels = (q.options || []).map((o, i) => h('label', { class: 'choice', dataset: { opt: String(o.id) } },
+    h('input', { type: 'radio', name, value: String(o.id), onchange: () => { answer = o.id; clearMarks(); } }), optionKey(ctx, i), h('span', { class: 'opt-text' }, L(ctx, o.text))));
+  const unknown = h('label', { class: 'choice choice-unknown' }, h('input', { type: 'radio', name, value: UNKNOWN, onchange: () => { answer = UNKNOWN; clearMarks(); } }), h('span', null, t('p7.asm.unknown')));
   const submit = Button({ label: t('p7.lesson.checkAnswer'), variant: 'secondary', attrs: { 'data-action': 'check-answer' }, onClick: () => {
     if (answer == null) { fb.replaceChildren(h('p', { class: 'errsum' }, t('p7.lesson.chooseFirst'))); return; }
     const f = optionFeedback(q, answer);
     const ok = answer === q.correct_answer;
-    fb.replaceChildren(...[
-      h('p', { class: ok ? 'oksum' : answer === UNKNOWN ? 'banner banner-info' : 'errsum' }, answer === UNKNOWN ? t('p7.asm.unknownFeedback') : ok ? t('p7.asm.correct') : t('p7.asm.incorrect')),
+    for (const el of labels) {
+      if (el.dataset.opt === String(q.correct_answer)) el.classList.add('is-correct');
+      else if (el.dataset.opt === String(answer)) el.classList.add('is-wrong');
+    }
+    const verdict = answer === UNKNOWN ? 'unknown' : ok ? 'ok' : 'bad';
+    fb.replaceChildren(h('div', { class: ['kc-fb', 'kc-fb-' + verdict] },
+      h('p', { class: 'kc-verdict' }, icon(verdict === 'ok' ? 'check' : verdict === 'bad' ? 'close' : 'info'), ' ',
+        answer === UNKNOWN ? t('p7.asm.unknownFeedback') : ok ? t('p7.asm.correct') : t('p7.asm.incorrect')),
       f?.chosen && !ok ? h('p', null, h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.why)) : null,
       f?.correct ? h('p', null, h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), ' — ', L(ctx, f.correct.why)) : null,
-      q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null].filter(Boolean));
+      q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null));
     /* Phase 17 (D-124): a missed check becomes a daily review card (practice only; never assessment evidence). */
     if (!ok && lessonId) noteLessonMiss(ctx, q, lessonId).then(added => { if (added) fb.append(h('p', { class: 'note', dataset: { rvAdded: 'true' } }, icon('layers'), ' ', t('rv17.lessonAdded'), ' ', h('a', { href: '#/my?tab=review' }, t('rv17.open')))); });
   } });
   return h('div', { class: 'kc', dataset: { question: q.id } },
-    h('fieldset', { class: 'fs' }, h('legend', null, L(ctx, q.prompt)), opts, q.options?.length ? unknown : null),
+    h('fieldset', { class: 'fs opts' }, h('legend', { class: 'kc-prompt' }, L(ctx, q.prompt)), labels, q.options?.length ? unknown : null),
     submit, fb);
 }
 
