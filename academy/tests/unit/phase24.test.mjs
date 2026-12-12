@@ -121,3 +121,14 @@ test('arabic counter labels: the noun under a number takes the form that number 
   assert.equal(arabicCountLabel(258, 'دقيقة (وقت محدد)'), 'دقيقة (وقت محدد)');
   assert.equal(arabicCountLabel(3, 'درجة النجاح'), 'درجة النجاح');
 });
+
+test('CMQ/OE readiness: the full mock feeds the same area reading as the diagnostic', async () => {
+  const { bokAreaResults, readinessIndex } = await import('../../src/domain/quality.mjs');
+  const cert = json('data/seed/certifications.json').items.find(c => c.id === 'CERT-CMQOE');
+  const byArea = {}; for (const [id, k] of Object.entries(mock.bok_areas)) (byArea[k] ||= []).push(id);
+  const detail = Object.keys(mock.integrity.draw_quota).flatMap(k => byArea[k].slice(0, 2).map((id, j) => ({ question_id: id, auto: true, earned: j ? 0 : 1, max: 1, correct: !j })));
+  const r = bokAreaResults([{ assessment_id: mock.id, submitted_at: '2026-12-12T10:00:00Z', detail }], mock, cert.domains);
+  assert.ok(r.attempt);
+  assert.ok(r.areas.every(a => a.percent === 50));
+  assert.equal(readinessIndex(r.areas), 50);
+});

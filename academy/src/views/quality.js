@@ -106,7 +106,13 @@ export function cmqoeCenterView(ctx) {
     const diag = content.byId(content.assessments, CMQOE_DIAG);
     const route = content.paths.find(p => p.id === 'ROUTE-Q-CMQOE');
     const areas = cert && showsFacts(certFactState(cert).domains) ? cert.domains : [];
-    const res = bokAreaResults(learner.attempts, diag, areas);
+    /* Phase 24: the readiness reading comes from the newer of the diagnostic and the full 2026-format mock, so a mock
+       taken after the diagnostic updates every area. */
+    const mock = (content.assessments || []).find(a => a.kind === 'mock' && a.certification_id === 'CERT-CMQOE');
+    const diagRes = bokAreaResults(learner.attempts, diag, areas);
+    const mockRes = mock ? bokAreaResults(learner.attempts, mock, areas) : null;
+    const fromMock = !!(mockRes?.attempt && (!diagRes.attempt || String(mockRes.attempt.submitted_at) > String(diagRes.attempt.submitted_at)));
+    const res = fromMock ? mockRes : diagRes;
     const ri = readinessIndex(res.areas);
     const band = readinessBand(ri);
     const weak = weakAreas(res.areas);
@@ -121,7 +127,7 @@ export function cmqoeCenterView(ctx) {
     if (!cert) return h('div', null, hero, EmptyState({ title: t('q9.certsPending'), body: t('p7.pendingBody'), iconName: 'lock', action: linkBtn('#/academy/quality', t('nav.items.qualityAcademy')) }));
 
     const diagSec = section('cc-diag', t('q9.center.diagTitle'), h('p', null, t('q9.center.diagBody')),
-      res.attempt ? h('p', { class: 'note', dataset: { attempt: 'true' } }, icon('calendar'), ' ', t('q9.center.lastAttempt', { date: i18n.date(String(res.attempt.submitted_at).slice(0, 10)), score: i18n.number(res.attempt.score ?? 0) }))
+      res.attempt ? h('p', { class: 'note', dataset: { attempt: 'true', source: fromMock ? 'mock' : 'diagnostic' } }, icon('calendar'), ' ', t('q9.center.lastAttempt', { date: i18n.date(String(res.attempt.submitted_at).slice(0, 10)), score: i18n.number(res.attempt.score ?? 0) }), fromMock ? [' ', t('p24.fromMock')] : null)
         : h('p', { class: 'note', dataset: { attempt: 'none' } }, t('q9.center.noAttempt')),
       diag ? null : h('p', { class: 'banner banner-info', role: 'note' }, t('p7.pendingShort')));
 
@@ -159,7 +165,6 @@ export function cmqoeCenterView(ctx) {
     const routeCourses = (route?.steps || []).filter(s => s.type === 'course').map(s => content.byId(content.courses, s.target_id)).filter(Boolean);
     const finals = routeCourses.map(c => content.byId(content.assessments, c.assessments?.final)).filter(Boolean);
     /* Phase 24: the full mock in the 2026 exam format comes first in the practice tab. */
-    const mock = (content.assessments || []).find(a => a.kind === 'mock' && a.certification_id === 'CERT-CMQOE');
     const practiceSec = section('cc-practice', t('q9.center.practiceTitle'),
       mock ? h('div', { class: 'cc-mock', dataset: { mock: mock.id } }, h('h3', null, icon('clipboard'), ' ', t('p24.mock.title')),
         h('p', null, t('p24.mock.body', { n: mock.integrity?.draw_count || 0, h: Math.floor((mock.integrity?.time_limit_minutes || 0) / 60), m: (mock.integrity?.time_limit_minutes || 0) % 60 })),
