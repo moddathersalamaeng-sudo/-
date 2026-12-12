@@ -1,0 +1,57 @@
+"""Phase 25: stronger wrong options for the sustaining excellence bank (CRS-EX-SUSTAIN).
+Long right answers are said more briefly, and one weak wrong option becomes a fuller, plausible one
+with its own short reason."""
+PREFIX = "Q-EX-SUSTAIN-"
+_E = {
+"L01": (("التقييم والترتيب مدمجان في دورة الاستراتيجية والميزانية", "Assessment and priorities built into strategy and budget"), ("a", "برنامج تميز منفصل بتقويم خاص وفريق متفرغ يتابع الإدارات كل ربع سنة", "A separate excellence programme with its own calendar and a full-time team visiting units quarterly", "الانفصال يجعله عرضة للتوقف.", "Being separate makes it easy to drop.")),
+"L02": (("معرفة عمليتك وبياناتك وأسئلة محددة", "Know your process and data; bring specific questions"), ("c", "اتخاذ قرار مسبق بنسخ عملية الشريك كما هي دون أي تعديل", "Decide in advance to copy the partner's process exactly, with no changes", "النسخ دون فهم لا يناسب.", "Copying without understanding does not fit.")),
+"L03": (("تغير القيادة دون تأهيل على النهج", "Leadership changes without induction"), ("a", "تغير إصدار النموذج المنشور ومعاييره الفرعية كل بضع سنوات", "The model's published edition and its sub-criteria changing every few years", "السبب الأشيع تغير القيادة.", "The usual cause is leadership change.")),
+"L04": (("تغير المنهجية أو الفريق أو الكتابة لا تحسن حقيقي", "Changes in method, team or writing, not real gain"), ("a", "تحسنت المنظمة تحسنًا كبيرًا وحقيقيًا في كل المعايير خلال عام واحد", "The organisation genuinely improved a great deal on every criterion in one year", "القفزة المفاجئة تحتاج تفسيرًا.", "A sudden jump needs explaining.")),
+"SCN": (("إطلاع التنفيذيين الجدد على ارتباط التقييم بالاستراتيجية والميزانية وإعادة إدماج الدورة", "Brief new executives on how assessment links to strategy and budget, and re-embed the cycle"), ("c", "توظيف خمسة موظفين إضافيين في مكتب التميز ليعوضوا غياب اهتمام التنفيذيين الجدد ويديروا الدورة بأنفسهم دون الحاجة لهم", "Hire five more excellence staff to make up for the new executives' lack of interest and run the cycle without them", "التميز لا يُدار بمعزل عن القيادة.", "Excellence cannot run apart from leadership.")),
+"L05": (None, ("c", "ضعف الفريق المنحل وقلة خبرته في النموذج", "The disbanded team's weakness and lack of model experience", "السبب اعتباره مشروعًا انتهى.", "The cause is treating it as finished.")),
+"L06": (None, ("b", "بعدد الأفكار المقدمة في الصندوق كل شهر", "By the number of ideas submitted each month", "العدد لا يقيس القيمة.", "Counting does not measure value.")),
+"L07": (("مرافقة ونقل بالحالات وتوثيق قبل التقاعد", "Shadowing, case transfer and capture before retirement"), ("d", "مقابلة خروج مفصلة فقط في آخر يوم عمل قبل التقاعد", "A detailed exit interview only, on the last working day", "متأخر جدًا لنقل الخبرة الضمنية.", "Too late to pass on tacit know-how.")),
+"L08": (None, ("a", "انضباط أكبر والتزام أقوى بالإجراءات", "Tighter discipline and stronger compliance", "العقاب يخفي الأخطاء.", "Punishment hides mistakes.")),
+"L09": (None, ("c", "خطط أطول وأكثر تفصيلًا لكل سيناريو", "Longer, more detailed plans for each scenario", "الخطة تحتاج اختبارًا.", "A plan needs testing.")),
+"L10": (("ركون يخفي الفجوات عن الأفضل عالميًا", "Complacency hiding gaps to global best"), ("d", "استقرار مفيد في المقارنة يسهل متابعة التحسن", "Useful stability in comparison that eases tracking progress", "المقارنة الضعيفة تخفي الفجوات.", "A weak comparison hides gaps.")),
+"B01": (("حين يصبح جزءًا من دورة الإدارة", "When it's part of the normal management cycle"), ("a", "حين يُدار كمشروع منفصل بفريق وميزانية خاصة", "When run as a separate project with its own team and budget", "المشروع ينتهي.", "A project ends.")),
+"B02": (None, ("c", "فريق تميز متخصص يعمل وحده على كل التقييمات ويرفع تقاريرها", "An excellence team working alone on every assessment", "التميز في الإدارة اليومية.", "Excellence lives in daily management.")),
+"B04": (None, ("a", "مقارنة الأداء فقط بالأرقام النهائية", "Performance comparison only, on final figures", "الأنواع ثلاثة.", "There are three types.")),
+"B05": (None, ("c", "في الترتيب مقارنة بالمنافسين", "In the ranking against our rivals in the sector", "القيمة في فهم الممارسة.", "The value is in the practice.")),
+"B06": (None, ("d", "لا؛ من القطاع نفسه فقط لتكون المقارنة عادلة", "No; same sector only, so the comparison is fair", "يمكن التعلم من أي قطاع.", "You can learn from any sector.")),
+"B09": (("سؤال «ما الدليل؟» و«ماذا تعلمنا؟»", "Asking “evidence?” and “what did we learn?”"), ("c", "اتخاذ القرارات المهمة بمفرده لتسريع العمل", "Taking key decisions alone to speed up the work", "السلوك المطلوب طلب الدليل.", "The behaviour is asking for evidence.")),
+"B10": (("ثقافة إخفاء تضعف التميز", "A hiding culture that weakens excellence"), ("a", "تقارير منتظمة أكثر من الإدارات", "More regular, detailed reports from all departments", "اللوم يخفي المشكلات.", "Blame hides problems.")),
+"B12": (None, ("b", "مكسب ظاهري مفيد لرفع حماس الفرق مؤقتًا", "A useful apparent gain that lifts enthusiasm", "التجميل يضر الثقة.", "Window-dressing hurts trust.")),
+"B13": (("النتائج ونضج النهج والتقييمات الخارجية وإدراك أصحاب المصلحة", "Results, approach maturity, external reviews, stakeholder view"), ("c", "درجة التقييم الذاتي وحدها لأنها المصدر الأكثر تفصيلًا لدينا", "The self-assessment score alone, since it's the most detailed source we have", "الذاتي عرضة للتجميل.", "Self-scores invite whitewashing.")),
+"B14": (("عرضة للتجميل وتحتاج تأكيدًا خارجيًا", "Prone to whitewash; needs outside checks"), ("c", "لأنها تستغرق وقتًا طويلًا جدًا من الفرق لإكمالها", "Because it takes the teams far too long to complete", "السبب التحيز.", "The reason is bias.")),
+"B16": (("تطوير قادة الصف الثاني ودمج التميز في أهداف المديرين", "Develop second-line leaders; build excellence into managers' goals"), ("a", "توثيق قرارات القائد الحالي وأسلوبه بالتفصيل لاستخدامها لاحقًا", "Documenting the current leader's decisions and style in detail for later use", "التوثيق لا يبني قادة.", "Documenting builds no leaders.")),
+"B17": (None, ("c", "نضج أعلى بفضل تكرار الأدوات نفسها كل عام", "Higher maturity through repeating the same tools every year", "التكرار يولد شكلية.", "Repetition breeds formality.")),
+"B19": (("غياب عملية التقييم والتجربة والتوسيع", "No process to evaluate, trial and scale"), ("d", "كسل الموظفين وقلة اهتمامهم بالتحسين المستمر", "Lazy staff with little interest in improving", "المشكلة في النظام.", "The issue is the system.")),
+"B22": (None, ("c", "الوثائق والإجراءات المكتوبة في الأنظمة", "Documents and procedures written in the systems", "هذه معرفة صريحة.", "That is explicit knowledge.")),
+"B24": (None, ("b", "لجان قرار رسمية بصلاحيات محددة ومكتوبة", "Formal decision committees with set authority", "المجتمعات تتبادل الخبرة.", "Communities share experience.")),
+"B25": (None, ("c", "مناسب لأنه أقل إرباكًا للعمل اليومي", "Fine, as it's less disruptive to the daily work", "الوقت لا يكفي.", "The time is not enough.")),
+"B26": (None, ("d", "من المسؤول عن الخطأ ومن يجب محاسبته بعد ذلك؟", "Who's to blame, and who should be held to account?", "المراجعة للتعلم.", "The review is for learning.")),
+"B30": (("تجربة صغيرة إلزامية ومؤشرات إنذار", "A required pilot and early-warning indicators"), ("c", "إقالة المدير المسؤول عن الفشل فورًا", "Dismiss the manager responsible for the failure", "العقاب يقتل التجربة.", "Punishment kills experimentation.")),
+"B31": (("قدرة التوقع والاستعداد والاستجابة والتعافي والتكيف", "Anticipate, prepare, respond, recover and adapt"), ("c", "تجنب كل الأزمات الممكنة قبل وقوعها بالكامل وعدم التعرض لأي منها", "Avoiding every possible crisis before it happens at all", "المرونة تشمل التعافي.", "Resilience includes recovery.")),
+"B32": (("مورد بديل مؤهل وخطة استمرارية مفعلة", "A qualified backup supplier and a live plan"), ("d", "تأمين الخسائر فقط لتعويض أي توقف قد يحدث", "Loss insurance only, to cover any stoppage that happens", "التأمين لا يحفظ التشغيل.", "Insurance does not keep operations going.")),
+"B34": (None, ("d", "دون تغيير لأن الأزمة انتهت وعادت الأمور كما كانت", "Unchanged, since the crisis is over and things are back to normal", "المرونة تعني التعلم.", "Resilience means learning.")),
+"B35": (("نقطة فشل وحيدة تهدد الاستمرارية", "A single point of failure"), ("c", "كفاءة من تركيز الخبرة في شخص واحد", "Efficiency from concentrated expertise", "خطر الاعتماد على شخص.", "Risk of relying on one person.")),
+"B36": (None, ("b", "كيف نحافظ على درجتنا الحالية في التقييم القادم؟", "How do we keep our current score at the next assessment?", "السؤال عن التطور.", "The question is about growth.")),
+"B38": (("التعليم يعمق التعلم ويوضح الممارسات", "Teaching deepens learning and clarifies practice"), ("a", "السمعة فقط وتحسين صورة المنظمة أمام الجمهور", "Reputation only, and a better public image for the firm", "الفائدة أعمق.", "The benefit is deeper.")),
+"B40": (None, ("c", "لخفض التكاليف وإجمالي فاتورة الرواتب", "To cut costs and the total salary bill", "السبب الثقافة والأفكار.", "The reason is culture and ideas.")),
+"B42": (None, ("c", "نسخ كل شيء حرفيًا كما يفعله الشريك تمامًا", "Copy everything literally, exactly as the partner does it", "يحتاج تكييفًا.", "It needs adapting.")),
+"B43": (None, ("c", "رقابة أشد على الموظفين وطريقة عملهم", "Tighter control of staff and how they work", "الجولات للفهم والثقة.", "Walks are for understanding.")),
+"B45": (None, ("c", "تحسن مستمر بفضل الخبرة المكتسبة سابقًا", "Steady improvement from the experience already gained", "التوقف يسبب تراجعًا.", "Stopping causes decline.")),
+"B48": (None, ("b", "انخفاض الأخطاء والحوادث الوشيكة المبلغ عنها شهريًا", "Fewer reported errors and near misses each month", "ارتفاع الإبلاغ علامة ثقة.", "Rising reports show trust.")),
+"B49": (None, ("b", "إنهاء التعامل مع المورد فورًا فقط", "Just ending the contract with the supplier at once", "يحتاج مخزونًا وبديلًا.", "It needs stock and a backup.")),
+"B50": (("ألزم الفرق بتوضيح ممارساتها", "It made teams articulate their practice"), ("d", "إضاعة وقت الفرق في تقديم العروض للآخرين", "Wasted the teams' time on giving talks to outsiders", "التعليم يعمق الفهم.", "Teaching deepens understanding.")),
+"B52": (None, ("c", "حيث البيانات أسهل وأرخص جمعًا", "Where the data is easiest and cheapest to collect", "الأولوية للأثر.", "Priority goes to impact.")),
+"B55": (("التميز رحلة مستمرة", "Excellence is an ongoing journey"), ("a", "الجائزة هي الوجهة النهائية للمنظمة", "The award is the organization's final destination", "الجائزة محطة.", "The award is a stop.")),
+"B56": (None, ("c", "زيادة المبيعات بنسبة 22% بعد التوسيع", "A 22% rise in sales after the scaling", "النتيجة المقاسة زمن التسليم.", "The measured result is delivery time.")),
+"B58": (("الرئيس التنفيذي معترفًا بدوره هو", "The CEO, owning the CEO's part"), ("a", "إدارة الجودة مع لوم فريق المشروع على الفشل", "Quality, blaming the project team", "القدوة من القمة.", "The example comes from the top.")),
+"B60": (None, ("c", "استقرار مفيد في الأداء", "Useful stability in performance over the years", "الثبات الطويل ركود.", "Long stillness is stagnation.")),
+}
+FIX = {}
+for _s, (_r, (_i, _ar, _en, _war, _wen)) in _E.items():
+    FIX[_s] = dict(o={_i: (_ar, _en, _war, _wen)})
+    if _r: FIX[_s]["r"] = _r
