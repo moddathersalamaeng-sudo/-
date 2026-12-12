@@ -15,13 +15,13 @@ export const PLAN_WINDOWS = ['30', '60', '90'];
  *  - When the questions carry fewer than two competencies, every question is its own stage (focus mode).
  * Returns [{ id, competency|null, question_ids[] }].
  */
-export function buildStages(questions = [], { max = STAGE_MAX } = {}) {
+export function buildStages(questions = [], { max = STAGE_MAX, keyOf = q => q.competency } = {}) {
   const qs = questions.filter(Boolean);
   if (!qs.length) return [];
   const order = [];
   const groups = new Map();
   for (const q of qs) {
-    const key = q.competency || '__none__';
+    const key = keyOf(q) || '__none__';
     if (!groups.has(key)) { groups.set(key, []); order.push(key); }
     groups.get(key).push(q.id);
   }

@@ -242,8 +242,14 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const course = content.byId(content.courses, a.course_id);
   const limitReached = integ.attempt_limit != null && mine.length >= integ.attempt_limit;
   const last = latest(learner.attempts, a.id);
-  const stages = buildStages(ordered);
-  const compName = cid => { const c = cid ? content.byId(content.competencies, cid) : null; return c ? L(ctx, c.name) : null; };
+  /* Phase 24: a body-of-knowledge mock pages its 165 questions by area, ten to a page, instead of four per competency. */
+  const bokCert = integ.draw_by === 'bok' && a.certification_id ? content.byId(content.certifications || [], a.certification_id) : null;
+  const stages = integ.draw_by === 'bok'
+    ? buildStages([...ordered].sort((x, y) => (a.bok_areas?.[x.id] ?? 99) - (a.bok_areas?.[y.id] ?? 99)), { max: 10, keyOf: q => a.bok_areas?.[q.id] != null ? 'bok:' + a.bok_areas[q.id] : null })
+    : buildStages(ordered);
+  const compName = cid => {
+    if (String(cid || '').startsWith('bok:')) { const k = Number(String(cid).slice(4)); const d = bokCert?.domains?.[k]; return d ? `${i18n.number(k + 1)}. ${L(ctx, d.name)}` : null; }
+    const c = cid ? content.byId(content.competencies, cid) : null; return c ? L(ctx, c.name) : null; };
   const stageLabel = (s, i) => compName(s.competency) || t('g12b.asm.stageN', { n: i18n.number(i + 1) });
   const restored = sanitizeDraft(draft, { assessmentId: a.id, version: a.governance?.version ?? null, attemptNo, questionIds: ordered.map(q => q.id) });
 

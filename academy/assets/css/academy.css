@@ -417,3 +417,6 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
 .cc-mock { border: 1px solid var(--line, rgba(255,255,255,.12)); border-inline-start: 3px solid var(--gold, #c9a227); border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1rem; background: var(--surface-2, rgba(255,255,255,.03)); }
 .cc-mock h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .cc-mock p { margin: 0 0 .75rem; }
+/* Phase 24: the tab bar no longer shows a stray vertical scrollbar (the tab underline used to overflow it by 1px) */
+.tabs [role="tablist"] { border-block-end: 0; box-shadow: inset 0 -1px 0 var(--line); overflow-y: hidden; }
+.tabs [role="tab"] { margin-block-end: 0; }

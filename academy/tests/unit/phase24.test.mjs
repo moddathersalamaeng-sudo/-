@@ -67,3 +67,13 @@ test('draft: flags survive only for questions on the paper', () => {
   assert.deepEqual(sanitizeDraft({ ...base, flags: ['q2', 'zz'] }, { assessmentId: 'A', questionIds: ['q1', 'q2'], now }).flags, ['q2']);
   assert.equal('flags' in sanitizeDraft({ ...base, flags: ['zz'] }, { assessmentId: 'A', questionIds: ['q1', 'q2'], now }), false);
 });
+
+test('player: the bok mock is paged by area, ten questions to a page', async () => {
+  const { buildStages } = await import('../../src/domain/guided.mjs');
+  const groupOf = id => mock.bok_areas[id];
+  const paper = drawQuestions(mock.question_ids, { count: 165, seed: 'x', groupOf, quota: mock.integrity.draw_quota }).map(id => qs.get(id));
+  const st = buildStages(paper.sort((x, y) => groupOf(x.id) - groupOf(y.id)), { max: 10, keyOf: q => 'bok:' + groupOf(q.id) });
+  assert.ok(st.length <= 21 && st.length >= 17, String(st.length));
+  assert.ok(st.every(s => s.question_ids.length <= 10 && /^bok:[0-6]$/.test(s.competency)));
+  assert.equal(st.reduce((n, s) => n + s.question_ids.length, 0), 165);
+});
