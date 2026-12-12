@@ -14,7 +14,7 @@ import { dataRegion, EmptyState, Badge, Table, ProgressRing, Tabs } from '../ui/
 import { qualityStartingPoint, Q_ROLE_ROUTE, bokAreaResults, readinessIndex, weightedStudyHours, weakAreas, CMQOE_AREA_COURSES, CMQOE_DIAG, readinessBand } from '../domain/quality.mjs';
 import { certFactState, showsFacts } from '../domain/pmi.mjs';
 import { courseStatus } from '../domain/learner-model.mjs';
-import { loadAll } from '../data/learner-state.js';
+import { loadAll, loadFullCourse } from '../data/learner-state.js';
 import { L, previewBanner, linkBtn, section, isReviewer, govBadge, toolLink } from '../ui/academy.js';
 import { courseCard } from './courses.js';
 import { certCard, certsOf, routeCard, stat, studyPlan, certHref } from './pmi.js';
@@ -98,7 +98,34 @@ export function qualityAcademyView(ctx) {
 
 /* ------------------------------------------------------------------ CMQ/OE Center */
 
-const CMQOE_TABS = ['status', 'plan', 'practice'];
+/* Phase 24: CMQ/OE key terms. The exam is in English, so each English term sits beside its Arabic name and meaning;
+   a filter box narrows the list as the learner types. The list lives on the preparation course record. */
+function termsTab(ctx, content) {
+  const { t } = ctx;
+  const box = h('div', { class: 'cc-terms', dataset: { terms: 'loading' } }, h('p', { class: 'note', role: 'status' }, t('p24.terms.loading')));
+  loadFullCourse(ctx, content.byId(content.courses, 'CRS-CMQOE-PREP')).then(full => {
+    const items = (full?.glossary || []).slice().sort((a, b) => a.term.localeCompare(b.term, 'en'));
+    if (!items.length) { box.dataset.terms = 'none'; box.replaceChildren(h('p', { class: 'note' }, t('p7.pendingShort'))); return; }
+    const input = h('input', { class: 'input', type: 'search', id: 'cc-terms-q', 'aria-describedby': 'cc-terms-n', autocomplete: 'off' });
+    const count = h('p', { class: 'note', id: 'cc-terms-n', role: 'status', 'aria-live': 'polite' });
+    const rows = items.map(x => h('div', { class: 'term', dataset: { term: x.term } },
+      h('dt', null, h('span', { lang: 'en', dir: 'ltr' }, x.term), ' ', h('span', { class: 'term-ar', lang: 'ar' }, x.ar)),
+      h('dd', null, L(ctx, x.def))));
+    const paint = () => {
+      const q = input.value.trim().toLowerCase(); let n = 0;
+      for (const [i, el] of rows.entries()) { const x = items[i]; const hit = !q || [x.term, x.ar, x.def.ar, x.def.en].some(v => String(v).toLowerCase().includes(q)); el.hidden = !hit; if (hit) n++; }
+      count.textContent = t('p24.terms.count', { n: ctx.i18n.number(n), total: ctx.i18n.number(items.length) });
+    };
+    input.addEventListener('input', paint);
+    box.dataset.terms = 'ready';
+    box.replaceChildren(h('p', null, t('p24.terms.lede')),
+      h('div', { class: 'field' }, h('label', { for: 'cc-terms-q' }, t('p24.terms.search')), input), count, h('dl', { class: 'termlist' }, rows));
+    paint();
+  }).catch(() => { box.dataset.terms = 'error'; box.replaceChildren(h('p', { class: 'note' }, t('p7.pendingShort'))); });
+  return box;
+}
+
+const CMQOE_TABS = ['status', 'plan', 'practice', 'terms'];
 export function cmqoeCenterView(ctx) {
   const { t, i18n } = ctx;
   const region = dataRegion({ t, load: () => loadAll(ctx), render: ({ content, learner }) => {
@@ -186,7 +213,8 @@ export function cmqoeCenterView(ctx) {
         tabs: [
           { key: 'status', label: t('p23.cmqoe.tStatus'), content: () => h('div', null, diagSec, readySec, areaSec) },
           { key: 'plan', label: t('p23.cmqoe.tPlan'), content: () => h('div', null, planSec, cert.study_plan ? h('div', { dataset: { plan12: 'true' } }, studyPlan(ctx, cert, content)) : null) },
-          { key: 'practice', label: t('p23.cmqoe.tPractice'), content: () => h('div', null, practiceSec, compSec, progressSec) }
+          { key: 'practice', label: t('p23.cmqoe.tPractice'), content: () => h('div', null, practiceSec, compSec, progressSec) },
+          { key: 'terms', label: t('p24.terms.tab'), content: () => termsTab(ctx, content) }
         ] }),
       isReviewer(ctx) ? h('p', { class: 'note' }, govBadge(ctx, cert)) : null);
   } });

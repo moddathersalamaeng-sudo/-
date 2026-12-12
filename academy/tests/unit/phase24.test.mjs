@@ -132,3 +132,11 @@ test('CMQ/OE readiness: the full mock feeds the same area reading as the diagnos
   assert.ok(r.areas.every(a => a.percent === 50));
   assert.equal(readinessIndex(r.areas), 50);
 });
+
+test('CMQ/OE key terms: at least 40 entries, each English term with an Arabic name and a meaning in both languages', () => {
+  const c = json('data/seed/courses.json').items.find(x => x.id === 'CRS-CMQOE-PREP');
+  assert.ok(c.glossary.length >= 40);
+  assert.equal(new Set(c.glossary.map(x => x.term.toLowerCase())).size, c.glossary.length);
+  for (const x of c.glossary) assert.ok(/[A-Za-z]/.test(x.term) && /[ء-ي]/.test(x.ar) && x.def.ar.length > 10 && x.def.en.length > 10, x.term);
+  assert.equal(c.governance.approved_hash.length, 64);
+});

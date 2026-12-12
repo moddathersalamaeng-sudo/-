@@ -91,6 +91,8 @@ for m in crs["modules"]:
                 b["text"]["en"] = b["text"]["en"].replace("A quality leader works through others: he links quality to business results (customers, cost, risk), builds alliances",
                                                           "A quality leader works through others: they link quality to business results (customers, cost, risk), build alliances") \
                                                  .replace("rather than policing them, and chooses a leadership style", "rather than policing them, and choose a leadership style")
+import cmqoe_glossary  # noqa: E402
+crs["glossary"] = [{"term": en, "ar": ar, "def": {"ar": dar, "en": den}} for en, ar, dar, den in cmqoe_glossary.G]
 if content_hash(crs) != before:
     crs["governance"] = gov("1.3.0", crs.get("governance")); seal(crs)
 

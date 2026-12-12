@@ -42256,14 +42256,376 @@
         "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "approved_hash": "12ded296465933a07ab5f684b8df588a7337c48ed5795045d0552e6dae420eb8"
+        "approved_hash": "4bdb73b77a5c8eb76f0f0c2d8ee9ed644a54793d1e22a852e862d0e3e0e8b433"
       },
       "related_guides": [
         "swot",
         "pestle",
         "stakeholders"
       ],
-      "cover_topic": "cmqoe"
+      "cover_topic": "cmqoe",
+      "glossary": [
+        {
+          "term": "Andragogy",
+          "ar": "تعلم الكبار",
+          "def": {
+            "ar": "مبادئ تعليم البالغين: يحتاجون سبب التعلم، ويوظفون خبرتهم، ويفضلون التعلم حول مشكلات حقيقية.",
+            "en": "Principles of adult learning: adults need to know why, use their experience and prefer problem-centred learning."
+          }
+        },
+        {
+          "term": "Balanced scorecard",
+          "ar": "بطاقة الأداء المتوازن",
+          "def": {
+            "ar": "مقاييس من أربعة منظورات: المالي، العملاء، العمليات الداخلية، التعلم والنمو.",
+            "en": "Measures from four perspectives: financial, customer, internal process, learning and growth."
+          }
+        },
+        {
+          "term": "Benchmarking",
+          "ar": "المقارنة المرجعية",
+          "def": {
+            "ar": "مقارنة الأداء والممارسات بأفضل المنظمات لتحديد فجوات وأفكار للتحسين.",
+            "en": "Comparing performance and practices with the best organisations to find gaps and ideas."
+          }
+        },
+        {
+          "term": "Bullwhip effect",
+          "ar": "تأثير السوط",
+          "def": {
+            "ar": "تضخم تقلبات الطلب كلما ابتعدت الحلقة عن العميل النهائي في سلسلة الإمداد.",
+            "en": "Demand swings growing larger the further a tier is from the end customer."
+          }
+        },
+        {
+          "term": "Catchball",
+          "ar": "الحوار المتبادل",
+          "def": {
+            "ar": "تبادل الأهداف بين المستويات في نشر الاستراتيجية حتى يتفق كل مستوى على مساهمته.",
+            "en": "Passing objectives between levels in strategy deployment until each level agrees its contribution."
+          }
+        },
+        {
+          "term": "Change management",
+          "ar": "إدارة التغيير",
+          "def": {
+            "ar": "قيادة الناس خلال التغيير: إحساس بالحاجة، رؤية، مشاركة، مكاسب مبكرة، وترسيخ في الأنظمة.",
+            "en": "Leading people through change: a felt need, vision, involvement, early wins and anchoring in systems."
+          }
+        },
+        {
+          "term": "Coaching",
+          "ar": "التوجيه المهني",
+          "def": {
+            "ar": "محادثات منظمة لتحسين أداء أو مهارة محددة، غالبًا بأسئلة تساعد الشخص على إيجاد حله.",
+            "en": "Structured conversations to improve a specific performance or skill, often through questions."
+          }
+        },
+        {
+          "term": "Cost of quality (COQ)",
+          "ar": "تكلفة الجودة",
+          "def": {
+            "ar": "الوقاية، والتقييم، والفشل الداخلي، والفشل الخارجي.",
+            "en": "Prevention, appraisal, internal failure and external failure costs."
+          }
+        },
+        {
+          "term": "Critical path",
+          "ar": "المسار الحرج",
+          "def": {
+            "ar": "أطول سلسلة أنشطة متتابعة في المشروع، وتحدد أقصر مدة ممكنة لإنهائه.",
+            "en": "The longest chain of dependent activities, which sets the shortest possible project duration."
+          }
+        },
+        {
+          "term": "Customer lifetime value",
+          "ar": "قيمة العميل على مدى عمره",
+          "def": {
+            "ar": "الربح المتوقع من عميل طوال علاقته: الإنفاق السنوي × الهامش × سنوات البقاء.",
+            "en": "Profit expected from a customer over the relationship: annual spend × margin × years retained."
+          }
+        },
+        {
+          "term": "Earned value (EV)",
+          "ar": "القيمة المكتسبة",
+          "def": {
+            "ar": "قيمة العمل المنجز فعلًا حسب الميزانية؛ SPI = EV ÷ PV، وCPI = EV ÷ AC.",
+            "en": "Budgeted value of work actually done; SPI = EV ÷ PV and CPI = EV ÷ AC."
+          }
+        },
+        {
+          "term": "Emotional intelligence",
+          "ar": "الذكاء العاطفي",
+          "def": {
+            "ar": "الوعي الذاتي، والتنظيم الذاتي، والدافعية، والتعاطف، والمهارات الاجتماعية.",
+            "en": "Self-awareness, self-regulation, motivation, empathy and social skill."
+          }
+        },
+        {
+          "term": "Empowerment",
+          "ar": "التمكين",
+          "def": {
+            "ar": "منح الموظفين صلاحية وأدوات لاتخاذ قرارات في حدود واضحة.",
+            "en": "Giving staff authority and tools to make decisions within clear limits."
+          }
+        },
+        {
+          "term": "Force field analysis",
+          "ar": "تحليل مجال القوى",
+          "def": {
+            "ar": "سرد القوى الدافعة والمعيقة لتغيير وتقدير وزنها، ثم إضعاف المعيقات.",
+            "en": "Listing and weighting the forces for and against a change, then weakening the restraining ones."
+          }
+        },
+        {
+          "term": "Formative evaluation",
+          "ar": "التقويم التكويني",
+          "def": {
+            "ar": "تقويم أثناء بناء البرنامج وتجربته لتحسينه قبل التعميم.",
+            "en": "Evaluation while a programme is built and piloted, to improve it before roll-out."
+          }
+        },
+        {
+          "term": "Gemba",
+          "ar": "موقع العمل الفعلي",
+          "def": {
+            "ar": "المكان الذي تُخلق فيه القيمة؛ زيارته للملاحظة والسؤال دون لوم.",
+            "en": "Where value is created; visited to observe and ask, without blame."
+          }
+        },
+        {
+          "term": "Hoshin kanri",
+          "ar": "نشر السياسات (هوشين)",
+          "def": {
+            "ar": "نشر أهداف اختراق قليلة عبر المستويات مع الحوار المتبادل والمراجعة الدورية.",
+            "en": "Deploying a few breakthrough objectives through all levels with catchball and regular review."
+          }
+        },
+        {
+          "term": "House of quality (QFD)",
+          "ar": "بيت الجودة",
+          "def": {
+            "ar": "مصفوفة تربط متطلبات العميل بالخصائص الفنية وأهدافها.",
+            "en": "A matrix linking customer needs to technical characteristics and their targets."
+          }
+        },
+        {
+          "term": "Internal customer",
+          "ar": "العميل الداخلي",
+          "def": {
+            "ar": "من يستلم مخرجات عملك داخل المنظمة.",
+            "en": "Whoever receives your output inside the organisation."
+          }
+        },
+        {
+          "term": "Kano model",
+          "ar": "نموذج كانو",
+          "def": {
+            "ar": "تصنيف الخصائص: أساسية، أداء، مبهجة، محايدة.",
+            "en": "Classifying features as must-be, performance, attractive or indifferent."
+          }
+        },
+        {
+          "term": "Kirkpatrick model",
+          "ar": "نموذج كيركباتريك",
+          "def": {
+            "ar": "تقويم التدريب في أربعة مستويات: رد الفعل، التعلم، السلوك، النتائج.",
+            "en": "Evaluating training at four levels: reaction, learning, behaviour, results."
+          }
+        },
+        {
+          "term": "Kraljic matrix",
+          "ar": "مصفوفة كرالييك",
+          "def": {
+            "ar": "تصنيف المشتريات حسب الأثر المالي ومخاطر الإمداد: روتينية، رافعة، اختناق، استراتيجية.",
+            "en": "Classing purchases by profit impact and supply risk: non-critical, leverage, bottleneck, strategic."
+          }
+        },
+        {
+          "term": "Lagging indicator",
+          "ar": "مؤشر متأخر",
+          "def": {
+            "ar": "مقياس يؤكد نتيجة حدثت (مثل الإيرادات).",
+            "en": "A measure that confirms a result after it happened (such as revenue)."
+          }
+        },
+        {
+          "term": "Leading indicator",
+          "ar": "مؤشر قائد",
+          "def": {
+            "ar": "مقياس يتنبأ بنتيجة قادمة (مثل نسبة الأدوار التي لها بديل جاهز).",
+            "en": "A measure that predicts a coming result (such as roles with a ready successor)."
+          }
+        },
+        {
+          "term": "Little's law",
+          "ar": "قانون ليتل",
+          "def": {
+            "ar": "زمن الدورة = العمل الجاري ÷ معدل الإنجاز.",
+            "en": "Cycle time = work in progress ÷ throughput."
+          }
+        },
+        {
+          "term": "Mentoring",
+          "ar": "الإرشاد",
+          "def": {
+            "ar": "علاقة طويلة يدعم فيها شخص أكثر خبرة النمو المهني لآخر.",
+            "en": "A long relationship in which a more experienced person supports another's career growth."
+          }
+        },
+        {
+          "term": "Net Promoter Score (NPS)",
+          "ar": "صافي نقاط الترويج",
+          "def": {
+            "ar": "نسبة المروجين (9–10) ناقص نسبة المنتقدين (0–6).",
+            "en": "Percentage of promoters (9–10) minus percentage of detractors (0–6)."
+          }
+        },
+        {
+          "term": "OTIF",
+          "ar": "التسليم في الموعد وكاملًا",
+          "def": {
+            "ar": "نسبة الشحنات التي وصلت في موعدها وكاملة معًا.",
+            "en": "Share of deliveries that arrived both on time and in full."
+          }
+        },
+        {
+          "term": "PESTLE",
+          "ar": "تحليل PESTLE",
+          "def": {
+            "ar": "العوامل الخارجية: السياسية، الاقتصادية، الاجتماعية، التقنية، القانونية، البيئية.",
+            "en": "External factors: political, economic, social, technological, legal, environmental."
+          }
+        },
+        {
+          "term": "Phase gate",
+          "ar": "بوابة المرحلة",
+          "def": {
+            "ar": "نقطة مراجعة يُقرر فيها الاستمرار أو التعديل وفق معايير محددة.",
+            "en": "A review point that decides to continue or adjust against set criteria."
+          }
+        },
+        {
+          "term": "Process owner",
+          "ar": "مالك العملية",
+          "def": {
+            "ar": "المسؤول عن أداء العملية من بدايتها لنهايتها عبر الأقسام.",
+            "en": "Accountable for a process's performance from end to end across departments."
+          }
+        },
+        {
+          "term": "Reliability (of a test)",
+          "ar": "ثبات الاختبار",
+          "def": {
+            "ar": "اتساق النتائج عند تكرار القياس.",
+            "en": "Consistency of results when the measurement is repeated."
+          }
+        },
+        {
+          "term": "Return on investment (ROI)",
+          "ar": "العائد على الاستثمار",
+          "def": {
+            "ar": "(المنافع − التكلفة) ÷ التكلفة × 100.",
+            "en": "(Benefits − cost) ÷ cost × 100."
+          }
+        },
+        {
+          "term": "SERVQUAL",
+          "ar": "نموذج SERVQUAL",
+          "def": {
+            "ar": "أبعاد جودة الخدمة الخمسة: الملموسية، الاعتمادية، الاستجابة، الثقة، التعاطف.",
+            "en": "Five service-quality dimensions: tangibles, reliability, responsiveness, assurance, empathy."
+          }
+        },
+        {
+          "term": "Service recovery paradox",
+          "ar": "مفارقة استعادة الخدمة",
+          "def": {
+            "ar": "عميل عولجت مشكلته جيدًا قد يصبح أكثر ولاءً ممن لم يواجه مشكلة.",
+            "en": "A customer whose problem was fixed well may become more loyal than one who never had one."
+          }
+        },
+        {
+          "term": "SIPOC",
+          "ar": "مخطط SIPOC",
+          "def": {
+            "ar": "الموردون، المدخلات، العملية، المخرجات، العملاء: حدود العملية في نظرة واحدة.",
+            "en": "Suppliers, inputs, process, outputs, customers: a process's boundaries at a glance."
+          }
+        },
+        {
+          "term": "Situational leadership",
+          "ar": "القيادة الموقفية",
+          "def": {
+            "ar": "تغيير أسلوب القيادة حسب جاهزية الفريق: توجيه، إقناع، مشاركة، تفويض.",
+            "en": "Changing leadership style with team readiness: directing, selling, participating, delegating."
+          }
+        },
+        {
+          "term": "Summative evaluation",
+          "ar": "التقويم الختامي",
+          "def": {
+            "ar": "تقويم بعد التنفيذ للحكم على فاعلية البرنامج.",
+            "en": "Evaluation after delivery to judge whether the programme worked."
+          }
+        },
+        {
+          "term": "SWOT",
+          "ar": "تحليل SWOT",
+          "def": {
+            "ar": "نقاط القوة والضعف الداخلية والفرص والتهديدات الخارجية، ويُستخدم لاتخاذ قرار.",
+            "en": "Internal strengths and weaknesses with external opportunities and threats, used to decide."
+          }
+        },
+        {
+          "term": "Total cost of ownership (TCO)",
+          "ar": "التكلفة الكلية للملكية",
+          "def": {
+            "ar": "كل تكاليف المنتج على عمره، لا سعر الشراء وحده.",
+            "en": "All costs of an item over its life, not the purchase price alone."
+          }
+        },
+        {
+          "term": "Transformational leadership",
+          "ar": "القيادة التحويلية",
+          "def": {
+            "ar": "إلهام برؤية، وتحفيز فكري، ورعاية فردية، وقدوة.",
+            "en": "Inspiring with a vision, stretching thinking, caring for individuals and setting the example."
+          }
+        },
+        {
+          "term": "Tuckman's stages",
+          "ar": "مراحل تاكمان",
+          "def": {
+            "ar": "التكوين، العاصفة، التطبيع، الأداء، الإنهاء.",
+            "en": "Forming, storming, norming, performing, adjourning."
+          }
+        },
+        {
+          "term": "Validity (of a test)",
+          "ar": "صدق الاختبار",
+          "def": {
+            "ar": "أن يقيس الاختبار ما وُضع لقياسه فعلًا.",
+            "en": "Whether a test measures what it is meant to measure."
+          }
+        },
+        {
+          "term": "Voice of the customer (VOC)",
+          "ar": "صوت العميل",
+          "def": {
+            "ar": "جمع احتياجات العملاء المعلنة والكامنة وتحويلها إلى متطلبات.",
+            "en": "Gathering customers' stated and latent needs and turning them into requirements."
+          }
+        },
+        {
+          "term": "Work breakdown structure (WBS)",
+          "ar": "هيكل تجزئة العمل",
+          "def": {
+            "ar": "تقسيم نطاق المشروع إلى حزم عمل قابلة للإدارة.",
+            "en": "Splitting a project's scope into manageable work packages."
+          }
+        }
+      ]
     },
     {
       "id": "CRS-Q-COQ",
