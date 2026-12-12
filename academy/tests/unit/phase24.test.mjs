@@ -77,3 +77,11 @@ test('player: the bok mock is paged by area, ten questions to a page', async () 
   assert.ok(st.every(s => s.question_ids.length <= 10 && /^bok:[0-6]$/.test(s.competency)));
   assert.equal(st.reduce((n, s) => n + s.question_ids.length, 0), 165);
 });
+
+test('CMQ/OE preparation bank: the key is no longer the longest option in most items', () => {
+  const old = [...qs.values()].filter(q => /^Q-CMQOE-PREP-[LB]\d\d$/.test(q.id) && q.type === 'single_choice');
+  assert.equal(old.length, 70);
+  const longest = old.filter(q => q.options.reduce((m, o) => o.text.en.length > m.text.en.length ? o : m).id === q.correct_answer).length;
+  assert.ok(longest / old.length <= 0.55, `${longest} of ${old.length}`);
+  for (const q of old) for (const o of q.options) assert.ok(o.why.ar && o.why.en && o.text.ar && o.text.en, q.id + o.id);
+});

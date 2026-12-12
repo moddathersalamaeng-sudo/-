@@ -60,6 +60,23 @@ for area, x in NEW:
     new_area[qid] = area
 new_ids = list(new_area)
 
+# ---- 1b. stronger wrong options for the older CMQ/OE preparation bank (L01–L10, B01–B60)
+import prep_fix_a, prep_fix_b  # noqa: E402
+fixed = 0
+for sfx, spec in {**prep_fix_a.FIX, **prep_fix_b.FIX}.items():
+    q = qs["Q-CMQOE-PREP-" + sfx]
+    before = content_hash(q)
+    for o in q["options"]:
+        if o["id"] in spec.get("o", {}):
+            assert o["id"] != q["correct_answer"], (sfx, o["id"])
+            ar, en, why_ar, why_en = spec["o"][o["id"]]
+            o["text"] = {"ar": ar, "en": en}; o["why"] = {"ar": why_ar, "en": why_en}
+        elif o["id"] == q["correct_answer"] and "r" in spec:
+            o["text"] = bi(spec["r"])
+    if content_hash(q) != before or q.get("version") != "1.2.0":
+        q["version"] = "1.2.0"; q["governance"] = gov("1.2.0", q["governance"]); seal(q)
+    fixed += 1
+
 final_id = courses[COURSE].get("assessments", {}).get("final")
 if final_id in asms:
     f = asms[final_id]
@@ -109,4 +126,4 @@ D["questions"]["items"] = list(qs.values()); D["assessments"]["items"] = list(as
 for nme in ("questions", "assessments"):
     p = P[nme]; raw = p.read_text(encoding="utf-8")
     p.write_text(json.dumps(D[nme], ensure_ascii=False, indent=2) + "\n" if raw.lstrip().startswith("{\n") else json.dumps(D[nme], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"Phase 24: {len(new_ids)} new questions; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
+print(f"Phase 24: {len(new_ids)} new questions, {fixed} older items with stronger wrong options; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
