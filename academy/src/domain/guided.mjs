@@ -66,6 +66,9 @@ export function sanitizeDraft(draft, { assessmentId, version = null, attemptNo, 
   /* Phase 24: "review later" flags of a timed exam survive leaving the page (only ids on this paper). */
   const flags = Array.isArray(draft.flags) ? draft.flags.filter(id => allowed.has(id)) : [];
   if (flags.length) out.flags = flags;
+  /* Phase 24: "sure / guess" marks survive too (only ids on this paper, only the two values). */
+  const conf = Object.fromEntries(Object.entries(draft.confidence || {}).filter(([k, v]) => allowed.has(k) && (v === 'sure' || v === 'guess')));
+  if (Object.keys(conf).length) out.confidence = conf;
   return out;
 }
 

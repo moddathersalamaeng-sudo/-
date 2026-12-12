@@ -10,13 +10,14 @@
  */
 import { h, icon } from '../core/dom.js';
 import { shouldClamp } from '../domain/guided.mjs';
+import { arabicCountLabel } from '../core/i18n.js';
 
 export function counterStrip(ctx, items = [], { label } = {}) {
   return h('ul', { class: 'gx-counters', 'aria-label': label || null },
     items.filter(Boolean).map(([value, text, iconName]) => h('li', null,
       iconName ? h('span', { class: 'gx-cicon', 'aria-hidden': 'true' }, icon(iconName)) : null,
       h('strong', { class: 'gx-cval' }, typeof value === 'number' ? ctx.i18n.number(value) : value),
-      h('span', { class: 'gx-ctext' }, text))));
+      h('span', { class: 'gx-ctext' }, ctx.i18n?.locale === 'ar' && typeof value === 'number' ? arabicCountLabel(value, text) : text))));
 }
 
 export function flipCard(ctx, { term, detail, kicker = null, id = null }) {

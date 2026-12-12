@@ -96,3 +96,28 @@ test('CMQ/OE lessons: each has an exam-focus block in both languages with points
   }
   assert.doesNotMatch(JSON.stringify(c.modules), / he links /);
 });
+
+test('confidence: sure-but-wrong answers are listed first; guesses and unmarked items are counted apart', async () => {
+  const { confidenceReport } = await import('../../src/domain/assessments.mjs');
+  const detail = [
+    { question_id: 'a', auto: true, correct: true }, { question_id: 'b', auto: true, correct: false },
+    { question_id: 'c', auto: true, correct: true }, { question_id: 'd', auto: true, correct: false },
+    { question_id: 'e', auto: true, correct: false }, { question_id: 'f', auto: false, correct: false }];
+  const r = confidenceReport(detail, { a: 'sure', b: 'sure', c: 'guess', d: 'guess', f: 'sure', g: 'sure' });
+  assert.deepEqual([r.sureRight, r.sureWrong, r.guessRight, r.guessWrong, r.marked], [1, 1, 1, 1, 4]);
+  assert.deepEqual(r.sureWrongIds, ['b']);
+  const now = Date.parse('2026-12-12T10:00:00Z');
+  const d = sanitizeDraft({ assessment_id: 'A', answers: { q1: 'a' }, updated_at: '2026-12-12T09:00:00Z', confidence: { q1: 'sure', q2: 'maybe', zz: 'guess' } }, { assessmentId: 'A', questionIds: ['q1', 'q2'], now });
+  assert.deepEqual(d.confidence, { q1: 'sure' });
+});
+
+test('arabic counter labels: the noun under a number takes the form that number needs', async () => {
+  const { arabicCountLabel } = await import('../../src/core/i18n.js');
+  assert.equal(arabicCountLabel(20, 'مراحل'), 'مرحلة');
+  assert.equal(arabicCountLabel(5, 'مراحل'), 'مراحل');
+  assert.equal(arabicCountLabel(165, 'سؤالًا'), 'سؤالًا');
+  assert.equal(arabicCountLabel(100, 'سؤالًا'), 'سؤال');
+  assert.equal(arabicCountLabel(7, 'سؤالًا'), 'أسئلة');
+  assert.equal(arabicCountLabel(258, 'دقيقة (وقت محدد)'), 'دقيقة (وقت محدد)');
+  assert.equal(arabicCountLabel(3, 'درجة النجاح'), 'درجة النجاح');
+});

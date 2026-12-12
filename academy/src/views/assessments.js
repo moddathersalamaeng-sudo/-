@@ -12,7 +12,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { dataRegion, EmptyState, Badge, Button, Table, ProgressBar } from '../ui/components.js';
-import { deterministicOrder, scoreAttempt, domainBreakdown, competencyBreakdown, optionFeedback, assessmentIntegrity, drawQuestions, orderOptions, secondsLeft, groupBreakdown, AUTO_TYPES, UNKNOWN } from '../domain/assessments.mjs';
+import { deterministicOrder, scoreAttempt, domainBreakdown, competencyBreakdown, optionFeedback, assessmentIntegrity, drawQuestions, orderOptions, secondsLeft, groupBreakdown, confidenceReport, AUTO_TYPES, UNKNOWN } from '../domain/assessments.mjs';
 import { MASTERY_THRESHOLD, WEAK_THRESHOLD, completedTargets } from '../domain/learner-model.mjs';
 import { buildStages, stageProgress, sanitizeDraft, resultInsights } from '../domain/guided.mjs';
 import { mistakesBlock } from '../ui/coach.js';
@@ -316,6 +316,19 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     card.classList.toggle('is-flagged', flags.has(q.id));
     card.querySelector('.eyebrow')?.after(btn);
   });
+  /* Phase 24: in a timed exam each choice question can carry "how sure are you": sure or guess. The result then shows
+     the answers given with confidence that were wrong, which are the misconceptions to fix first. */
+  const confidence = { ...(restored?.confidence || {}) };
+  if (timed) items.forEach((card, i) => {
+    const q = ordered[i];
+    if (q.type !== 'single_choice' && q.type !== 'true_false') return;
+    const btns = ['sure', 'guess'].map(v => h('button', { type: 'button', class: 'qconf-btn', dataset: { action: 'asm-conf', conf: v }, 'aria-pressed': String(confidence[q.id] === v) }, t('p24.conf.' + v)));
+    btns.forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.conf; if (confidence[q.id] === v) delete confidence[q.id]; else confidence[q.id] = v;
+      btns.forEach(x => x.setAttribute('aria-pressed', String(confidence[q.id] === x.dataset.conf))); queueSave();
+    }));
+    card.querySelector('.err')?.before(h('div', { class: 'qconf', role: 'group', 'aria-label': t('p24.conf.label') }, h('span', { class: 'note' }, t('p24.conf.label')), ' ', ...btns));
+  });
   const stageOfQ = id => stages.findIndex(s => s.question_ids.includes(id));
 
   /* ---- state */
@@ -350,7 +363,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const saveNow = async () => {
     if (!ctx.repos.assessmentDrafts) return;
     try {
-      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString(), ...(clock.startedAt ? { started_at: clock.startedAt } : {}), ...(flags.size ? { flags: [...flags] } : {}) });
+      await ctx.repos.assessmentDrafts.save({ id: a.id, assessment_id: a.id, attempt_no: attemptNo, version: a.governance?.version ?? null, answers, stage: st.stage, updated_at: new Date().toISOString(), ...(clock.startedAt ? { started_at: clock.startedAt } : {}), ...(flags.size ? { flags: [...flags] } : {}), ...(Object.keys(confidence).length ? { confidence } : {}) });
       saveLine.dataset.saved = 'ok'; saveLine.textContent = t('g12b.asm.saved');
     } catch { saveLine.dataset.saved = 'error'; saveLine.textContent = t('g12b.asm.saveFailed'); }
   };
@@ -457,6 +470,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       score: s.percent, earned: s.earned, max: s.max, passed: s.passed, pending_review: s.pending_review, unknown: s.unknown,
       competency_breakdown: competencyBreakdown(ordered, s.detail), domain_breakdown: domainBreakdown(ordered, s.detail), detail: s.detail,
       question_ids: ordered.map(q => q.id),
+      ...(Object.keys(confidence).length ? { confidence: { ...confidence } } : {}),
       ...(timed ? { time_limit_minutes: integ.time_limit_minutes, started_at: clock.startedAt, timed_out: timedOut, unanswered: open.length,
         seconds_used: clock.startedAt ? Math.min(integ.time_limit_minutes * 60, Math.max(0, Math.round((now - Date.parse(clock.startedAt)) / 1000))) : null } : {})
     };
@@ -644,6 +658,7 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
     reading, plan,
     /* Phase 13: explain my mistakes — beside the reading and the plan, folded until asked; from the stored rationales only. */
     mistakesBlock(ctx, { attempt: at, questions, compName }),
+    confidenceBlock(ctx, questions, at, content),
     examReport(ctx, a, questions, at, content),
     h('h3', null, t('p7.asm.byCompetency')),
     rows.length ? competencyBars(ctx, rows, { nameOf: compName }) : h('p', { class: 'note' }, t('p7.asm.noEvidenceYet')),
@@ -655,6 +670,20 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
       Button({ label: t('g12b.res.print'), variant: 'quiet', iconName: 'download', onClick: () => window.print(), attrs: { 'data-action': 'print-result' } }),
       linkBtn('#/assessments/history', t('assessments.history'), 'quiet')));
   return root;
+}
+
+/** Phase 24: how well the learner's confidence matched their answers; sure-but-wrong items listed first to fix. */
+function confidenceBlock(ctx, questions, at, content) {
+  const { t, i18n } = ctx;
+  const r = confidenceReport(at.detail || [], at.confidence || {});
+  if (!r.marked) return null;
+  const byId = new Map(questions.map(q => [q.id, q]));
+  const item = id => { const q = byId.get(id); return q ? h('li', null, L(ctx, q.prompt), ' ', studyLink(ctx, q, content)) : null; };
+  return h('section', { class: 'conf-report', 'aria-labelledby': 'p24-conf-h', dataset: { sureWrong: String(r.sureWrong) } },
+    h('h3', { id: 'p24-conf-h' }, t('p24.conf.title')),
+    counterStrip(ctx, [[r.sureRight, t('p24.conf.sureRight'), 'check'], [r.sureWrong, t('p24.conf.sureWrong'), 'alert'], [r.guessRight, t('p24.conf.guessRight'), 'question'], [r.guessWrong, t('p24.conf.guessWrong'), 'question']], { label: t('p24.conf.title') }),
+    r.sureWrong ? h('div', null, h('p', null, h('strong', null, t('p24.conf.fixFirst')), ' ', t('p24.conf.fixFirstBody')), h('ul', null, r.sureWrongIds.slice(0, 15).map(item))) : h('p', null, icon('check'), ' ', t('p24.conf.noSureWrong')),
+    r.guessRight ? h('p', { class: 'note' }, t('p24.conf.luckyNote', { n: i18n.number(r.guessRight) })) : null);
 }
 
 /**

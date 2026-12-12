@@ -200,3 +200,19 @@ export function groupBreakdown(questions, detail, groupOf = q => q.module_id) {
   for (const d of out.values()) d.percent = d.max ? Math.round(d.earned / d.max * 100) : 0;
   return [...out.values()];
 }
+
+/**
+ * Phase 24: confidence calibration. In a timed exam the learner may mark each answer "sure" or "guess"; after scoring,
+ * an answer marked sure but wrong is a misconception to fix first, and a guess that happened to be right still needs study.
+ */
+export function confidenceReport(detail = [], confidence = {}) {
+  const out = { sureRight: 0, sureWrong: 0, guessRight: 0, guessWrong: 0, marked: 0, sureWrongIds: [], guessRightIds: [] };
+  for (const d of detail) {
+    const c = confidence?.[d.question_id];
+    if (!d.auto || d.unknown || (c !== 'sure' && c !== 'guess')) continue;
+    out.marked++;
+    if (c === 'sure') { if (d.correct) out.sureRight++; else { out.sureWrong++; out.sureWrongIds.push(d.question_id); } }
+    else if (d.correct) { out.guessRight++; out.guessRightIds.push(d.question_id); } else out.guessWrong++;
+  }
+  return out;
+}

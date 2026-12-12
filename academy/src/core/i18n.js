@@ -34,7 +34,8 @@ const AR_NOUNS = [
   { forms: ['دورات', 'دورتان', 'دورة'], one: 'دورة', two: 'دورتان', few: 'دورات', many: 'دورة' },
   { forms: ['دقائق', 'دقيقتان', 'دقيقة'], one: 'دقيقة', two: 'دقيقتان', few: 'دقائق', many: 'دقيقة' },
   { forms: ['شرائح', 'شريحتان', 'شريحة'], one: 'شريحة', two: 'شريحتان', few: 'شرائح', many: 'شريحة' },
-  { forms: ['ساعات', 'ساعتان', 'ساعة'], one: 'ساعة', two: 'ساعتان', few: 'ساعات', many: 'ساعة' }
+  { forms: ['ساعات', 'ساعتان', 'ساعة'], one: 'ساعة', two: 'ساعتان', few: 'ساعات', many: 'ساعة' },
+  { forms: ['مراحل', 'مرحلتان', 'مرحلة'], one: 'مرحلة', two: 'مرحلتان', few: 'مراحل', many: 'مرحلة' }
 ];
 const AR_FORM = new Map(AR_NOUNS.flatMap(n => n.forms.map(f => [f, n])));
 const AR_COUNT_RE = new RegExp('(^|[^0-9٠-٩.,٫٬])([0-9٠-٩][0-9٠-٩,٬]*) (' +
@@ -52,6 +53,13 @@ export function fixArabicCounts(str) {
     const n = Number(num.replace(/[,٬]/g, '').replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)));
     return pre + num + ' ' + arabicCountForm(n, AR_FORM.get(word));
   });
+}
+
+/** Phase 24: a label shown under a number on its own (a counter tile) takes the noun form that number needs in Arabic. */
+export function arabicCountLabel(n, label) {
+  const m = /^(\S+)(.*)$/su.exec(String(label));
+  const noun = m && AR_FORM.get(m[1]);
+  return noun && Number.isFinite(n) ? arabicCountForm(n, noun) + m[2] : label;
 }
 
 /** Resolve the start-up locale: ?lang= → shared cia-lang → default. */

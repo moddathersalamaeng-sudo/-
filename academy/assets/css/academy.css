@@ -424,3 +424,8 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
 .lblock-list { margin: 0 0 var(--s-3); padding-inline-start: 1.2em; }
 .lblock-list li { margin-block: .35em; line-height: 1.7; }
 .lblock-exam_focus { border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: var(--r-md); padding: var(--s-4); background: var(--surface); }
+/* Phase 24: "how sure are you" marks on timed-exam questions, and the confidence report */
+.qconf { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-block: var(--s-3) 0; font-size: var(--fs-sm); }
+.qconf-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--r-pill); padding: .3em .9em; font: inherit; cursor: pointer; min-block-size: 36px; }
+.qconf-btn[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-2); font-weight: 600; }
+.conf-report { border-block-start: 1px solid var(--line); padding-block-start: var(--s-4); }
