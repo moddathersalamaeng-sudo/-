@@ -1,0 +1,57 @@
+"""Phase 25: stronger wrong options for the PMP preparation bank (CRS-PMP-PREP).
+Long right answers are said more briefly, and one weak wrong option becomes a fuller, plausible one
+with its own short reason."""
+PREFIX = "Q-PMP-PREP-"
+_E = {
+"L03": (("تدريب موقوت وسجل أخطاء ومراجعة متباعدة", "Timed practice, an error log and spaced review"), ("c", "حفظ إجابات أسئلة التدريب حتى تصبح الدرجة فوق 90% في كل اختبار", "Memorising practice answers until every test scores above 90%", "الحفظ لا يبني الحكم.", "Memorising does not build judgement.")),
+"L04": (("مقابلة صاحب المصلحة لفهم قلقه ومراجعة خطة الانخراط", "Meet the stakeholder, understand the concern, review the plan"), ("a", "التصعيد فورًا للراعي ليتدخل ويقنع صاحب المصلحة بقبول التسليم", "Escalate to the sponsor at once to persuade the stakeholder to accept", "التصعيد قبل الفهم سابق لأوانه.", "Escalating before understanding is premature.")),
+"SCN": (("جمع الفريقين لرسم الاعتماديات والاتفاق على السبب وخطة مشتركة", "Bring both teams together to map dependencies, agree the cause and a joint plan"), ("a", "طلب تفسير مكتوب من كل قائد فريق عن المسؤول عن التأخير ورفعه للراعي مع توصية بالمحاسبة", "Ask each team lead for a written account of who caused the delay and send it to the sponsor with a recommendation", "البحث عن المذنب لا يحل الواجهة.", "Hunting for blame does not fix the interface.")),
+"L05": (("الرفض والإفصاح والتقييم بمعايير موثقة", "Decline, disclose and evaluate on set criteria"), ("a", "القبول بعد التقييم ما دامت الهدية لا تؤثر على قرارك النهائي", "Accept after evaluation, as long as the gift doesn't sway your decision", "قبول الهدية تضارب مصالح.", "Accepting the gift is a conflict of interest.")),
+"L06": (None, ("b", "التصعيد للإدارة لتحسم الخلاف بين الطرفين بسرعة", "Escalate to management so it settles the dispute between them quickly", "الحل المباشر يأتي أولًا.", "A direct solution comes first.")),
+"L08": (("تقييم الأثر مع المختصين وعرضه على الراعي", "Assess impact with experts and take it to the sponsor"), ("d", "تجاهله لأنه خارج نطاق المشروع المعتمد ولا يخص الفريق", "Ignore it, since it's outside the approved scope and not the team's", "التغيير التنظيمي يؤثر على المشروع.", "A regulatory change affects the project.")),
+"L09": (("جرّب الحل المباشر ضمن صلاحيتك قبل التصعيد", "Try a direct fix within your authority first"), ("a", "التصعيد دائمًا لأنه يحمي مدير المشروع من المسؤولية", "Always escalate, since it protects the PM from blame", "التصعيد ليس الخطوة الأولى.", "Escalation is not the first step.")),
+"L10": (("حين يوجد سبب واضح كقراءة خاطئة", "When there's a clear reason, like a misread"), ("d", "كلما شعرت بالشك في الإجابة بعد مراجعتها مرة ثانية", "Whenever you feel doubt about it on a second look", "الشك وحده سبب ضعيف للتغيير.", "Doubt alone is a weak reason to change.")),
+"B01": (("الحكم المهني في مواقف واقعية", "Professional judgement in real situations"), ("d", "الحفظ الحرفي لتعريفات الدليل ومعادلاته", "Verbatim memorization of the guide's terms and formulas", "الاختبار يقيس الحكم.", "The exam tests judgement.")),
+"B02": (None, ("a", "المالية والتسويق والإنتاج والموارد البشرية", "Finance, marketing, production and human resources", "هذه ليست مجالات الاختبار.", "These are not the exam domains.")),
+"B03": (("موقع PMI الرسمي ودليل المتقدم", "PMI's site and candidate handbook"), ("c", "زميل اجتاز الاختبار العام الماضي ويعرف التفاصيل", "A colleague who passed last year and knows the details", "المعلومات تتغير؛ المصدر الرسمي أولًا.", "Details change; the official source comes first.")),
+"B05": (("التعليم وخبرة القيادة وساعات التعليم", "Education, leadership experience, PM hours"), ("c", "العمر وسنوات العمل الإجمالية في أي مجال", "Age and the total years worked in any field", "الشروط تخص قيادة المشاريع.", "Requirements are about leading projects.")),
+"B06": (("الرفض؛ الطلب صادق وقد يُدقق", "Refuse; it must be true and may be audited"), ("b", "مقبول إذا كانت الأرقام قريبة بما يكفي من الحقيقة", "Acceptable if the figures are close enough to the truth", "أي تضخيم مخالف للأمانة.", "Any inflation breaks honesty.")),
+"B07": (("بدقة: المشاريع الفعلية ودورك ومدد بلا تداخل", "Accurately: real projects, your role, no padded overlap"), ("b", "نسخ الوصف الوظيفي الرسمي لوظيفتك كما هو في العقد", "Copy your official job description exactly as it is in the contract", "الوصف الوظيفي ليس خبرة المشروع.", "A job description is not project experience.")),
+"B08": (None, ("a", "اختبار تجريبي كامل كل يوم منذ البداية", "A full mock exam every day from the start", "يبدأ بالتشخيص ثم التخطيط.", "Start with diagnosis, then plan.")),
+"B09": (None, ("d", "أكبر عدد ممكن من المصادر لتغطية كل شيء", "As many sources as possible, to cover everything", "الكثرة تشتت.", "Too many sources scatter focus.")),
+"B10": (("شرح المفهوم بكلماتك وحل سيناريوهات", "Explaining it yourself and solving scenarios"), ("c", "إعادة قراءة الفصول وتظليل الجمل المهمة", "Re-reading chapters and highlighting key lines", "قراءة سلبية ضعيفة الأثر.", "Passive reading has little effect.")),
+"B11": (None, ("c", "على أجزاء قصيرة متفرقة خلال الأسبوع", "In short, scattered chunks spread over the week", "التحمل يحتاج اختبارًا كاملًا.", "Stamina needs a full test.")),
+"B12": (None, ("c", "بقراءة الخيارات أولًا ثم السؤال", "Reading the options first, then the question", "الخيارات تشتت قبل فهم المطلوب.", "Options distract before the ask is clear.")),
+"B14": (("التحليل قبل التصرف واتباع العملية والتواصل المباشر", "Analyse first, follow process, talk directly"), ("a", "التصعيد الفوري للراعي في أي مشكلة تظهر مهما كان حجمها", "Immediate escalation to the sponsor on any issue", "التصعيد ليس النمط المفضل.", "Escalation is not the favoured pattern.")),
+"B16": (None, ("c", "السرعة والربح والنفوذ والشهرة المهنية", "Speed, profit, power and professional fame", "ليست قيم الميثاق.", "Not the code's values.")),
+"B18": (None, ("a", "منح المورد القريب أفضلية ما دام عرضه جيدًا", "Favour the related supplier, as long as the bid is good", "تضارب مصالح.", "A conflict of interest.")),
+"B19": (None, ("a", "إنهاء عمل العضو فورًا دون نقاش", "Dismiss the member at once, without discussion", "يبدأ بالفهم والإيقاف.", "Start by stopping use and talking.")),
+"B20": (None, ("d", "نقل العضو إلى فريق آخر دون مناقشة", "Transfer the member to another team, without talking", "يبدأ بمحادثة خاصة.", "Start with a private talk.")),
+"B21": (("افهم قبل التصرف وتحدث مع المعني مباشرة", "Understand first; speak directly to the person"), ("a", "التصعيد أولًا للإدارة لتوثيق المشكلة رسميًا", "Escalate first to management to record it formally", "المبدأ الحل المباشر أولًا.", "The principle is direct resolution first.")),
+"B22": (None, ("d", "اتخاذ القرار نيابة عنهم لتوفير وقت الفريق", "Decide for them, to save the team's time", "الفريق ذاتي التنظيم يقرر.", "A self-organising team decides.")),
+"B23": (("تجاوز الحل المباشر ضمن صلاحياته", "Skipping the direct fix within the PM's authority"), ("c", "صحيح لأنه يحمي المشروع من التأخير", "Correct, as it protects the project from delay", "التصعيد المبكر خطأ شائع.", "Early escalation is a common error.")),
+"B24": (("اتفاقيات عمل وقنوات وتوعية ثقافية", "Working agreements, channels, cultural awareness"), ("b", "فريق محلي واحد في مكتب واحد بدل الفريق الموزع", "A single local team in one office instead of a distributed one", "غير واقعي غالبًا.", "Usually unrealistic.")),
+"B25": (("طلب ← تحليل ← قرار ← تحديث وإبلاغ", "Request → analysis → decision → update"), ("d", "تنفيذ التغيير أولًا ثم إبلاغ الراعي بعد ظهور النتائج", "Implement the change first, then tell the sponsor once results show", "التنفيذ قبل القرار مخالف.", "Implementing before deciding is wrong.")),
+"B28": (None, ("a", "السبرنت الحالي فورًا لإرضاء العميل وكسب رضاه", "The current sprint at once, to please the customer", "مالك المنتج يرتب القائمة.", "The product owner orders the backlog.")),
+"B30": (None, ("a", "نعم تحت ضغط الوقت إذا وافق الراعي على ذلك كتابيًا", "Yes, under time pressure, if the sponsor agrees in writing", "متطلبات الامتثال لا يُتنازل عنها.", "Compliance is never waived.")),
+"B31": (("تحليل الأثر وعرض الخيارات على الراعي", "Analyse impact; give the sponsor options"), ("c", "إيقاف المشروع بنفسك فورًا لحماية الموارد", "Stop the project yourself to protect resources", "القرار للراعي.", "The decision is the sponsor's.")),
+"B32": (None, ("d", "كمنفذ مهام فقط يلتزم بالخطة المعتمدة", "Only as a task executor bound to the approved plan", "الدور شريك أعمال.", "The role is a business partner.")),
+"B33": (None, ("b", "تجاوز الميزانية فقط دون أي أثر آخر على المشروع", "Only overspending, with no other effect on the project", "الخطر فقد القيمة.", "The risk is lost value.")),
+"B39": (None, ("d", "دقيقة ثابتة لكل سؤال أيًا كان طوله أو صعوبته", "A fixed minute per question, however long or short it is", "الحساب من الأرقام الرسمية.", "Compute from official numbers.")),
+"B40": (None, ("b", "البقاء على السؤال حتى يُحل مهما طال الوقت", "Stay on it until solved, however long it takes", "يضيع وقت الأسئلة الأخرى.", "It wastes time for other questions.")),
+"B42": (("تجربة كاملة مسبقة ونوم جيد ومعرفة الإجراءات", "A full rehearsal, good sleep, known procedures"), ("d", "مراجعة مكثفة طوال الليلة السابقة للاختبار دون نوم", "Cramming through the whole night before the exam", "الإرهاق يضعف الأداء.", "Fatigue hurts performance.")),
+"B43": (None, ("d", "يرفع الدرجة غالبًا لأن المراجعة تكشف الأخطاء", "It usually raises the score, as review finds mistakes", "التغيير بلا سبب يضر غالبًا.", "Changing without reason usually hurts.")),
+"B48": (None, ("a", "مقبول إذا كان مفيدًا بوضوح لنجاح المشروع", "Acceptable if it clearly helps the project succeed", "الخيار غير الأخلاقي مستبعد.", "The unethical option is out.")),
+"B49": (("تحليل مصالحه ومخاوفه", "Analyse the stakeholder's interests and concerns"), ("a", "فرض القرار عليه بسلطة الراعي", "Force the decision through, using the sponsor's authority", "الفهم قبل الفرض.", "Understand before forcing.")),
+"B51": (None, ("c", "في بريد مدير المشروع حيث تصل الإخطارات", "In the PM's inbox, where the official notices arrive", "يحتاج سجلًا بمالكين.", "It needs a log with owners.")),
+"B52": (("لهامش أمان؛ التجريبي ليس كالحقيقي", "A safety margin; mocks differ from the real exam"), ("b", "لأن الاختبار الحقيقي أسهل من التجريبي عادة", "Because the real exam is usually easier than the mocks", "لا يمكن افتراض ذلك.", "That cannot be assumed.")),
+"B54": (None, ("c", "البحث عن الحل الأكمل الذي يعالج كل الجوانب مرة واحدة", "Seeking the most complete fix covering every aspect at once", "المطلوب الخطوة التالية.", "The ask is the next step.")),
+"B55": (("توجيه وتعيين زميل داعم", "Coaching and a supportive buddy"), ("c", "تركه يتعلم وحده بالتجربة والخطأ", "Leave the newcomer to learn alone by trial and error", "يحتاج دعمًا منظمًا.", "They need structured support.")),
+"B57": (None, ("b", "لإنهاء المنهج كله بسرعة قبل موعد الاختبار", "To finish the syllabus fast before the exam date", "الغرض تركيز الوقت.", "The aim is focusing time.")),
+"B58": (None, ("b", "انتقاد الشخص علنًا ليتعلم الآخرون", "Criticising the person publicly so others learn", "يخالف الاحترام.", "It breaks respect.")),
+"B59": (None, ("b", "مراجعة كل المجالات بالقدر نفسه من جديد ومن البداية", "Revise all domains equally again, from the very start", "التركيز على الأضعف.", "Focus on the weakest.")),
+}
+FIX = {}
+for _s, (_r, (_i, _ar, _en, _war, _wen)) in _E.items():
+    FIX[_s] = dict(o={_i: (_ar, _en, _war, _wen)})
+    if _r: FIX[_s]["r"] = _r
