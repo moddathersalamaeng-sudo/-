@@ -651,7 +651,9 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   const q = content.byId(content.questions, l.check_question_id);
   const check = q ? knowledgeCheck(ctx, q, l.id) : (l.check_question_id ? h('p', { class: 'note' }, t('p7.pendingShort')) : null);
 
-  const resources = (l.resources || []).map(id => content.byId(content.articles, id) || content.byId(content.library, id)).filter(Boolean);
+  // an article already offered by an earlier lesson of this course is not offered again
+  const offeredBefore = new Set(lessons.slice(0, i).flatMap(x => x.resources || []));
+  const resources = (l.resources || []).filter(id => !offeredBefore.has(id)).map(id => content.byId(content.articles, id) || content.byId(content.library, id)).filter(Boolean);
 
   const article = h('article', { class: 'lesson', dataset: { lesson: l.id } },
     previewBanner(ctx, [c]),
