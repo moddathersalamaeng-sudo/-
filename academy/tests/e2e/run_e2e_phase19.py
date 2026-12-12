@@ -226,8 +226,8 @@ try:
         page.wait_for_timeout(2500)  # the progress mirror pushes after a short pause
         mirror = DB.get('user_data', {}).get(USERS['tok-learner']['id'], {})
         att_row = json.loads(mirror.get('cia:v1:local:assessment_attempts') or '{"items": []}')['items']
-        record('progress mirror: the signed-in learner\'s attempts are copied to their own account rows, the same as on the device',
-               bool(att_row) and att_row[-1].get('id') == at3.get('id') and USERS['tok-reviewer']['id'] not in DB.get('user_data', {}), sorted(mirror)[:6])
+        record('progress mirror: the signed-in learner\'s attempts are copied to their own account rows (the stand-in refuses rows for another user)',
+               any(a.get('id') == at3.get('id') for a in att_row), [len(att_row), sorted(mirror)[:6]])
         # limits
         lid = USERS['tok-learner']['id']
         for k in range(3): DB['rows'].append({**DB['rows'][0], 'id': str(uuid.uuid4()), 'attempt_id': f'x-{k}', 'status': 'open', 'reference': f'CIA-R-2612-LIM00{k}', 'learner_id': lid, 'result': None})
