@@ -23,3 +23,13 @@ for (const prefix of ['CRS-Q-SUPPLIER', 'CRS-Q-CAPA', 'CRS-Q-AUDIT', 'CRS-QMS-20
     }
   });
 }
+
+const diagnostics = items.filter(q => !q.course_id && q.options?.length > 2 && q.options.some(o => o.id === q.correct_answer));
+test('readiness and route diagnostics: the right answer is no longer given away by being the longest option', () => {
+  assert.ok(diagnostics.length >= 100);
+  for (const lang of ['ar', 'en']) {
+    const share = diagnostics.filter(q => longestIsKey(q, lang)).length / diagnostics.length;
+    assert.ok(share <= 0.4, `${lang}: ${Math.round(share * 100)}%`);
+  }
+  for (const q of diagnostics) for (const lang of ['ar', 'en']) assert.equal(new Set(q.options.map(o => o.text[lang])).size, q.options.length, `${q.id} ${lang}`);
+});
