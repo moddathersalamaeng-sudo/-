@@ -33,7 +33,8 @@ test('Phase 9 courses: nine, each meets the completeness contract, bilingual, va
     assert.deepEqual(courseCompleteness(c, { questionIds: qIds, assessmentIds: aIds }), [], c.id);
     assert.equal(c.ecosystem, 'quality'); assert.equal(c.professional_body_reference, 'ASQ');
     for (const l of c.modules.flatMap(m => m.lessons)) {
-      assert.equal(l.content_blocks.length, 5, l.id);
+      /* Phase 24: CMQ/OE lessons add a sixth, exam-focus block after the five standard ones. */
+      assert.deepEqual(l.content_blocks.filter(b => b.type !== 'exam_focus').length, 5, l.id);
       for (const b of l.content_blocks) assert.ok(b.text.en.length > 30 && b.text.ar.length > 20, `${l.id}:${b.type}`);
       const q = byId(questions, l.check_question_id);
       assert.deepEqual(validateQuestion(q), [], q.id);

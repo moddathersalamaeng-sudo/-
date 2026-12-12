@@ -420,3 +420,7 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
 /* Phase 24: the tab bar no longer shows a stray vertical scrollbar (the tab underline used to overflow it by 1px) */
 .tabs [role="tablist"] { border-block-end: 0; box-shadow: inset 0 -1px 0 var(--line); overflow-y: hidden; }
 .tabs [role="tab"] { margin-block-end: 0; }
+/* Phase 24: lists inside lesson blocks, and the exam-focus block */
+.lblock-list { margin: 0 0 var(--s-3); padding-inline-start: 1.2em; }
+.lblock-list li { margin-block: .35em; line-height: 1.7; }
+.lblock-exam_focus { border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: var(--r-md); padding: var(--s-4); background: var(--surface); }

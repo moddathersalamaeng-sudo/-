@@ -85,3 +85,14 @@ test('CMQ/OE preparation bank: the key is no longer the longest option in most i
   assert.ok(longest / old.length <= 0.55, `${longest} of ${old.length}`);
   for (const q of old) for (const o of q.options) assert.ok(o.why.ar && o.why.en && o.text.ar && o.text.en, q.id + o.id);
 });
+
+test('CMQ/OE lessons: each has an exam-focus block in both languages with points to apply', () => {
+  const c = json('data/seed/courses.json').items.find(x => x.id === 'CRS-CMQOE-PREP');
+  for (const l of c.modules.flatMap(m => m.lessons)) {
+    const b = l.content_blocks.find(x => x.type === 'exam_focus');
+    assert.ok(b, l.id);
+    assert.ok((b.text.ar.match(/^- /gm) || []).length >= 4 && (b.text.en.match(/^- /gm) || []).length >= 4, l.id);
+    assert.equal((b.text.ar.match(/^- /gm) || []).length, (b.text.en.match(/^- /gm) || []).length, l.id);
+  }
+  assert.doesNotMatch(JSON.stringify(c.modules), / he links /);
+});

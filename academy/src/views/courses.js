@@ -37,6 +37,21 @@ import { forLesson, forCourse } from '../domain/videos.mjs';
 import { lessonCoachPanel, courseCoachPanel } from '../ui/coach.js';
 
 const STATUS_KEY = { 'CIA INTERNAL COURSE': 'cia_internal', 'EXAM PREPARATION COURSE': 'exam_prep', 'EXTERNAL ACCREDITATION PENDING': 'accreditation_pending', 'EXTERNALLY ACCREDITED': 'externally_accredited', 'OFFICIAL PARTNER COURSE': 'official_partner' };
+
+/* Phase 24: lesson text may carry short lists ("- " lines) and a lead line ending in ":"; each paragraph renders as
+   text and/or a list, so an exam-focus block reads as points instead of one long paragraph. */
+const EXTRA_BLOCKS = ['exam_focus'];
+function blockBody(text) {
+  return text.split(/\n{2,}/).flatMap(par => {
+    const out = []; let list = null;
+    for (const line of par.split('\n')) {
+      if (/^- /.test(line)) { if (!list) { list = h('ul', { class: 'lblock-list' }); out.push(list); } list.append(h('li', null, line.slice(2))); }
+      else if (line.trim()) { list = null; out.push(h('p', null, line)); }
+    }
+    return out;
+  });
+}
+
 export const courseStatusLabel = (ctx, c) => {
   const key = STATUS_KEY[c.status_label] || 'cia_internal';
   return StatusLabel({ kind: 'course', value: key, label: ctx.t('labels.courseStatus.' + key) });
@@ -599,7 +614,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   const blockEls = l.source
     ? (srcItem ? guideItemBody(ctx, srcGuide, srcItem, { compact: true }) : [h('p', { class: 'banner banner-warn', role: 'note' }, t('gd.sourceMissing'))])
     : blocks.map(b => h('section', { class: ['lblock', 'lblock-' + b.type], dataset: { block: b.type } },
-      h('h2', null, t('p7.block.' + (LESSON_BLOCKS.includes(b.type) ? b.type : 'other'))), ...String(L(ctx, b.text)).split(/\n{2,}/).map(x => h('p', null, x))));
+      h('h2', null, t('p7.block.' + (LESSON_BLOCKS.includes(b.type) || EXTRA_BLOCKS.includes(b.type) ? b.type : 'other'))), ...blockBody(String(L(ctx, b.text)))));
   /* Explanatory figures (Phase 9): placed after the first block, numbered within the lesson. */
   const lfigs = lessonFigures(l, c, content.figures, content.lessonFigures);
   if (lfigs.length) {

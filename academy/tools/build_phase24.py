@@ -77,6 +77,23 @@ for sfx, spec in {**prep_fix_a.FIX, **prep_fix_b.FIX}.items():
         q["version"] = "1.2.0"; q["governance"] = gov("1.2.0", q["governance"]); seal(q)
     fixed += 1
 
+# ---- 1c. an exam-focus block for each CMQ/OE preparation lesson (models, numbers and traps the 2026 BoK applies)
+import cmqoe_exam_focus  # noqa: E402
+crs = courses[COURSE]; before = content_hash(crs); focused = 0
+for m in crs["modules"]:
+    for l in m["lessons"]:
+        if l["id"] not in cmqoe_exam_focus.FOCUS: continue
+        ar, en = cmqoe_exam_focus.FOCUS[l["id"]]
+        l["content_blocks"] = [b for b in l["content_blocks"] if b["type"] != "exam_focus"] + [{"type": "exam_focus", "text": {"ar": ar, "en": en}}]
+        focused += 1
+        for b in l["content_blocks"]:  # one leftover generic "he" in an older paragraph
+            if b["type"] == "concept":
+                b["text"]["en"] = b["text"]["en"].replace("A quality leader works through others: he links quality to business results (customers, cost, risk), builds alliances",
+                                                          "A quality leader works through others: they link quality to business results (customers, cost, risk), build alliances") \
+                                                 .replace("rather than policing them, and chooses a leadership style", "rather than policing them, and choose a leadership style")
+if content_hash(crs) != before:
+    crs["governance"] = gov("1.3.0", crs.get("governance")); seal(crs)
+
 final_id = courses[COURSE].get("assessments", {}).get("final")
 if final_id in asms:
     f = asms[final_id]
@@ -122,8 +139,8 @@ rec["governance"] = rec.get("governance") or gov("1.0.0")
 if old_hash != content_hash(rec): rec["governance"] = gov("1.0.0", rec["governance"])
 asms[MOCK_ID] = seal(rec)
 
-D["questions"]["items"] = list(qs.values()); D["assessments"]["items"] = list(asms.values())
-for nme in ("questions", "assessments"):
+D["questions"]["items"] = list(qs.values()); D["assessments"]["items"] = list(asms.values()); D["courses"]["items"] = list(courses.values())
+for nme in ("questions", "assessments", "courses"):
     p = P[nme]; raw = p.read_text(encoding="utf-8")
     p.write_text(json.dumps(D[nme], ensure_ascii=False, indent=2) + "\n" if raw.lstrip().startswith("{\n") else json.dumps(D[nme], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"Phase 24: {len(new_ids)} new questions, {fixed} older items with stronger wrong options; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
+print(f"Phase 24: {len(new_ids)} new questions, {fixed} older items with stronger wrong options, {focused} lessons with an exam-focus block; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
