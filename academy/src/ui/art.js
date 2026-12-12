@@ -138,6 +138,27 @@ export function courseCover(c = {}, opts = {}) {
 }
 
 /** Wide banner for academy landings and the home page (same language as covers, wider canvas). */
+/** Phase 23: the cover of an academy tile. The wide banner above puts its emblem at the far right, so a narrow tile crops it
+ *  to an empty gradient; this composition centres the academy's emblem (gold ring, icon) on a fine grid of its colours. */
+export function academyTileArt(family, iconName, seed = family) {
+  const fam = FAMILIES[family] || FAMILIES.iso;
+  const rnd = seeded(seed);
+  const gid = 'at' + Math.floor(rnd() * 1e9).toString(36);
+  const svg = el('svg', { viewBox: '0 0 640 240', class: 'banner-art tile-art', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'xMidYMid slice' });
+  svg.appendChild(el('defs', {},
+    el('linearGradient', { id: gid + 'g', x1: 0, y1: 0, x2: 1, y2: 1 }, el('stop', { offset: '0%', 'stop-color': fam.a }), el('stop', { offset: '100%', 'stop-color': fam.b })),
+    el('radialGradient', { id: gid + 'r', cx: 0.5, cy: 0.5, r: 0.5 }, el('stop', { offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': 0.14 }), el('stop', { offset: '100%', 'stop-color': '#FFFFFF', 'stop-opacity': 0 })),
+    el('pattern', { id: gid + 'p', width: 32, height: 32, patternUnits: 'userSpaceOnUse' }, el('path', { d: 'M32 0H0V32', fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.06, 'stroke-width': 1 }))));
+  svg.appendChild(el('rect', { width: 640, height: 240, fill: `url(#${gid}g)` }));
+  svg.appendChild(el('rect', { width: 640, height: 240, fill: `url(#${gid}p)` }));
+  svg.appendChild(el('circle', { cx: 320, cy: 120, r: 150, fill: `url(#${gid}r)` }));
+  for (let i = 0; i < 3; i++) svg.appendChild(el('circle', { cx: 320, cy: 120, r: 62 + i * 26, fill: 'none', stroke: i ? fam.hue : '#C6A15B', 'stroke-opacity': i ? 0.35 - i * 0.08 : 0.9, 'stroke-width': i ? 1 : 2 }));
+  svg.appendChild(el('circle', { cx: 320, cy: 120, r: 54, fill: '#0B1E3D', 'fill-opacity': 0.35 }));
+  svg.appendChild(el('g', { transform: 'translate(284 84) scale(3)' }, el('path', { d: iconPath(iconName), fill: 'none', stroke: '#F7F5F0', 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
+  svg.appendChild(el('path', { d: 'M0 226 Q 320 196 640 222', fill: 'none', stroke: '#C6A15B', 'stroke-width': 2, opacity: 0.6 }));
+  return svg;
+}
+
 export function academyBanner(family, iconName, seed = family) {
   const fam = FAMILIES[family] || FAMILIES.iso;
   const rnd = seeded(seed);

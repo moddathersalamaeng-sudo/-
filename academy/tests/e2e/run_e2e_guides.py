@@ -66,7 +66,8 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}); page = ctx.new_page(); logs = watch(page)
     go(page, '/')
     # Phase 10A (navigation layout): the guides are a tab of the merged Library (top bar "Library"); #/guides redirects there.
-    nav_ok = page.locator('.pnav a[href="#/library"]').count() == 1
+    # Phase 23: Exams took the Library's place in the top bar; the Library is one click away in the More menu.
+    nav_ok = page.locator('#nav-drawer a[href="#/library"]').count() == 1
     go(page, '/guides')
     home_teaser = page.evaluate('location.hash').startswith('#/library?') and 'tab=guides' in page.evaluate('location.hash')
     cards = page.locator('[data-guide]').count()

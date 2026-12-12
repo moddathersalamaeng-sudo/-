@@ -22,6 +22,38 @@ export function interpolate(str, params) {
   return str.replace(/\{(\w+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
 }
 
+/**
+ * Phase 23: Arabic counted nouns. A template such as "{n} سؤالًا" is right only for 11–99; Arabic takes the plural for
+ * 3–10 ("5 أسئلة"), the dual for 2 and the plain singular after 100, 200 … ("100 سؤال"). After interpolation, every
+ * digit run followed by one of these nouns gets the form its number needs. Works with Latin and Arabic-Indic digits.
+ */
+const AR_NOUNS = [
+  { forms: ['سؤالًا', 'أسئلة', 'سؤالان', 'سؤال'], one: 'سؤال', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا' },
+  { forms: ['درسًا', 'دروس', 'درسان', 'درس'], one: 'درس', two: 'درسان', few: 'دروس', many: 'درسًا' },
+  { forms: ['متطلبًا', 'متطلبات', 'متطلبان', 'متطلب'], one: 'متطلب', two: 'متطلبان', few: 'متطلبات', many: 'متطلبًا' },
+  { forms: ['دورات', 'دورتان', 'دورة'], one: 'دورة', two: 'دورتان', few: 'دورات', many: 'دورة' },
+  { forms: ['دقائق', 'دقيقتان', 'دقيقة'], one: 'دقيقة', two: 'دقيقتان', few: 'دقائق', many: 'دقيقة' },
+  { forms: ['شرائح', 'شريحتان', 'شريحة'], one: 'شريحة', two: 'شريحتان', few: 'شرائح', many: 'شريحة' },
+  { forms: ['ساعات', 'ساعتان', 'ساعة'], one: 'ساعة', two: 'ساعتان', few: 'ساعات', many: 'ساعة' }
+];
+const AR_FORM = new Map(AR_NOUNS.flatMap(n => n.forms.map(f => [f, n])));
+const AR_COUNT_RE = new RegExp('(^|[^0-9٠-٩.,٫٬])([0-9٠-٩][0-9٠-٩,٬]*) (' +
+  [...AR_FORM.keys()].sort((a, b) => b.length - a.length).join('|') + ')(?![ء-يً-ْ])', 'g');
+export function arabicCountForm(n, noun) {
+  if (!Number.isFinite(n) || n < 0) return noun.one;
+  if (n === 2) return noun.two;
+  const r = n % 100;
+  if (n >= 3 && n <= 10 || n > 100 && r >= 3 && r <= 10) return noun.few;
+  if (r >= 11 && r <= 99) return noun.many;
+  return noun.one;
+}
+export function fixArabicCounts(str) {
+  return String(str).replace(AR_COUNT_RE, (m, pre, num, word) => {
+    const n = Number(num.replace(/[,٬]/g, '').replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)));
+    return pre + num + ' ' + arabicCountForm(n, AR_FORM.get(word));
+  });
+}
+
 /** Resolve the start-up locale: ?lang= → shared cia-lang → default. */
 export function resolveInitialLocale({ search = '', storage = null } = {}) {
   const q = new URLSearchParams(search).get('lang');
@@ -53,7 +85,8 @@ export class I18n extends Emitter {
       v = lookup(this.dicts[DEFAULT_LOCALE], key);
       if (typeof v !== 'string') return key;
     }
-    return interpolate(v, params);
+    const out = interpolate(v, params);
+    return params && this.locale === 'ar' ? fixArabicCounts(out) : out;
   }
   has(key) { return typeof lookup(this.dicts[this.locale], key) === 'string'; }
   setLocale(locale) {

@@ -98,11 +98,10 @@
         "company_admin"
       ],
       "requiredTier": "free",
-      "primary": true,
+      "primary": false,
       "route": "/library",
-      "placement": "top",
-      "icon": "layers",
-      "order": 4
+      "placement": "menu",
+      "icon": "layers"
     },
     {
       "group": "grow",
@@ -332,9 +331,11 @@
         "company_admin"
       ],
       "requiredTier": "free",
-      "primary": false,
+      "primary": true,
       "route": "/assessments",
-      "placement": "menu"
+      "placement": "top",
+      "order": 4,
+      "icon": "clipboard"
     },
     {
       "group": "utility",

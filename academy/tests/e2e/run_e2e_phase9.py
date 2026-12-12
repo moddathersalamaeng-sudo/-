@@ -139,6 +139,7 @@ try:
     go(page, '/academy/quality/cmqoe')
     weak = page.get_attribute('.bok-grid li[data-area="5"]', 'data-state'); ok_n = page.locator('.bok-grid li[data-state=ok]').count()
     ri = page.get_attribute('[data-readiness]', 'data-readiness')
+    page.click('[data-tab=plan]'); page.wait_for_timeout(100)   # Phase 23: the planner sits in the Study plan tab
     page.fill('#cc-total', '120'); page.wait_for_timeout(150); prow = page.locator('[data-planner=cmqoe] tbody tr').count()
     page.fill('#cc-total', '1000'); page.wait_for_timeout(150); cinv = page.get_attribute('#cc-total', 'aria-invalid') == 'true'
     plan12 = page.locator('[data-plan12] .timeline > li').count()

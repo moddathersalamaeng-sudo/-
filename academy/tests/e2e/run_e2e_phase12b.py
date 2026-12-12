@@ -263,17 +263,16 @@ try:
         facts_txt = page.inner_text('.hero-facts')
         record('course page: outcomes as numbered cards 01–03; quick facts add delivery and certificate', nums == ['01', '02', '03'] and 'Self-paced' in facts_txt and 'completion' in facts_txt.lower(), [nums, facts_txt])
 
-        # ---------- 12. Lesson key ideas ----------
+        # ---------- 12. Lesson page (Phase 23 replaced the key-idea flip cards, which repeated the text below, with the course outline) ----------
         c = COURSE_BY['CRS-ISO-101']; l0 = c['modules'][0]['lessons'][0]
         go(page, f'/academy/courses/{c["slug"]}/{l0["id"].replace(c["id"] + "-", "")}')
-        flips = page.locator('.gx-keyideas .gx-flip')
-        n_f = flips.count()
-        flips.first.click(); pressed = flips.first.get_attribute('aria-pressed') == 'true'
-        back = page.locator('.gx-keyideas .gx-flip').first.locator('.gx-flip-detail').inner_text().rstrip('…').strip()
-        concept = next(bk for bk in l0['content_blocks'] if bk['type'] == 'concept')['text']['en']
+        n_f = page.locator('.gx-keyideas .gx-flip').count()
+        n_lessons = sum(len(m['lessons']) for m in c['modules'])
+        outline = page.locator(f'[data-outline="{c["id"]}"] .lo-item').count()
+        current = page.get_attribute(f'[data-outline="{c["id"]}"] a[aria-current=page]', 'href') or ''
         five = page.locator('[data-block]').count() == 5
-        record('lesson: three key-idea flip cards (idea, mistake, evidence) toggle aria-pressed; the back is the start of the full block; the five blocks are unchanged',
-               n_f == 3 and pressed and concept.startswith(back) and len(back) < len(concept) and five, [n_f, pressed, back[:60], five])
+        record('lesson: no repeated key-idea cards; the course outline lists every lesson and marks this one; the five blocks are unchanged',
+               n_f == 0 and outline == n_lessons and current.endswith('/L01') and five, [n_f, outline, n_lessons, current, five])
 
         # ---------- 13. Readiness band ----------
         go(page, '/')

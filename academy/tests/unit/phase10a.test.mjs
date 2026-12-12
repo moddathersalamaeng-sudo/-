@@ -31,7 +31,7 @@ const ALL = ['learner', 'instructor', 'reviewer', 'admin', 'company_admin'];
 test('registry: valid, five top items in order, learner menu ≤ 12, no future-phase entry in the shell', () => {
   assert.deepEqual(validateRegistry(nav), []);
   const top = shellEntries(nav, ['learner'], 'top').map(e => e.id);
-  assert.deepEqual(top, ['home', 'academies', 'academy', 'library', 'mySpace']);
+  assert.deepEqual(top, ['home', 'academies', 'academy', 'assessments', 'mySpace']); // Phase 23: Exams in the top bar, Library in More
   assert.ok(top.length <= MAX_TOP);
   for (const r of [['learner'], ['reviewer'], ['admin'], ['company_admin']]) {
     for (const pl of ['top', 'panel', 'menu', 'user', 'footer', 'button']) assert.ok(shellEntries(nav, r, pl).every(e => e.status === 'active'), `${r}/${pl}`);

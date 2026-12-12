@@ -494,6 +494,64 @@ export function governanceFooter(ctx, rec) {
 
 /* ------------------------------------------------------------------ lesson player */
 
+/** Phase 23: the slide deck is offered, not imposed — folded under one line so the lesson text leads (owner: simplify crowded
+ *  areas). The deck inside is unchanged; it opens by a click on its summary line. */
+export function deckFold(ctx, deck) {
+  if (!deck) return null;
+  const { t, i18n } = ctx;
+  const n = Number(deck.dataset.deck) || 0;
+  return h('details', { class: 'deck-fold', dataset: { fold: 'deck' } },
+    h('summary', { dataset: { action: 'deck-open' } }, icon('layers'), ' ', h('span', null, t('p23.deck.open')), ' ',
+      h('span', { class: 'note' }, t('p23.deck.count', { n: i18n.number(n) }))),
+    deck);
+}
+
+/** Phase 23: the course outline beside a lesson — every lesson by module, the current one marked, completed ones ticked.
+ *  Open on wide screens, folded to one line on narrow ones. `refresh()` repaints the ticks after "mark complete". */
+export function lessonOutline(ctx, c, lessons, i, saved) {
+  const { t, i18n } = ctx;
+  const cur = lessons[i];
+  const items = new Map();
+  const modules = [];
+  for (const l of lessons) {
+    let m = modules[modules.length - 1];
+    if (!m || m.ref !== l.module) { m = { ref: l.module, list: [] }; modules.push(m); }
+    m.list.push(l);
+  }
+  const count = h('span', { class: 'lo-count' });
+  const bar = h('span', { class: 'lo-bar', 'aria-hidden': 'true' }, h('span', { class: 'lo-fill' }));
+  const body = h('div', { class: 'lo-body' },
+    modules.map(m => h('section', { class: 'lo-mod' },
+      h('h3', { class: 'lo-mtitle' }, L(ctx, m.ref.title)),
+      h('ol', { class: 'lo-list' }, m.list.map(l => {
+        const n = lessons.indexOf(l);
+        const mark = h('span', { class: 'lo-mark', 'aria-hidden': 'true' });
+        const state = h('span', { class: 'sr-only' });
+        const li = h('li', { class: 'lo-item', dataset: { lessonRef: l.id } },
+          h('a', { href: lessonHref(c, l), 'aria-current': l === cur ? 'page' : null },
+            mark, h('span', { class: 'lo-n' }, i18n.number(n + 1)), h('span', { class: 'lo-t' }, L(ctx, l.title)), state));
+        items.set(l.id, { li, state });
+        return li;
+      })))));
+  const el = h('details', { class: 'lesson-outline', dataset: { outline: c.id } },
+    h('summary', null, h('span', { class: 'lo-head' }, icon('steps'), ' ', t('p23.outline.title')), count, bar),
+    body);
+  if (typeof matchMedia === 'function' && matchMedia('(min-width: 1100px)').matches) el.open = true;
+  const refresh = () => {
+    const done = new Set(saved.completed_lessons || []);
+    let n = 0;
+    for (const l of lessons) {
+      const x = items.get(l.id); const d = done.has(l.id); if (d) n++;
+      x.li.classList.toggle('is-done', d);
+      x.state.textContent = d ? ' — ' + t('p23.outline.done') : '';
+    }
+    count.textContent = t('p7.course.lessonsDone', { done: i18n.number(n), total: i18n.number(lessons.length) });
+    bar.firstChild.style.inlineSize = (lessons.length ? Math.round(100 * n / lessons.length) : 0) + '%';
+  };
+  refresh();
+  return { el, refresh };
+}
+
 export function lessonView(ctx, match) {
   const { t } = ctx;
   const region = dataRegion({ t, load: () => loadWithGuides(ctx, match.params.slug, match.params.lesson), render: ({ content, learner, guides }) => {
@@ -512,6 +570,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
   const prev = lessons[i - 1], next = lessons[i + 1];
   let saved = learner.progress.find(p => p.id === c.id) || { id: c.id, completed_lessons: [], exercise_notes: {} };
   saved = { completed_lessons: [], exercise_notes: {}, ...saved };
+  let outlineRefresh = () => {};
   const persist = async () => { saved.updated_at = new Date().toISOString(); await ctx.repos.courseProgress.save(saved); };
 
   // --- complete toggle (no page reload; aria-pressed reflects state)
@@ -528,7 +587,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
     const set = new Set(saved.completed_lessons);
     set.has(l.id) ? set.delete(l.id) : set.add(l.id);
     saved.completed_lessons = [...set];
-    await persist(); paintToggle();
+    await persist(); paintToggle(); outlineRefresh();
     toast(set.has(l.id) ? t('p7.lesson.markedDone') : t('p7.lesson.markedUndone'));
   });
   paintToggle();
@@ -547,13 +606,8 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
     const figEls = lfigs.map((f, j) => Figure(ctx, f, { number: j + 1 }));
     if (Array.isArray(blockEls)) blockEls.splice(Math.min(1, blockEls.length), 0, ...figEls);
   }
-  /* Phase 12B (L-B4): the key ideas at a glance (added after the figures are placed, so figures stay after the concept) — three flip cards (idea, common mistake, evidence) before the full text. */
-  const keyTypes = ['concept', 'common_mistake', 'evidence'];
-  const keyBlocks = l.source ? [] : keyTypes.map(k => blocks.find(b => b.type === k)).filter(b => b && L(ctx, b.text));
-  if (keyBlocks.length >= 2 && Array.isArray(blockEls)) blockEls.unshift(h('section', { class: 'gx-keyideas', 'aria-labelledby': 'gx-key-h', dataset: { keyideas: String(keyBlocks.length) } },
-    h('h2', { id: 'gx-key-h', class: 'h-sm' }, icon('bulb'), ' ', t('g12b.lesson.keyTitle')),
-    h('div', { class: 'gx-flips' }, keyBlocks.map(b => flipCard(ctx, { id: b.type, kicker: t('g12b.lesson.kicker.' + b.type), term: t('p7.block.' + b.type), detail: firstSentence(L(ctx, b.text)) }))),
-    h('p', { class: 'note' }, t('g12b.lesson.keyNote'))));
+  /* Phase 23 (owner request, 12 Dec 2026: simplify crowded areas): the Phase 12B key-idea flip cards repeated the first
+     sentence of three blocks that the full text shows a few lines below, so the lesson now shows its text once. */
   const apply = srcItem ? guideApply(ctx, srcGuide, srcItem) : null;
   const exPrompt = apply ? apply.prompt : L(ctx, l.exercise?.prompt);
   const exModel = apply ? apply.model : h('p', null, L(ctx, l.exercise?.model_answer));
@@ -584,7 +638,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
 
   const resources = (l.resources || []).map(id => content.byId(content.articles, id) || content.byId(content.library, id)).filter(Boolean);
 
-  return h('article', { class: 'lesson', dataset: { lesson: l.id } },
+  const article = h('article', { class: 'lesson', dataset: { lesson: l.id } },
     previewBanner(ctx, [c]),
     h('nav', { class: 'lesson-nav', 'aria-label': t('p7.lesson.nav') },
       h('a', { href: `#/academy/courses/${c.slug}` }, L(ctx, c.title)), ' › ', h('span', null, L(ctx, l.module.title))),
@@ -596,7 +650,7 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
     /* Phase 15 (D-122): the lesson as slides that turn like pages — built from this lesson's own text; the full text follows. */
     /* Phase 18 (D-125): the owner's video for this lesson, above the slide deck. */
     lessonVideos(ctx, l.id, { forLesson }),
-    LessonDeck(ctx, { lesson: l, item: srcItem, course: c, figures: lfigs }),
+    deckFold(ctx, LessonDeck(ctx, { lesson: l, item: srcItem, course: c, figures: lfigs })),
     blockEls,
     /* Phase 13: the lesson coach — folded, after the key-idea cards and the lesson text (D-95 keeps the page calm). */
     lessonCoachPanel(ctx, { course: c, lesson: l, content, learner, href: lessonHref(c, l) }),
@@ -613,6 +667,9 @@ function lessonPlayer(ctx, c, lessons, i, content, learner, guides = {}) {
         prev ? linkBtn(lessonHref(c, prev), t('p7.lesson.prev'), 'secondary', { rel: 'prev', 'data-action': 'prev-lesson' }) : null,
         next ? linkBtn(lessonHref(c, next), t('p7.lesson.next'), 'primary', { rel: 'next', 'data-action': 'next-lesson' })
           : linkBtn(`#/academy/courses/${c.slug}`, t('p7.lesson.finish'), 'primary', { 'data-action': 'finish-course' }))));
+  const outline = lessonOutline(ctx, c, lessons, i, saved);
+  outlineRefresh = outline.refresh;
+  return h('div', { class: 'lesson-layout' }, article, outline.el);
 }
 
 /** One question with immediate, explained feedback. Used by the lesson player. */

@@ -266,12 +266,16 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       h('p', { class: 'banner banner-warn', role: 'note' }, t('p7.asm.limitReached')), previous);
   }
 
+  /* Phase 23: questions are numbered in the order the learner meets them (stage by stage), so a stage reads 1, 2, 3 …
+     rather than the draw order (1, 6, 7, 16). */
+  const shownOrder = stages.flatMap(s => s.question_ids);
+  const numOf = q => { const k = shownOrder.indexOf(q.id); return (k < 0 ? ordered.indexOf(q) : k) + 1; };
   const answers = { ...(restored?.answers || {}) };
   const isAnswered = id => answered(qmap.get(id), answers[id]);
   const summary = h('div', { class: 'errsum', role: 'alert', tabindex: '-1', hidden: true });
   const items = ordered.map((q, i) => {
     const card = h('section', { class: 'card qcard', id: 'qc-' + q.id, dataset: { question: q.id, type: q.type } },
-      h('p', { class: 'eyebrow' }, t('p7.asm.qnum', { n: i18n.number(i + 1), total: i18n.number(ordered.length) }), ' · ', t('p7.qtype.' + q.type), ' · ', t('p7.asm.points', { n: i18n.number(q.weight || 1) })),
+      h('p', { class: 'eyebrow' }, t('p7.asm.qnum', { n: i18n.number(numOf(q)), total: i18n.number(ordered.length) }), ' · ', t('p7.qtype.' + q.type), ' · ', t('p7.asm.points', { n: i18n.number(q.weight || 1) })),
       q.scenario ? h('p', { class: 'scenario' }, L(ctx, q.scenario)) : null,
       h('h2', { class: 'qprompt', id: 'qp-' + q.id }, L(ctx, q.prompt)),
       answerInput(ctx, q, answers, a.allow_unknown === true, integ.randomize_options ? seed : null),
@@ -385,7 +389,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
     reviewBox.replaceChildren(
       h('h2', { id: 'gx-review-h', tabindex: '-1' }, t('g12b.asm.reviewTitle')),
       h('p', { class: 'note' }, pr.complete ? t('g12b.asm.reviewReady') : t('g12b.asm.reviewOpen', { n: i18n.number(pr.total - pr.answered) })),
-      h('ol', { class: 'gx-reviewlist' }, ordered.map((q, i) => {
+      h('ol', { class: 'gx-reviewlist' }, [...ordered].sort((x, y) => numOf(x) - numOf(y)).map((q, i) => {
         const v = answers[q.id]; const ok = isAnswered(q.id);
         const state = !ok ? 'open' : v === UNKNOWN ? 'unknown' : 'answered';
         return h('li', { class: 'is-' + state, dataset: { question: q.id, state } },
@@ -403,7 +407,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
       markOpen(open.map(q => q.id));
       const jump = q => { if (st.view === 'guided') go(stageOfQ(q.id)); cardOf(q.id)?.querySelector('input:not([disabled]),textarea,select')?.focus(); };
       summary.replaceChildren(h('p', null, t('p7.asm.unanswered', { n: i18n.number(open.length) })), h('ul', null, open.map(q => h('li', null,
-        h('a', { href: '#qc-' + q.id, onclick: e => { e.preventDefault(); jump(q); } }, t('p7.asm.qnum', { n: i18n.number(ordered.indexOf(q) + 1), total: i18n.number(ordered.length) }))))));
+        h('a', { href: '#qc-' + q.id, onclick: e => { e.preventDefault(); jump(q); } }, t('p7.asm.qnum', { n: i18n.number(numOf(q)), total: i18n.number(ordered.length) }))))));
       summary.hidden = false; summary.focus();
       return;
     }
@@ -437,7 +441,7 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   const form = h('form', { class: 'asm-form', novalidate: true, dataset: { view: st.view }, onsubmit: e => { e.preventDefault(); submit(); },
     oninput: queueSave, onchange: () => { queueSave(); if (st.view === 'guided') { const { pr, rail } = stageStates(); railBox.querySelectorAll('.gx-step').forEach((el, i) => { if (rail[i]) el.className = 'gx-step is-' + rail[i].state; }); progressBox.querySelector('[role=progressbar]')?.setAttribute('aria-valuenow', String(pr.answered)); const fill = progressBox.querySelector('.pbar-fill'); if (fill) fill.style.inlineSize = (pr.total ? pr.answered / pr.total * 100 : 0).toFixed(1) + '%'; const meta = progressBox.querySelector('.pbar-meta span[aria-hidden]'); if (meta) meta.textContent = t('g12b.asm.answeredOf', { n: i18n.number(pr.answered), total: i18n.number(pr.total) }); } } },
     h('div', { class: 'gx-formtop' }, progressBox, viewToggle), clockBox, clockLive,
-    railBox, summary, stageTitle, items, reviewBox,
+    railBox, summary, stageTitle, [...shownOrder.map(id => cardOf(id)), ...items.filter((_, i) => !shownOrder.includes(ordered[i].id))].filter(Boolean), reviewBox,
     missingQ.length && isReviewer(ctx) ? h('p', { class: 'note' }, t('p7.asm.missingQuestions', { ids: missingQ.join(', ') })) : null,
     h('div', { class: 'btnrow gx-nav' }, back, next, submitBtn),
     saveLine);
@@ -485,6 +489,25 @@ function takeAssessment(ctx, a, content, learner, region, { draft = null, view =
   return h('article', { class: 'asm', dataset: { assessment: a.id } }, previewBanner(ctx, [a]), head, intro, factsPanel, prevBox, form, result);
 }
 
+/** Phase 23 (linking): from a missed question to the lesson that teaches it — the lesson whose check is this question,
+ *  else the first lesson of the question's module, else the course page. */
+export function studyTarget(q, courses = []) {
+  const c = q.course_id ? courses.find(x => x.id === q.course_id) : null;
+  if (!c) return null;
+  const mods = c.modules || [];
+  const all = mods.flatMap(m => (m.lessons || []).map(l => ({ l, m })));
+  const hit = all.find(x => x.l.check_question_id === q.id) || all.find(x => x.m.id && x.m.id === q.module_id);
+  if (!hit) return { course: c, lesson: null, href: `#/academy/courses/${c.slug}` };
+  const key = hit.l.id.startsWith(c.id + '-') ? hit.l.id.slice(c.id.length + 1) : hit.l.id;
+  return { course: c, lesson: hit.l, href: `#/academy/courses/${c.slug}/${encodeURIComponent(key)}` };
+}
+function studyLink(ctx, q, content) {
+  const x = studyTarget(q, content.courses || []);
+  if (!x) return null;
+  return h('p', { class: 'note', dataset: { study: x.lesson ? 'lesson' : 'course' } }, icon('book'), ' ',
+    h('a', { href: x.href }, x.lesson ? ctx.t('p23.res.studyLesson', { lesson: L(ctx, x.lesson.title) }) : ctx.t('p23.res.studyCourse', { course: L(ctx, x.course.title) })));
+}
+
 /** Phase 12B result (L-A3 … L-A5): score ring, counters, competency bars, method, reading and a 30/60/90 plan; answers folded. */
 function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
   const { t, i18n } = ctx;
@@ -519,7 +542,8 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
       h('p', null, h('strong', null, i18n.number(i + 1), '. '), L(ctx, q.prompt), ' ', Badge({ label: verdict, tone })),
       f?.chosen && !d.correct ? h('p', null, h('strong', null, t('p7.asm.yourChoice')), ' ', L(ctx, f.chosen.text), f.chosen.why ? ' — ' + L(ctx, f.chosen.why) : '') : null,
       f?.correct ? h('p', null, h('strong', null, t('p7.asm.correctAnswer')), ' ', L(ctx, f.correct.text), f.correct.why ? ' — ' + L(ctx, f.correct.why) : '') : null,
-      q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null);
+      q.explanation ? h('p', { class: 'note' }, L(ctx, q.explanation)) : null,
+      d.auto && !d.correct ? studyLink(ctx, q, content) : null);
   }).filter(Boolean);
 
   const tone = at.pending_review ? 'info' : at.passed ? 'ok' : 'warn';
@@ -581,14 +605,16 @@ function renderResult(ctx, a, questions, at, content, learner, isPrevious) {
     at.human_review ? h('p', { class: 'note', dataset: { humanReviewed: at.human_review.reference } }, icon('shield'), ' ', t('rv19.officialNow', { ref: at.human_review.reference })) : null,
     prBlock,
     at.unknown ? h('p', { class: 'note' }, t('p7.asm.unknownSummary', { n: i18n.number(at.unknown) })) : null,
+    /* Phase 23 (owner: simplify, summary first): what the score means and what to do next come straight under it; the
+       detailed breakdowns follow in the order a learner reads them. */
+    reading, plan,
+    /* Phase 13: explain my mistakes — beside the reading and the plan, folded until asked; from the stored rationales only. */
+    mistakesBlock(ctx, { attempt: at, questions, compName }),
     examReport(ctx, a, questions, at, content),
     h('h3', null, t('p7.asm.byCompetency')),
     rows.length ? competencyBars(ctx, rows, { nameOf: compName }) : h('p', { class: 'note' }, t('p7.asm.noEvidenceYet')),
     compTable ? h('details', { class: 'gx-tableview' }, h('summary', null, t('g12b.res.asTable')), compTable) : null,
     method,
-    reading, plan,
-    /* Phase 13: explain my mistakes — beside the reading and the plan, folded until asked; from the stored rationales only. */
-    mistakesBlock(ctx, { attempt: at, questions, compName }),
     h('p', { class: 'note' }, t('p7.asm.evidenceNote')),
     h('details', { open: false }, h('summary', null, t('p7.asm.reviewAnswers')), h('ol', { class: 'plain review' }, review)),
     h('div', { class: 'btnrow no-print' }, linkBtn('#/my?tab=path', t('g12b.res.toPath'), 'primary'), linkBtn('#/recommendations', t('nav.items.recommendations')),

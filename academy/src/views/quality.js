@@ -10,7 +10,7 @@
  * pending (go to ASQ). The Academy never claims to be an ASQ partner, never awards RUs and does not reproduce the BoK or exam questions.
  */
 import { h, icon } from '../core/dom.js';
-import { dataRegion, EmptyState, Badge, Table, ProgressRing } from '../ui/components.js';
+import { dataRegion, EmptyState, Badge, Table, ProgressRing, Tabs } from '../ui/components.js';
 import { qualityStartingPoint, Q_ROLE_ROUTE, bokAreaResults, readinessIndex, weightedStudyHours, weakAreas, CMQOE_AREA_COURSES, CMQOE_DIAG, readinessBand } from '../domain/quality.mjs';
 import { certFactState, showsFacts } from '../domain/pmi.mjs';
 import { courseStatus } from '../domain/learner-model.mjs';
@@ -98,6 +98,7 @@ export function qualityAcademyView(ctx) {
 
 /* ------------------------------------------------------------------ CMQ/OE Center */
 
+const CMQOE_TABS = ['status', 'plan', 'practice'];
 export function cmqoeCenterView(ctx) {
   const { t, i18n } = ctx;
   const region = dataRegion({ t, load: () => loadAll(ctx), render: ({ content, learner }) => {
@@ -167,8 +168,15 @@ export function cmqoeCenterView(ctx) {
 
     return h('div', null, hero, previewBanner(ctx, [cert, diag].filter(Boolean)),
       h('p', { class: 'banner banner-warn', role: 'note', dataset: { claims: 'true' } }, icon('shield'), ' ', L(ctx, cert.claims)),
-      diagSec, readySec, areaSec, planSec, practiceSec, compSec, progressSec,
-      cert.study_plan ? h('div', { dataset: { plan12: 'true' } }, studyPlan(ctx, cert, content)) : null,
+      /* Phase 23 (owner: simplify crowded areas): one long column became three tabs — where you stand, your study plan,
+         practice and courses. Every section is still built (tabs are not lazy) and the chosen tab is kept in the URL. */
+      Tabs({ label: t('p23.cmqoe.tabs'), initial: Math.max(0, CMQOE_TABS.indexOf(new URLSearchParams(location.hash.split('?')[1] || '').get('tab'))),
+        onSelect: i => { const base = location.hash.split('?')[0]; history.replaceState(null, '', base + (i ? '?tab=' + CMQOE_TABS[i] : '')); },
+        tabs: [
+          { key: 'status', label: t('p23.cmqoe.tStatus'), content: () => h('div', null, diagSec, readySec, areaSec) },
+          { key: 'plan', label: t('p23.cmqoe.tPlan'), content: () => h('div', null, planSec, cert.study_plan ? h('div', { dataset: { plan12: 'true' } }, studyPlan(ctx, cert, content)) : null) },
+          { key: 'practice', label: t('p23.cmqoe.tPractice'), content: () => h('div', null, practiceSec, compSec, progressSec) }
+        ] }),
       isReviewer(ctx) ? h('p', { class: 'note' }, govBadge(ctx, cert)) : null);
   } });
   return h('div', { class: 'iso quality cmqoe' }, region);

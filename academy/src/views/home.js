@@ -7,7 +7,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { dataRegion, ProgressBar } from '../ui/components.js';
-import { academyBanner, courseCover, familyOf } from '../ui/art.js';
+import { academyTileArt, courseCover, familyOf } from '../ui/art.js';
 import { loadLight } from '../data/learner-state.js';
 import { ACADEMIES, GOALS, goalAcademy, academyOfCourse, cardProgress, continueList, academyByKey } from '../domain/academies.mjs';
 import { L, linkBtn, minutes, hours } from '../ui/academy.js';
@@ -76,7 +76,7 @@ export function homeView(ctx) {
     dataRegion({ t, load: () => data, render: ({ content }) => h('div', { class: 'acad-tiles acad-tiles-4' }, ACADEMIES.map(a => {
       const n = content.courses.filter(c => academyOfCourse(c) === a.key).length;
       return h('article', { class: 'acad-tile acad-card', dataset: { family: a.family, academy: a.key } },
-        h('div', { class: 'cover' }, academyBanner(a.family, a.icon, '#' + a.route)),
+        h('div', { class: 'cover' }, academyTileArt(a.family, a.icon, '#' + a.route)),
         h('div', { class: 'acad-body' }, h('h3', null, icon(a.icon), ' ', h('a', { href: '#' + a.route }, t('nav.items.' + a.navId))),
           h('p', null, t('x10a.acad.' + a.key + '.line')), h('p', { class: 'meta' }, icon('book'), ' ', t('p8.home.courses', { n: i18n.number(n) }))));
     })) }));

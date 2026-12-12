@@ -4,7 +4,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { dataRegion } from '../ui/components.js';
-import { academyBanner } from '../ui/art.js';
+import { academyTileArt } from '../ui/art.js';
 import { loadLight } from '../data/learner-state.js';
 import { ACADEMIES, academyOfCourse, goalAcademy } from '../domain/academies.mjs';
 import { pageHead, linkBtn } from '../ui/academy.js';
@@ -17,7 +17,7 @@ export function academiesView(ctx) {
     return h('ul', { class: 'acad-big' }, ACADEMIES.map(a => {
       const n = content.courses.filter(c => academyOfCourse(c) === a.key).length;
       return h('li', { class: ['card', 'acad-row', mine === a.key && 'card-current'], dataset: { academy: a.key, family: a.family } },
-        h('div', { class: 'cover' }, academyBanner(a.family, a.icon, '#' + a.route)),
+        h('div', { class: 'cover' }, academyTileArt(a.family, a.icon, '#' + a.route)),
         h('div', { class: 'acad-body' },
           mine === a.key ? h('p', { class: 'eyebrow' }, icon('target'), ' ', t('x10a.acad.yours')) : null,
           h('h2', null, h('a', { href: '#' + a.route }, t('nav.items.' + a.navId))),

@@ -344,3 +344,52 @@ html[dir="rtl"] .rate-opt { padding: var(--s-2) calc(var(--s-3) + 1.6rem) var(--
   .lab-summary { font-size: 11pt; } .lab-summary .banner { border: 1px solid #999; }
   :root { --page: 100%; --gutter: 0; }
 }
+
+/* ---------- Phase 23 (layout first): lesson page with the course outline beside it; deck folded; reading width ---------- */
+.lesson-layout { display: grid; grid-template-columns: minmax(0, 46rem) minmax(15rem, 20rem); gap: var(--s-7); align-items: start; justify-content: space-between; }
+.lesson-layout > .lesson { max-inline-size: 46rem; min-inline-size: 0; }
+.lesson-layout .lblock p, .lesson-layout .lesson p { max-inline-size: 68ch; }
+.lesson-outline { position: sticky; inset-block-start: calc(var(--header-h) + var(--s-4)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); max-block-size: calc(100vh - var(--header-h) - var(--s-6)); overflow: auto; }
+.lesson-outline > summary { list-style: none; cursor: pointer; display: grid; gap: var(--s-2); }
+.lesson-outline > summary::-webkit-details-marker { display: none; }
+.lo-head { font-weight: 700; display: inline-flex; align-items: center; gap: var(--s-2); }
+.lo-count { font-size: var(--fs-sm); color: var(--muted); }
+.lo-bar { display: block; block-size: 6px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+.lo-fill { display: block; block-size: 100%; inline-size: 0; background: var(--gold); transition: inline-size .3s; }
+.lo-body { margin-block-start: var(--s-4); display: grid; gap: var(--s-4); }
+.lo-mtitle { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; margin: 0 0 var(--s-2); }
+.lo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lo-item a { display: grid; grid-template-columns: 1.1rem 1.6rem 1fr; gap: var(--s-2); align-items: start; padding: var(--s-2); border-radius: var(--r-sm); color: var(--ink); text-decoration: none; font-size: var(--fs-sm); line-height: 1.5; }
+.lo-item a:hover { background: var(--surface-2); }
+.lo-item a[aria-current="page"] { background: var(--accent-tint); font-weight: 700; box-shadow: inset 3px 0 0 var(--gold); }
+html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var(--gold); }
+.lo-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.lo-mark { inline-size: 1rem; block-size: 1rem; margin-block-start: .2rem; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.lo-item.is-done .lo-mark { background: var(--ok); border-color: var(--ok); box-shadow: inset 0 0 0 2px var(--surface); }
+.deck-fold { margin-block: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.deck-fold > summary { cursor: pointer; padding: var(--s-3) var(--s-4); font-weight: 600; display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.deck-fold > summary .note { font-weight: 400; margin: 0; }
+.deck-fold[open] > summary { border-block-end: 1px solid var(--line); }
+.deck-fold > .deck { margin: var(--s-4); }
+@media (max-width: 1099px) {
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .lesson-layout > .lesson { max-inline-size: none; }
+  .lesson-outline { position: static; order: -1; max-block-size: none; }
+}
+@media print { .lesson-outline, .deck-fold { display: none !important; } }
+
+/* Phase 23: phone header — the search button keeps its icon only and the short academy name shows whole (no "أكاديمية ا…"). */
+@media (max-width: 640px) {
+  .hdr [data-action="search"] .lbl { display: none; }
+  .bn-full { display: none; } .bn-short { display: inline; }
+  .brand-name { max-inline-size: none; white-space: nowrap; }
+}
+
+/* Phase 23: on phones a course card is one compact row (small cover beside title and progress) instead of a full screen each. */
+@media (max-width: 640px) {
+  .cards > .card.ccard { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: stretch; }
+  .ccard .cover { aspect-ratio: auto; min-block-size: 100%; }
+  .ccard .chip-fam, .ccard .chip-level, .ccard .lede-clamp, .ccard .meta-row { display: none; }
+  .ccard .ccard-body { padding: var(--s-3); gap: var(--s-1); }
+  .ccard .ccard-body h3 { font-size: var(--fs-md); margin: 0; }
+}
