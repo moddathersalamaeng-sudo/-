@@ -7981,12 +7981,12 @@
         {
           "id": "b",
           "text": {
-            "en": "Air pollution → generator",
-            "ar": "تلوث الهواء ← المولد"
+            "ar": "تلوث الهواء ← المولد الذي يسببه",
+            "en": "Air pollution → the generator causing it"
           },
           "why": {
-            "en": "Reversed.",
-            "ar": "معكوس."
+            "ar": "مقلوب.",
+            "en": "Reversed."
           }
         },
         {
@@ -8003,12 +8003,12 @@
         {
           "id": "d",
           "text": {
-            "en": "Budget → cost",
-            "ar": "الميزانية ← التكلفة"
+            "ar": "ميزانية الصيانة ← تكلفة الوقود",
+            "en": "Maintenance budget → fuel cost"
           },
           "why": {
-            "en": "Not environmental.",
-            "ar": "ليس بيئيًا."
+            "ar": "ليس جانبًا وأثرًا.",
+            "en": "Not aspect and impact."
           }
         }
       ],
@@ -8019,18 +8019,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-11-03",
-        "change_note": "Published on the platform owner's approval (مدثر سلامه (Platform owner), 2026-11-03) after the AI-assisted pre-review; not an independent expert review. Drafted by: ai_draft. Review file cia-review-decisions-2026-11-03-owner-approval.json — Pre-review: deliverables/phase-07/closure/PRE_REVIEW_REPORT.md",
+        "review_date": "2026-12-12",
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "approved_hash": "ab45857c0ec2f30e2849390a9a807bdc59fec75b85e51faa7dfaa78b92047e1e"
+        "approved_hash": "f34ea245569d93d896d7f23ae3c59437256a564c4bb9a97eb36ddb0325852c59"
       }
     },
     {
@@ -8050,19 +8050,19 @@
         {
           "id": "a",
           "text": {
-            "en": "Only national laws",
-            "ar": "القوانين الوطنية فقط"
+            "ar": "القوانين الوطنية فقط، أما المحلية والتراخيص فتُدار من الإدارة القانونية",
+            "en": "Only national laws; local rules and permits are left to the legal team"
           },
           "why": {
-            "en": "Too narrow.",
-            "ar": "ضيق جدًا."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Legal requirements plus other requirements the organization must or chooses to comply with",
-            "ar": "المتطلبات القانونية إضافة إلى المتطلبات الأخرى التي يجب أو تختار المنظمة الالتزام بها"
+            "ar": "المتطلبات القانونية والمتطلبات الأخرى التي تلتزم بها المنظمة",
+            "en": "Legal requirements plus others the organisation must or chooses to meet"
           },
           "why": {
             "en": "Correct.",
@@ -8072,12 +8072,12 @@
         {
           "id": "c",
           "text": {
-            "en": "The certification body’s rules",
-            "ar": "قواعد جهة منح الشهادة"
+            "ar": "قواعد جهة منح الشهادة ومتطلبات المدقق الخارجي في كل زيارة",
+            "en": "The certification body's rules and the external auditor's asks at each visit"
           },
           "why": {
-            "en": "Not compliance obligations.",
-            "ar": "ليست التزامات واجبة."
+            "ar": "ليس التعريف.",
+            "en": "Not the definition."
           }
         },
         {
@@ -8099,18 +8099,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-11-03",
-        "change_note": "Published on the platform owner's approval (مدثر سلامه (Platform owner), 2026-11-03) after the AI-assisted pre-review; not an independent expert review. Drafted by: ai_draft. Review file cia-review-decisions-2026-11-03-owner-approval.json — Pre-review: deliverables/phase-07/closure/PRE_REVIEW_REPORT.md",
+        "review_date": "2026-12-12",
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "approved_hash": "13f3427d7db6491a2c21734e8e91d8070834b01ff229149aeeac36fbed30af97"
+        "approved_hash": "a7221624e13268081999d9c99e70a24e445fd87fa2a6ae96bdc512f7352e95f4"
       }
     },
     {
@@ -8130,19 +8130,19 @@
         {
           "id": "a",
           "text": {
-            "en": "The drill passed because people attended",
-            "ar": "نجح التمرين لأن الناس حضروا"
+            "ar": "التمرين ناجح لأن كل الأفراد حضروا وأتموا الإخلاء في الزمن المحدد",
+            "en": "The drill passed, since everyone attended and evacuated within the set time"
           },
           "why": {
-            "en": "Attendance is not readiness.",
-            "ar": "الحضور ليس جاهزية."
+            "ar": "يتجاهل الفشل.",
+            "en": "Ignores the failure."
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Response is not ready: correct it, find why checks missed it, and retest",
-            "ar": "الاستجابة غير جاهزة: صحّح، وابحث لماذا لم تكتشفه الفحوص، وأعد الاختبار"
+            "ar": "الاستجابة غير جاهزة: صحّح، واعرف لماذا فاتت الفحوص، وأعد",
+            "en": "Not ready: correct it, find why checks missed it, retest"
           },
           "why": {
             "en": "Correct.",
@@ -8163,12 +8163,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "استبدال العدة بأخرى جديدة فقط",
-            "en": "Just replace the kit with a new one"
+            "ar": "استبدال حقيبة الطوارئ بأخرى جديدة دون مراجعة سبب الخلل",
+            "en": "Just replace the spill kit with a new one, without asking why it failed"
           },
           "why": {
-            "en": "Rare is not impossible.",
-            "ar": "النادر ليس مستحيلًا."
+            "ar": "لا يعالج السبب.",
+            "en": "Misses the cause."
           }
         }
       ],
@@ -8179,18 +8179,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-11-03",
-        "change_note": "Published on the platform owner's approval (مدثر سلامه (Platform owner), 2026-11-03) after the AI-assisted pre-review; not an independent expert review. Drafted by: ai_draft. Review file cia-review-decisions-2026-11-03-owner-approval.json — Pre-review: deliverables/phase-07/closure/PRE_REVIEW_REPORT.md",
+        "review_date": "2026-12-12",
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "approved_hash": "895753f0eb51c0adf7bbdd1c9bd45793f77478751197565b9799ab60918ebe2a"
+        "approved_hash": "646e8bda71623fee32de0989a3b5681aa49aa379be7911b24c415e8b3bf0bb75"
       }
     },
     {
@@ -8210,19 +8210,19 @@
         {
           "id": "a",
           "text": {
-            "en": "The driver forgot the form",
-            "ar": "نسي السائق النموذج"
+            "ar": "السائق نسي إحضار نموذج النقل الموقع من الناقل المرخص",
+            "en": "The driver forgot to bring the transfer form signed by the licensed carrier"
           },
           "why": {
-            "en": "Symptom only.",
-            "ar": "عرض فقط."
+            "ar": "عرض.",
+            "en": "A symptom."
           }
         },
         {
           "id": "b",
           "text": {
-            "en": "Compliance obligations are not kept up to date and linked to site controls",
-            "ar": "لا تُحدَّث الالتزامات الواجبة ولا تُربط بضوابط الموقع"
+            "ar": "الالتزامات لا تُحدّث ولا تُربط بضوابط الموقع",
+            "en": "Obligations are not kept current or linked to site controls"
           },
           "why": {
             "en": "Correct.",
@@ -8232,12 +8232,12 @@
         {
           "id": "c",
           "text": {
-            "en": "The client audited too strictly",
-            "ar": "دقق العميل بصرامة زائدة"
+            "ar": "العميل دقق بصرامة زائدة على متطلبات ليست من نطاق العقد",
+            "en": "The client audited too strictly on matters outside the contract"
           },
           "why": {
-            "en": "No.",
-            "ar": "لا."
+            "ar": "تبرير.",
+            "en": "An excuse."
           }
         },
         {
@@ -8259,18 +8259,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-11-03",
-        "change_note": "Published on the platform owner's approval (مدثر سلامه (Platform owner), 2026-11-03) after the AI-assisted pre-review; not an independent expert review. Drafted by: ai_draft. Review file cia-review-decisions-2026-11-03-owner-approval.json — Pre-review: deliverables/phase-07/closure/PRE_REVIEW_REPORT.md",
+        "review_date": "2026-12-12",
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "approved_hash": "f8a4f484163da587bd3aca7009ebb9bb879310a479d83d2630ca321d60f7ee0f"
+        "approved_hash": "593993e82a6186749c198ef2035328a2009495abb685c3fdd55be1d9b7c668e7"
       },
       "scenario": {
         "en": "A contractor’s legal register lists all national environmental laws by title. During a client audit, a site is found transporting hazardous waste without the manifest required by a new regulation issued four months ago.",
@@ -120243,30 +120243,30 @@
         {
           "id": "a",
           "text": {
-            "ar": "مدة صلاحية الشهادة",
-            "en": "Certificate validity"
+            "ar": "صلاحية الشهادة وتاريخ آخر تدقيق خارجي",
+            "en": "Certificate validity and last external audit"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المعنى.",
+            "en": "Not the meaning."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "إجراء دراسة تقييم دورة حياة كاملة إلزاميًا",
-            "en": "A mandatory full life-cycle assessment study"
+            "ar": "دراسة إلزامية كاملة لتقييم دورة الحياة لكل منتج وفق المعايير الدولية",
+            "en": "A mandatory full life-cycle assessment study for every product to international rules"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير مطلوب.",
+            "en": "Not required."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "النظر في مراحل المنتج التي تسيطر عليها المنظمة أو تؤثر عليها من المواد الخام حتى التخلص",
-            "en": "Considering product stages the organization controls or influences, from raw materials to disposal"
+            "ar": "النظر في مراحل المنتج التي نضبطها أو نؤثر فيها، من المواد حتى التخلص",
+            "en": "Considering product stages we control or influence, from materials to disposal"
           },
           "why": {
             "ar": "صحيح.",
@@ -120292,18 +120292,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "57cce048ed52f11d2ab28c424e8e8b4597e192f6911ceb7ea9e0cf5c61c28e13"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "880a3f719a88ba58b26d7eaf4ce092fbc891f561303e77716e95b1552b7c2220"
       }
     },
     {
@@ -120323,8 +120323,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "حماية البيئة بما فيها منع التلوث، والوفاء بالالتزامات، والتحسين المستمر",
-            "en": "Protecting the environment including pollution prevention, meeting obligations and continual improvement"
+            "ar": "حماية البيئة ومنع التلوث، والوفاء بالالتزامات، والتحسين المستمر",
+            "en": "Protecting the environment, meeting obligations, continual improvement"
           },
           "why": {
             "ar": "صحيح.",
@@ -120334,12 +120334,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "زراعة الأشجار",
-            "en": "Planting trees"
+            "ar": "زراعة الأشجار حول المصنع والمشاركة في حملات التوعية البيئية السنوية",
+            "en": "Planting trees around the plant and joining yearly environmental awareness drives"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليست الالتزامات.",
+            "en": "Not the commitments."
           }
         },
         {
@@ -120356,12 +120356,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "زيادة الأرباح",
-            "en": "Profit growth"
+            "ar": "نمو الأرباح مع الحد من الغرامات البيئية",
+            "en": "Profit growth while limiting environmental fines"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليست الالتزامات.",
+            "en": "Not the commitments."
           }
         }
       ],
@@ -120372,18 +120372,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "670ba10bddf25bfe150b1c843d0f39c140bfff9a374cf172335513bbd99f8930"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "6214da1915f3ed59edc8fa6699cf0fc54e43f41a08c6596cc1503255f74706c2"
       }
     },
     {
@@ -120403,8 +120403,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "الجوانب المهمة والالتزامات والسياق والأطراف المعنية",
-            "en": "Significant aspects, obligations, context and interested parties"
+            "ar": "الجوانب المهمة والالتزامات والسياق والأطراف",
+            "en": "Significant aspects, obligations, context, parties"
           },
           "why": {
             "ar": "صحيح.",
@@ -120414,23 +120414,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "الميزانية فقط",
-            "en": "The budget only"
+            "ar": "الميزانية المعتمدة فقط وقدرة المنظمة على التمويل",
+            "en": "Only the approved budget and the funds available"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "رأي المدقق",
-            "en": "The auditor's view"
+            "ar": "رأي المدقق الخارجي وملاحظاته في آخر زيارة للموقع",
+            "en": "The external auditor's view and notes from the last site visit"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الأساس.",
+            "en": "Not the basis."
           }
         },
         {
@@ -120452,18 +120452,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "9f86f42e95d54f0fcb45ca2b819ddd175c94ef0ccbd33650767f7183ca914a85"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "96a63ffcc4a612503278559973ebea21e4f9abd537fb4a813aa88136cbc7d18c"
       }
     },
     {
@@ -120483,23 +120483,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "مسؤول البيئة فقط",
-            "en": "Only the environmental officer"
+            "ar": "مسؤول البيئة فقط لأنه المكلف بالنظام البيئي",
+            "en": "Only the environmental officer, who runs the EMS"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "فريق البيئة فقط",
-            "en": "The environmental team only"
+            "ar": "فريق البيئة فقط، ومن يشارك في التدقيق الداخلي على النظام",
+            "en": "Only the environmental team and those on internal audits"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -120517,7 +120517,7 @@
           "id": "d",
           "text": {
             "ar": "كل من يؤثر عمله على الجوانب المهمة أو الالتزامات",
-            "en": "Everyone whose work affects significant aspects or obligations"
+            "en": "Anyone whose work affects key aspects or obligations"
           },
           "why": {
             "ar": "صحيح.",
@@ -120532,18 +120532,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "2aaf77da05b4c2c2226a5a94788fd5b70593a77ed0c6a0b268be6d80dc36e460"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "a72762b0c17ad0842d4d9f0e89e92dcbd85265bf311e54d1f781b2d63713c9ef"
       }
     },
     {
@@ -120574,23 +120574,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "فاتورة المياه",
-            "en": "The water bill"
+            "ar": "فاتورة المياه الشهرية بالريال",
+            "en": "The monthly water bill in riyals"
           },
           "why": {
-            "ar": "يتأثر بالسعر.",
-            "en": "Affected by price."
+            "ar": "لا يعكس الكفاءة.",
+            "en": "Not efficiency."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "إجمالي المياه بالمتر المكعب",
-            "en": "Total water in m³"
+            "ar": "إجمالي استهلاك المياه بالمتر المكعب",
+            "en": "Total water use in cubic metres"
           },
           "why": {
-            "ar": "يتأثر بحجم الإنتاج.",
-            "en": "Swings with output."
+            "ar": "مطلق.",
+            "en": "Absolute."
           }
         },
         {
@@ -120612,18 +120612,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "5deb453e466e7bd8ea80d33f98fd386085761b13d5895ba86d2e1fc002aec4ff"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "656abd0321ac5971a9b0a71bbc3144365050d6264b1c9079404b0521a4f5226c"
       }
     },
     {
@@ -120644,7 +120644,7 @@
           "id": "a",
           "text": {
             "ar": "الضبط وتخفيف الأثر البيئي",
-            "en": "Control it and mitigate the environmental consequences"
+            "en": "Control it and limit the impact"
           },
           "why": {
             "ar": "صحيح.",
@@ -120654,23 +120654,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "كتابة تقرير سنوي",
-            "en": "An annual report"
+            "ar": "تقرير سنوي يضم الحوادث البيئية وأسبابها",
+            "en": "An annual report of incidents and their causes"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "متأخر.",
+            "en": "Too late."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "البحث عن المذنب",
-            "en": "Find the culprit"
+            "ar": "البحث عن المتسبب في الحادث ومحاسبته",
+            "en": "Find and hold to account whoever caused it"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لوم.",
+            "en": "Blame."
           }
         },
         {
@@ -120692,18 +120692,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "6aa45b3c1e7196abecac8b3e724c65937923ffeaa8d8aee5ad52f245142de461"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "1b34d20cae11aebf76609bf7dbe67a2d54544c1df614728c632214562fa20d0f"
       }
     },
     {
@@ -120803,19 +120803,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "ما يراه المدير",
-            "en": "What the manager sees"
+            "ar": "ما يراه المدير في جولته اليومية على الموقع",
+            "en": "What the manager sees on his daily site walk"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "العادية وغير العادية (التشغيل والإيقاف والصيانة) والطارئة",
-            "en": "Normal, abnormal (start-up, shutdown, maintenance) and emergency"
+            "ar": "العادية وغير العادية والطارئة",
+            "en": "Normal, abnormal and emergency"
           },
           "why": {
             "ar": "صحيح.",
@@ -120825,12 +120825,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "العادية فقط",
-            "en": "Normal only"
+            "ar": "الظروف العادية فقط لأنها تمثل أغلب وقت التشغيل",
+            "en": "Normal conditions only, as they cover most operating time"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -120852,18 +120852,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "4f9964093cd0dcd925dc46e293c0eecb7c70d3ceaa7c2e7b3eed0b54777cc73f"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "29442ca606a5cd06dd8aa05f487d9284d6244af72aab8ff7dede258ea5338bdc"
       }
     },
     {
@@ -120894,8 +120894,8 @@
         {
           "id": "b",
           "text": {
-            "ar": "نعم، جانب يمكن للمنظمة التأثير عليه وضبطه بمتطلبات المقاولين",
-            "en": "Yes, an aspect the organization can influence and control through contractor requirements"
+            "ar": "نعم، جانب نستطيع التأثير فيه وضبطه بمتطلبات المقاولين",
+            "en": "Yes, one we can influence and control through contractor requirements"
           },
           "why": {
             "ar": "صحيح.",
@@ -120905,23 +120905,23 @@
         {
           "id": "c",
           "text": {
-            "ar": "فقط إن اشتكى أحد",
-            "en": "Only if someone complains"
+            "ar": "فقط إذا اشتكى أحد الجيران أو الجهة الرقابية",
+            "en": "Only if a neighbour or the regulator complains"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "متأخر.",
+            "en": "Too late."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "لا؛ المقاول مسؤول عن جوانبه وحده",
-            "en": "No; the contractor alone answers for its aspects"
+            "ar": "لا؛ المقاول وحده مسؤول عن جوانبه البيئية بحسب العقد الموقع معه",
+            "en": "No; the contractor alone answers for its aspects under the signed contract"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يتجاهل التأثير.",
+            "en": "Ignores influence."
           }
         }
       ],
@@ -120932,18 +120932,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "b0895c9ef09204fba55a385a55b7efa2baa8f27465b3c54e458abe9b64cd02ec"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "c9ff0af6bbc4c40070ef72c02108fed5c9b760216640839cf37fb731fa3b904a"
       }
     },
     {
@@ -120974,19 +120974,19 @@
         {
           "id": "b",
           "text": {
-            "ar": "رقمية فقط بلا تبرير",
-            "en": "Numbers only, no rationale"
+            "ar": "أرقام فقط بلا مبرر مكتوب حتى يكون التقييم سريعًا وسهل المراجعة",
+            "en": "Numbers only with no written rationale, so scoring is fast and easy to review"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير قابل للتتبع.",
+            "en": "Untraceable."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "موثقة وثابتة وتراعي الشدة والاحتمال والنطاق والالتزامات ومخاوف الأطراف",
-            "en": "Documented, consistent, covering severity, likelihood, scale, obligations and stakeholder concern"
+            "ar": "موثقة وثابتة: الشدة والاحتمال والنطاق والالتزامات والأطراف",
+            "en": "Documented, consistent: severity, likelihood, scale, obligations"
           },
           "why": {
             "ar": "صحيح.",
@@ -120996,12 +120996,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "تتغير حسب المقيّم",
-            "en": "They vary by assessor"
+            "ar": "تختلف حسب خبرة المقيّم وتقديره لكل حالة",
+            "en": "They vary with each assessor's experience and judgement"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير ثابتة.",
+            "en": "Inconsistent."
           }
         }
       ],
@@ -121012,18 +121012,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "f52f8a84446a255caf8ceb8c248127ce3aaf807765c24fe10615bf45fa945b7e"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "fd64bb0aabfe5dc05e41691c0fa6f6e0119d8a9ccd0e294374f489b1dcef6373"
       }
     },
     {
@@ -121043,12 +121043,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "لا خلل",
-            "en": "None"
+            "ar": "لا خطر لأن الجوانب قُيمت عند إنشاء النظام",
+            "en": "None, as aspects were assessed at set-up"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل التغيير.",
+            "en": "Ignores change."
           }
         },
         {
@@ -121065,12 +121065,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "خلل مالي",
-            "en": "Financial"
+            "ar": "أثر مالي فقط على تكلفة التشغيل",
+            "en": "Only a financial effect on running cost"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الخطر.",
+            "en": "Not the risk."
           }
         },
         {
@@ -121092,18 +121092,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "6f67c754286afdb251dcd1d0e9f4638eb4cf97db9e01cf5a2f55edb53b01c1e7"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "96cfd117173f4116ab3a98f7b00d252804ccbe3df63b6ce8168c1f029da7ee9d"
       }
     },
     {
@@ -121123,8 +121123,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "المتطلبات القانونية والمتطلبات الأخرى التي تلتزم بها المنظمة",
-            "en": "Legal requirements and other requirements the organization adopts"
+            "ar": "القانونية والأخرى التي تتبناها المنظمة",
+            "en": "Legal plus others the organisation adopts"
           },
           "why": {
             "ar": "صحيح.",
@@ -121134,12 +121134,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "القوانين فقط",
-            "en": "Laws only"
+            "ar": "القوانين واللوائح الحكومية فقط دون التزامات العملاء",
+            "en": "Only laws and regulations, not customer commitments"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -121156,12 +121156,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "الأهداف المالية",
-            "en": "Financial targets"
+            "ar": "الأهداف المالية والتشغيلية المعتمدة من مجلس الإدارة",
+            "en": "Financial and operating targets set by the board"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس التعريف.",
+            "en": "Not the definition."
           }
         }
       ],
@@ -121172,18 +121172,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "8d763dd77ac6aa23988fd088fd125c4f325255d2f8d014e9934b684c2cbdc0bf"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "f5478a0606591f657365771915cbeccd2d4cbfb8c4886236a23483eccf8c55bd"
       }
     },
     {
@@ -121203,8 +121203,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "لا يوضح كيف ينطبق كل التزام ولا المسؤول ولا المراقبة",
-            "en": "It does not show how each applies, who owns it or how it is monitored"
+            "ar": "لا يبين كيف ينطبق كل التزام ومن يملكه وكيف يُراقب",
+            "en": "It shows no application, owner or monitoring"
           },
           "why": {
             "ar": "صحيح.",
@@ -121214,12 +121214,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "طويل",
-            "en": "Too long"
+            "ar": "السجل طويل جدًا ويحتاج تقسيمًا حسب الأقسام",
+            "en": "The register is too long and needs splitting by department"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ثانوي.",
+            "en": "Minor."
           }
         },
         {
@@ -121236,12 +121236,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "مشكلة شكلية فقط في ترتيب القوانين",
-            "en": "Only a formatting issue in ordering the laws"
+            "ar": "مشكلة تنسيق فقط في ترتيب القوانين حسب تاريخ الإصدار والجهة",
+            "en": "Only a formatting issue in ordering laws by date and authority"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل الجوهر.",
+            "en": "Misses the core."
           }
         }
       ],
@@ -121252,18 +121252,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "49989481d38ca86525e4c8cd769071f4bda4536dde5f0435f03c6d95dbd9f9a6"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "0879d5f474eebbb5961a8cb746667c3ae3953d266d819b2ff7fa5c50c7e45811"
       }
     },
     {
@@ -121283,19 +121283,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "مرة عند الشهادة",
-            "en": "Once at certification"
+            "ar": "مرة واحدة عند الحصول على الشهادة ثم الاعتماد على تقارير الجهة الرقابية",
+            "en": "Once at certification, then relying on the regulator's inspection reports"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير كافٍ.",
+            "en": "Not enough."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "مقارنة نتائج القياس الصالحة بالحد على فترات مخططة وتوثيق النتيجة والإجراء",
-            "en": "Compare valid measurement results with the limit at planned intervals, recording result and action"
+            "ar": "مقارنة نتائج صالحة بالحد دوريًا وتوثيق النتيجة والإجراء",
+            "en": "Compare valid results with the limit regularly; record result and action"
           },
           "why": {
             "ar": "صحيح.",
@@ -121305,12 +121305,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "بسؤال المشغل",
-            "en": "Ask the operator"
+            "ar": "سؤال مشغل المرجل عن حالة الانبعاثات",
+            "en": "Ask the boiler operator about emissions"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "رأي.",
+            "en": "Opinion."
           }
         },
         {
@@ -121332,18 +121332,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "b5c5cd40c93f0281977db40c261824a432188f5684692fb9aa23dc66c63f833a"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "cce60106a9c08bedec6718c0cc26ed44dd2661c3288d1f9817a0b505036254ca"
       }
     },
     {
@@ -121363,23 +121363,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "تنبيهه شفهيًا",
-            "en": "Warn him verbally"
+            "ar": "تنبيهه شفهيًا وطلب الترخيص الجديد",
+            "en": "Warn him verbally and ask for the new licence"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير كافٍ.",
+            "en": "Not enough."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "انتظار التجديد",
-            "en": "Wait for renewal"
+            "ar": "انتظار تجديد ترخيصه خلال أسابيع مع الاستمرار في التسليم له مؤقتًا",
+            "en": "Wait for his licence renewal in a few weeks and keep using him meanwhile"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "مخالفة.",
+            "en": "A breach."
           }
         },
         {
@@ -121396,8 +121396,8 @@
         {
           "id": "d",
           "text": {
-            "ar": "إيقاف التسليم له فورًا وتأمين ناقل مرخص وتقييم الامتثال لما سبق",
-            "en": "Stop handing over immediately, secure a licensed carrier and evaluate compliance for past loads"
+            "ar": "إيقاف التسليم له فورًا، وتأمين ناقل مرخص، وتقييم الامتثال لما سبق",
+            "en": "Stop handing over now, secure a licensed carrier and check past loads"
           },
           "why": {
             "ar": "صحيح.",
@@ -121412,18 +121412,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "de93469cec11c43ee1a586f422425c6ccd6814571e7b0e3ca48a2a7ded64a855"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "0967cd49feed8d2a1e2e04fe13396fdc082277919de0aaa4d4aad0bca938958a"
       }
     },
     {
@@ -121454,23 +121454,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "كل خمس سنوات",
-            "en": "Every five years"
+            "ar": "كل خمس سنوات أو عند تجديد الشهادة",
+            "en": "Every five years or at recertification"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير كافٍ.",
+            "en": "Not enough."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "عند التفتيش الحكومي فقط",
-            "en": "Only at inspection"
+            "ar": "فقط عند زيارة التفتيش من الجهة الرقابية",
+            "en": "Only when the regulator inspects"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير كافٍ.",
+            "en": "Not enough."
           }
         },
         {
@@ -121492,18 +121492,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "3328efdd926a83a9e3a33eea5942c10a6b6d61012d7f2c13813ac2fbd4a2a524"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "821511ca513de74d75676f07679705dbbf6a0cea872d7ffa8fa455230c6f5796"
       }
     },
     {
@@ -121523,12 +121523,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "كاميرا مراقبة",
-            "en": "A CCTV camera"
+            "ar": "كاميرا مراقبة على منطقة الخزان",
+            "en": "A CCTV camera over the tank area"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يحتوي.",
+            "en": "Contains nothing."
           }
         },
         {
@@ -121545,12 +121545,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "لافتة تحذير",
-            "en": "A warning sign"
+            "ar": "لافتة تحذيرية واضحة وطفاية حريق قريبة",
+            "en": "A clear warning sign and a nearby extinguisher"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يحتوي.",
+            "en": "Contains nothing."
           }
         },
         {
@@ -121572,18 +121572,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "c3a34b101e3b3a6f03e7f4807e3b92fc1f317db25840597980fd6e2f69a5016e"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "36b9d9ff7ebf79dd1c39206702d6c6e9618c8907522f10d945856c385d7750af"
       }
     },
     {
@@ -121603,8 +121603,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "احتواء مياه الإطفاء ومنع وصولها للصرف وتنسيق مع الدفاع المدني",
-            "en": "Containing firewater, keeping it from drains, coordinating with civil defence"
+            "ar": "احتواء مياه الإطفاء بعيدًا عن الصرف والتنسيق مع الدفاع المدني",
+            "en": "Contain firewater away from drains; coordinate with civil defence"
           },
           "why": {
             "ar": "صحيح.",
@@ -121614,23 +121614,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "إخلاء الموظفين ومكافحة الحريق فقط",
-            "en": "Only evacuating staff and fighting the fire"
+            "ar": "إخلاء العاملين ومكافحة الحريق فقط لأن الأولوية لسلامة الأرواح",
+            "en": "Only evacuating staff and fighting the fire, as lives come first"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل الأثر البيئي.",
+            "en": "Misses the impact."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "التأمين",
-            "en": "Insurance"
+            "ar": "التأمين على المستودع والمخزون",
+            "en": "Insuring the store and stock"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يمنع الأثر.",
+            "en": "Prevents nothing."
           }
         },
         {
@@ -121652,18 +121652,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "eca18ae4f935eadfb00eb7e893a98260880f6f3cadb299f5e05df1abc406dacf"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "2cd6b177a632a809c13b52686337283884888b902c369ffa0c721aac4516a60d"
       }
     },
     {
@@ -121683,12 +121683,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "للتصوير",
-            "en": "For photos"
+            "ar": "لالتقاط الصور ونشرها في تقرير الاستدامة السنوي",
+            "en": "For photos for the annual sustainability report"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الغرض.",
+            "en": "Not the purpose."
           }
         },
         {
@@ -121705,12 +121705,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "لإرضاء الجهة الرقابية",
-            "en": "To please the regulator"
+            "ar": "لإرضاء الجهة الرقابية عند التفتيش",
+            "en": "To satisfy the regulator at inspection"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الغرض.",
+            "en": "Not the purpose."
           }
         },
         {
@@ -121732,18 +121732,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "ad52ea0bf08cd42d7f216f64690198cafcac597384620dc48f52881d1cf2e015"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "b2913657d282638ee86208a34af30f752a0056f4cf0f92f3b0a00cf3a146c308"
       }
     },
     {
@@ -121774,30 +121774,30 @@
         {
           "id": "b",
           "text": {
-            "ar": "بالعقد المالي فقط",
-            "en": "Financial contract only"
+            "ar": "عقد مالي فقط يحدد السعر والكميات ومواعيد التسليم والغرامات",
+            "en": "A financial contract only, setting price, quantities, delivery dates and penalties"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "بالثقة",
-            "en": "Trust"
+            "ar": "الثقة في المورد ما دام معتمدًا",
+            "en": "Trusting the supplier while approved"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "بلا ضبط.",
+            "en": "No control."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "تحديد نوع الضبط والتأثير وإبلاغ المتطلبات ومراقبة الأداء",
-            "en": "Defining control/influence, communicating requirements and monitoring performance"
+            "ar": "تحديد الضبط أو التأثير، وإبلاغ المتطلبات، ومراقبة الأداء",
+            "en": "Define control or influence, communicate requirements, monitor"
           },
           "why": {
             "ar": "صحيح.",
@@ -121812,18 +121812,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "84258571c0d05e032db5d532e63010b97fee65546f273197522485804309eeb4"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "642408ff8ba0341a412473043f75e515d30f636308bf76ab0024db16a245a078"
       }
     },
     {
@@ -121843,12 +121843,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "في الحسابات",
-            "en": "Accounts"
+            "ar": "في الحسابات عند صرف مستحقات الموردين",
+            "en": "In accounts when paying suppliers"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الموضع.",
+            "en": "Not the place."
           }
         },
         {
@@ -121865,8 +121865,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "في التصميم والشراء وإبلاغ الموردين والمقاولين",
-            "en": "In design, purchasing and communication to suppliers and contractors"
+            "ar": "في التصميم والشراء وإبلاغ الموردين",
+            "en": "In design, purchasing and supplier briefs"
           },
           "why": {
             "ar": "صحيح.",
@@ -121876,12 +121876,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "في التسويق فقط",
-            "en": "Marketing only"
+            "ar": "في التسويق فقط عند الترويج للمنتجات الخضراء للعملاء",
+            "en": "Only in marketing, when promoting green products to customers"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         }
       ],
@@ -121892,18 +121892,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "ef9921b3f8ebe04a7c3ea534b88efdc368bead01be25f6b3d2e7002ff06f2dd0"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "7ad8b1f46e9e0d984c06af4d1ebfd68f06055147221e793bf36500a0b2efde40"
       }
     },
     {
@@ -121923,30 +121923,30 @@
         {
           "id": "a",
           "text": {
-            "ar": "مقبول لأن المستودع ليس ملكًا للمنظمة",
-            "en": "Acceptable because the store isn't owned by the organization"
+            "ar": "مقبول لأن المستودع غير مملوك للمنظمة والمالك مسؤول عن ترخيصه البيئي",
+            "en": "Acceptable, as the store is not ours and the owner holds its environmental permit"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل الضبط.",
+            "en": "Ignores control."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "مقبول لأنه مؤجر",
-            "en": "Fine, it's leased"
+            "ar": "لا مشكلة لأنه مستأجر لفترة قصيرة",
+            "en": "Fine, since it is leased short-term"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل الضبط.",
+            "en": "Ignores control."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "غير مقبول إن كانت أنشطته وجوانبه المهمة تحت سيطرة المنظمة أو تأثيرها",
-            "en": "Not acceptable if its activities and significant aspects are under the organization's control or influence"
+            "ar": "غير مقبول إن كانت أنشطته وجوانبه تحت سيطرتنا أو تأثيرنا",
+            "en": "Not acceptable if its activities and aspects are under our control or influence"
           },
           "why": {
             "ar": "صحيح.",
@@ -121972,18 +121972,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "9f7ae24b04476bf86b4c80b92cd04d6162eb68ff75ab2abd4753b7164670e1b6"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "3e0f1b4ff6051fac86bfdae168690ed338afb84865a6042034d474e3aa7864a6"
       }
     },
     {
@@ -122014,30 +122014,30 @@
         {
           "id": "b",
           "text": {
-            "ar": "ثقافة الموظفين",
-            "en": "Staff culture"
+            "ar": "ثقافة العاملين واتجاهاتهم نحو القضايا البيئية والاستدامة في المنظمة",
+            "en": "Staff culture and attitudes towards environmental and sustainability issues"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "قضية داخلية.",
+            "en": "Internal issue."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "الأرباح",
-            "en": "Profit"
+            "ar": "الربح والقدرة على الاستثمار البيئي",
+            "en": "Profit and capacity to invest"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المقصود.",
+            "en": "Not it."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "حالة البيئة التي تؤثر على المنظمة أو تتأثر بها مثل شح المياه والحرارة",
-            "en": "The state of the environment affecting or affected by the organization, such as water scarcity and heat"
+            "ar": "ظروف بيئية تؤثر علينا أو نؤثر فيها، كشح المياه",
+            "en": "Conditions that affect us or we affect, like water scarcity"
           },
           "why": {
             "ar": "صحيح.",
@@ -122052,18 +122052,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "7797efe54aa90e006c57090bd55468ad3670448e525307b03d931197c0a8cea8"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "49b07cd4cc9370562c244c44d57bbf9fb3a288c5e543c9609a8948a101f240fe"
       }
     },
     {
@@ -122083,12 +122083,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "المنافسون",
-            "en": "Competitors"
+            "ar": "المنافسون في السوق وأسعارهم",
+            "en": "Competitors and their prices"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس هنا.",
+            "en": "Not here."
           }
         },
         {
@@ -122105,12 +122105,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "الموردون",
-            "en": "Suppliers"
+            "ar": "الموردون الذين يوردون المواد الخام للمصنع",
+            "en": "Suppliers delivering raw materials to the plant"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس هنا.",
+            "en": "Not here."
           }
         },
         {
@@ -122132,18 +122132,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "053cb6d39c3cfaee4e6a7c9470885c50a2c2f134494755f25e25cb2023450705"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "5bd0d88ec1ebdc59c54c4834dc2c3686dc130aae9142deded02410255d80cf97"
       }
     },
     {
@@ -122163,12 +122163,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "رفع السعر",
-            "en": "Raise the price"
+            "ar": "رفع السعر لتعويض استهلاك الطاقة عند العميل",
+            "en": "Raise the price to offset the customer's energy use"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يؤثر.",
+            "en": "No influence."
           }
         },
         {
@@ -122185,8 +122185,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "تصميم أكفأ طاقيًا وتعليمات استخدام وتدوير للعميل",
-            "en": "More efficient design and use/recycling instructions for the customer"
+            "ar": "تصميم أكفأ وتعليمات استخدام وتدوير",
+            "en": "A more efficient design and use/recycling guidance"
           },
           "why": {
             "ar": "صحيح.",
@@ -122196,8 +122196,8 @@
         {
           "id": "d",
           "text": {
-            "ar": "لا يمكنه",
-            "en": "It cannot"
+            "ar": "لا يمكنها التأثير لأن الاستخدام يتم بعد البيع عند العميل",
+            "en": "It cannot, as use happens after sale at the customer's site"
           },
           "why": {
             "ar": "خطأ.",
@@ -122212,18 +122212,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "40fea8e0e93931420c716fd04b5e584298c9ecb86b3fbeef296b8b07dd30eef8"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "f4c498304141e5fec5c4068894a36701d91a28bc1c313b29f9ba9c438dac7616"
       }
     },
     {
@@ -122243,12 +122243,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "بلا شعار",
-            "en": "No logo"
+            "ar": "لا تحمل شعار المنظمة وتوقيع المدير العام",
+            "en": "No logo or GM signature"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Cosmetic."
           }
         },
         {
@@ -122265,8 +122265,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "تفتقد الالتزامات الأساسية بالحماية ومنع التلوث والامتثال والتحسين",
-            "en": "It lacks the core commitments to protection, pollution prevention, compliance and improvement"
+            "ar": "تفتقد الالتزامات الأساسية الأربعة",
+            "en": "It lacks the four core commitments"
           },
           "why": {
             "ar": "صحيح.",
@@ -122276,12 +122276,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "قصيرة",
-            "en": "It's short"
+            "ar": "قصيرة جدًا ولا تذكر أسماء المواصفات التي تطبقها المنظمة بالتفصيل",
+            "en": "Too short, and it does not name the standards applied in detail"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الخلل.",
+            "en": "Not the flaw."
           }
         }
       ],
@@ -122292,18 +122292,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "9ade4286c742e6c464aba0e09d781270d53ad821d1d9906e55fd8afd87da3f95"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "937858f368b2c7a9214f05b3966864ca5e09420aa646a93be17158cd79ffeade"
       }
     },
     {
@@ -122323,12 +122323,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "زراعة 10 أشجار",
-            "en": "Plant 10 trees"
+            "ar": "زراعة عشر أشجار حول المصنع خلال الربع القادم",
+            "en": "Plant ten trees around the plant next quarter"
           },
           "why": {
-            "ar": "لا يرتبط بالجانب المهم.",
-            "en": "Unlinked to the significant aspect."
+            "ar": "ليس مرتبطًا بالجانب.",
+            "en": "Unrelated."
           }
         },
         {
@@ -122345,12 +122345,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "يوم بيئة سنوي",
-            "en": "An annual environment day"
+            "ar": "تنظيم يوم سنوي للبيئة بمشاركة كل العاملين والعائلات",
+            "en": "An annual environment day for all staff and families"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "نشاط.",
+            "en": "An activity."
           }
         },
         {
@@ -122372,18 +122372,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "766569dedd2d8068ea36924c8a566778e2e73d51e545dadb18106245d5225d26"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "b44f647423ef8364233e469efbff88201fe1e955bc7322c62edf0c339dc5a351"
       }
     },
     {
@@ -122414,30 +122414,30 @@
         {
           "id": "b",
           "text": {
-            "ar": "الرقم المستهدف فقط",
-            "en": "The target figure only"
+            "ar": "القيمة المستهدفة فقط وتاريخ المراجعة السنوية في اجتماع الإدارة",
+            "en": "Only the target value and the yearly review date at the management meeting"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "رأي العملاء",
-            "en": "Customer opinion"
+            "ar": "رأي العملاء في البرنامج البيئي ومدى رضاهم عنه",
+            "en": "Customers' opinion of the programme"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المطلوب.",
+            "en": "Not required."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "ما سيُعمل والموارد والمسؤول والموعد والمؤشر وطريقة الدمج في العمليات",
-            "en": "What, resources, owner, deadline, indicator and integration into processes"
+            "ar": "الإجراء والموارد والمسؤول والموعد والمؤشر والدمج",
+            "en": "Action, resources, owner, deadline, indicator, integration"
           },
           "why": {
             "ar": "صحيح.",
@@ -122452,18 +122452,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "a1276d3bc7cf217861a50bbea1f6af9286f6f7ffbae96df59a9e83e4814078e8"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "e8f93b8842aa00405722cd7ecf4f0dd6438e5d69a5aa6236d95cbdb416667751"
       }
     },
     {
@@ -122483,19 +122483,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "بتعيين منسق",
-            "en": "Appointing a coordinator"
+            "ar": "بتعيين منسق بيئي متفرغ ومنحه صلاحية كاملة لإدارة النظام البيئي",
+            "en": "By appointing a full-time environmental coordinator with full authority over the EMS"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "تفويض.",
+            "en": "Delegation."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "بدمج النظام في الاستراتيجية والعمليات وتوفير الموارد والمساءلة عن الفعالية",
-            "en": "By integrating the EMS into strategy and processes, providing resources and owning effectiveness"
+            "ar": "بدمج النظام في الاستراتيجية والعمليات وتوفير موارده",
+            "en": "By building the EMS into strategy and processes and resourcing it"
           },
           "why": {
             "ar": "صحيح.",
@@ -122505,12 +122505,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "بتوقيع السياسة فقط",
-            "en": "Signing the policy only"
+            "ar": "بتوقيع السياسة البيئية ونشرها",
+            "en": "By signing and posting the policy"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Formal."
           }
         },
         {
@@ -122532,18 +122532,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "7132d76697aaddca8bd0e8f72c33fcaa247dec373f7e756bcfa8b21462359a26"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "3076a433a5c9efb1eafa84d9eb45c9da67c72e13fb290f4af0b0d6469858b01c"
       }
     },
     {
@@ -122643,8 +122643,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "غرامة",
-            "en": "A fine"
+            "ar": "غرامة من الجهة الرقابية على تجاوز سابق",
+            "en": "A regulator's fine for an earlier breach"
           },
           "why": {
             "ar": "خطر.",
@@ -122665,8 +122665,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "تجاوز حد التصريح",
-            "en": "Exceeding a permit limit"
+            "ar": "تجاوز حد التصريح في نقطة الصرف",
+            "en": "Exceeding a permit limit at the outfall"
           },
           "why": {
             "ar": "خطر.",
@@ -122692,18 +122692,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "7f26fa5e04159de1df281096b3b14746ce040ef8ceda787f4ef1317d1f4a4a59"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "702b735fecf4646aaf8745ab6d4b4f47533797566d029c74b19ca2585655ddbf"
       }
     },
     {
@@ -122723,12 +122723,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "ممتاز",
-            "en": "Excellent"
+            "ar": "ممتاز لأن السجل شامل ويغطي كل المخاطر والفرص المحتملة",
+            "en": "Excellent, since the register is complete and covers every risk and opportunity"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "بلا تنفيذ.",
+            "en": "No action."
           }
         },
         {
@@ -122745,19 +122745,19 @@
         {
           "id": "c",
           "text": {
-            "ar": "كافٍ",
-            "en": "Sufficient"
+            "ar": "كافٍ ما دام السجل محدثًا ومعتمدًا",
+            "en": "Enough while the register is current"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "بلا أثر.",
+            "en": "No effect."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "الإجراءات غير مدمجة في العمليات والموارد، فالتخطيط غير فعال",
-            "en": "Actions are not built into processes and resources, so planning is ineffective"
+            "ar": "الإجراءات غير مدمجة في العمليات، فالتخطيط غير فعال",
+            "en": "Actions are not built into processes, so planning fails"
           },
           "why": {
             "ar": "صحيح.",
@@ -122772,18 +122772,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "323363a46c9cf9420ff793810efcca7c076bcc904d3c59a201575af437263bec"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "28a42088c757cd122e53ba4cc1c74576f39b66872b249f791df52e9f13e835e7"
       }
     },
     {
@@ -122803,19 +122803,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "زيادة الإنتاج",
-            "en": "Increase output"
+            "ar": "زيادة الإنتاج لتغطية تكلفة المعالجة البيئية",
+            "en": "Increase output to cover treatment cost"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس حلًا.",
+            "en": "Not a fix."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "التحول التدريجي لدهانات مائية وصيانة المرشحات والقياس الدوري",
-            "en": "Phased switch to water-based paints, filter maintenance and periodic testing"
+            "ar": "دهانات مائية تدريجيًا وصيانة المرشحات والقياس",
+            "en": "Phased water-based paints, filter upkeep and testing"
           },
           "why": {
             "ar": "صحيح.",
@@ -122825,12 +122825,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "إيقاف الورشة نهائيًا",
-            "en": "Close the shop for good"
+            "ar": "إغلاق ورشة الدهان نهائيًا ونقل العمل إلى مورد خارجي",
+            "en": "Close the paint shop for good and outsource the work to a supplier"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "مبالغة.",
+            "en": "Overkill."
           }
         },
         {
@@ -122852,18 +122852,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "fee0540721d2077bb5986c43f5ae729ef5d8b929b1721fe1082d7744b0dbcc64"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "6c3a1092a11d1999f2c139ca5666235c6150f6e3e3bb67e65c7f22f5a6edecc7"
       }
     },
     {
@@ -122883,12 +122883,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "السرعة فقط",
-            "en": "Speed only"
+            "ar": "السرعة في التنفيذ قبل نهاية السنة المالية",
+            "en": "Speed, before the financial year ends"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -122905,12 +122905,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "التكلفة فقط",
-            "en": "Cost only"
+            "ar": "التكلفة فقط مقارنة بالميزانية المعتمدة",
+            "en": "Cost alone against the approved budget"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -122932,18 +122932,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "80220bf80c8faf1be7c4eb5b74c52686399adb1fce6f0fd22c77375d17d8e032"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "4ff6e1c94dc1d3a6478e62ab9e185cab11a6aafa7749923149f002ed5dffe2f7"
       }
     },
     {
@@ -122963,8 +122963,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "خطر من الظروف البيئية يُخطط له (صيانة وقائية وسعة احتياطية)",
-            "en": "A risk from environmental conditions, planned for (preventive maintenance, backup capacity)"
+            "ar": "خطر بيئي يُخطط له بصيانة وسعة احتياطية",
+            "en": "A climate-related risk, planned for with upkeep and backup"
           },
           "why": {
             "ar": "صحيح.",
@@ -122974,8 +122974,8 @@
         {
           "id": "b",
           "text": {
-            "ar": "مسألة صيانة لا علاقة لها بالنظام البيئي",
-            "en": "A maintenance matter unrelated to the EMS"
+            "ar": "مسألة صيانة لا علاقة لها بنظام الإدارة البيئية وتُدار من قسم الصيانة وحده",
+            "en": "A maintenance matter unrelated to the EMS, handled by maintenance alone"
           },
           "why": {
             "ar": "خطأ.",
@@ -122996,12 +122996,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "يُترك للتأمين",
-            "en": "Leave to insurance"
+            "ar": "تُترك لشركة التأمين لتغطية الخسائر",
+            "en": "Leave it to insurance"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يخطط.",
+            "en": "No planning."
           }
         }
       ],
@@ -123012,18 +123012,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "359a13ed9b611be70fec07914bffd71d3b6fc27240275f1bbbcc2747c11ab0ae"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "b477f590877272289270f405680d2ad81d5ac8de102c499b48a78298240cab06"
       }
     },
     {
@@ -123043,12 +123043,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "في السائق فقط",
-            "en": "The driver only"
+            "ar": "في السائق فقط لأنه نفذ التفريغ بنفسه",
+            "en": "Only the driver, who did the unloading"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لوم.",
+            "en": "Blame."
           }
         },
         {
@@ -123065,12 +123065,12 @@
         {
           "id": "c",
           "text": {
-            "ar": "في الصهريج",
-            "en": "The tanker"
+            "ar": "في الصهريج وحالته الفنية وصمامات التفريغ",
+            "en": "In the tanker, its condition and valves"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الجوهر.",
+            "en": "Not the core."
           }
         },
         {
@@ -123092,18 +123092,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "4c68a8e0f7e0443284b67de66c3c909e5e9a0efa2f407fff880b60e995d4c020"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "7c54391d5b0076e815b73cf655e078b49b77429aea352cc51fec9d4445d46d85"
       }
     },
     {
@@ -123123,19 +123123,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "رد قانوني فقط",
-            "en": "Legal reply only"
+            "ar": "رد قانوني فقط ينفي المسؤولية ويحفظ حق المنظمة في حال تصعيد الشكوى",
+            "en": "A legal reply only, denying liability and protecting our position if it escalates"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يعالج.",
+            "en": "Fixes nothing."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "الحذف",
-            "en": "Delete it"
+            "ar": "حذفها لأنها من شخص لا يعمل لدى المنظمة",
+            "en": "Delete it, as it is from an outsider"
           },
           "why": {
             "ar": "خطأ.",
@@ -123145,8 +123145,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "تسجيل وإحالة وفحص المصدر والرد على المشتكي وإدخالها في مراجعة الإدارة",
-            "en": "Log, refer, check the source, reply to the complainant, include in management review"
+            "ar": "تسجيلها وإحالتها وفحص المصدر والرد ثم إدخالها في المراجعة",
+            "en": "Log, refer, check the source, reply, and include in review"
           },
           "why": {
             "ar": "صحيح.",
@@ -123172,18 +123172,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "fe82fbdd3934a087d0b495322247a82b29b7f872f8101702d3e1837044a24149"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "2b8893a24856af893be65920b1a8c19ed9963f36e9db23c167e5f959f69c12b3"
       }
     },
     {
@@ -123214,23 +123214,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "جذابة",
-            "en": "Attractive"
+            "ar": "جذابة ومصممة بشكل احترافي للعرض",
+            "en": "Attractive and professionally designed"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Cosmetic."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "مختصرة فقط",
-            "en": "Short only"
+            "ar": "قصيرة ومختصرة حتى يقرأها الجميع",
+            "en": "Short so everyone reads it"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المعيار.",
+            "en": "Not the criterion."
           }
         },
         {
@@ -123252,18 +123252,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "8749cb2a9e8caef48826b9fd3b9602eb378b5cd7d845eab29ba5b944647075db"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "1a23d4185cd3d6d20a4f9242fda733614e597f0604dc4d6f3fa6425a8531d19d"
       }
     },
     {
@@ -123283,12 +123283,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "الإجراء",
-            "en": "The procedure"
+            "ar": "إجراء المراقبة والقياس المعتمد",
+            "en": "The approved monitoring procedure"
           },
           "why": {
-            "ar": "مرجع.",
-            "en": "Reference."
+            "ar": "ليست سجلًا.",
+            "en": "Not a record."
           }
         },
         {
@@ -123316,12 +123316,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "السياسة",
-            "en": "The policy"
+            "ar": "السياسة البيئية الموقعة والمعلقة",
+            "en": "The signed, posted policy"
           },
           "why": {
-            "ar": "تُحفظ كمرجع.",
-            "en": "Maintained."
+            "ar": "ليست سجلًا.",
+            "en": "Not a record."
           }
         }
       ],
@@ -123332,18 +123332,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "5f554ce6a85a01bb662a88053f22a2c309a3214f081cb62557696723ba32efeb"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "0c515b182c7983071f502b9526b7928af4e4a839bec3c400ccd116a467e8e21e"
       }
     },
     {
@@ -123363,19 +123363,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "حفظ نص السياسة البيئية فقط",
-            "en": "Memorizing the policy text only"
+            "ar": "حفظ نص السياسة البيئية كاملًا وترديده عند سؤال المدقق في أي زيارة تدقيق",
+            "en": "Memorising the full policy text and reciting it whenever an auditor asks"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الوعي.",
+            "en": "Not awareness."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "معرفة السياسة والجوانب المهمة في عمله وأثرها ودوره وعواقب عدم الالتزام",
-            "en": "Knowing the policy, significant aspects in his work and their impacts, his role and the consequences"
+            "ar": "معرفة السياسة وجوانب عمله وأثرها ودوره والعواقب",
+            "en": "Knowing the policy, his job's aspects and impacts, his role"
           },
           "why": {
             "ar": "صحيح.",
@@ -123396,12 +123396,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "حضور محاضرة",
-            "en": "Attending a talk"
+            "ar": "حضور محاضرة توعية سنوية",
+            "en": "Attending a yearly talk"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "حضور.",
+            "en": "Attendance."
           }
         }
       ],
@@ -123412,18 +123412,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "0d2d936337f4998a7f621b1ec699d34fd18cba70419c377fcca4a74a4dafa37a"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "5eea910cdabfe72e8a85366d1309de9a558b86b090af7b05d7be5274f2e8c302"
       }
     },
     {
@@ -123443,23 +123443,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "ممتاز",
-            "en": "Excellent"
+            "ar": "ممتاز ما دامت القراءات منتظمة كل شهر",
+            "en": "Excellent while readings are monthly"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "بلا تحقق.",
+            "en": "Unverified."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "النتائج صحيحة لأن العداد لم يتعطل",
-            "en": "Results are valid because the meter never failed"
+            "ar": "النتائج صالحة لأن العداد لم يتعطل أبدًا منذ تركيبه",
+            "en": "Results are valid because the meter never failed since installed"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "بلا تحقق.",
+            "en": "Unverified."
           }
         },
         {
@@ -123492,18 +123492,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "87aaeb053ace83b997649cf66fc4c8996771adb0cf93a6944e7057ef3ed6cc85"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "e49ba103baeb9f075a54be9c2d3c26f70cfb94d596560731ca1b4acb6a0d98eb"
       }
     },
     {
@@ -123534,23 +123534,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "تغيير المختبر",
-            "en": "Change the lab"
+            "ar": "تغيير المختبر لأن النتائج تتصاعد",
+            "en": "Change the lab since results are rising"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الحل.",
+            "en": "Not the fix."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "الانتظار حتى تتجاوز القراءة الحد ثم التصرف",
-            "en": "Wait until a reading exceeds the limit, then act"
+            "ar": "الانتظار حتى تتجاوز قراءة الحد ثم التصرف بسرعة لإيقاف المصدر",
+            "en": "Wait until a reading passes the limit, then act fast to stop the source"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "متأخر.",
+            "en": "Too late."
           }
         },
         {
@@ -123572,18 +123572,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "689d85280f33a7683f091cf1a9b2461fba0700cb92524cb31d1edf0dad0aa360"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "a5889dd535d18f2cbfa58e1457ce5e1c638f9e485fd6d8f132d71ebabd8b816d"
       }
     },
     {
@@ -123603,30 +123603,30 @@
         {
           "id": "a",
           "text": {
-            "ar": "أسماء الموظفين",
-            "en": "Names"
+            "ar": "أسماء المسؤولين عن القياس في كل قسم",
+            "en": "Names of who measures in each department"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "المؤشرات التي تطلبها الجهة التنظيمية فقط",
-            "en": "Only indicators the regulator requires"
+            "ar": "المؤشرات التي تطلبها الجهة الرقابية فقط وتواريخ إرسالها إليها",
+            "en": "Only the indicators the regulator requires and their due dates"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "ماذا يُقاس، وكيف، ومتى، ومتى يُحلل، ومقابل أي معايير",
-            "en": "What is measured, how, when, when analysed, against which criteria"
+            "ar": "ماذا يُقاس وكيف ومتى ويُحلل ومقابل أي معايير",
+            "en": "What, how and when to measure and analyse, and criteria"
           },
           "why": {
             "ar": "صحيح.",
@@ -123652,18 +123652,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "09e935d227a851a36b0e55d778a83038ae85735befb17c05ddccca76c9291838"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "74f412b68a8ea8ab8c3f015b9a25a55cd5562e06161e2fbebdf037e170860991"
       }
     },
     {
@@ -123705,23 +123705,23 @@
         {
           "id": "c",
           "text": {
-            "ar": "سعر الفحص",
-            "en": "Test price"
+            "ar": "سعر الاختبار ومدة إصدار النتائج",
+            "en": "Test price and turnaround time"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الصلاحية.",
+            "en": "Not validity."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "شعار المختبر وتوقيعه فقط",
+            "ar": "شعار المختبر وتوقيعه فقط على التقرير",
             "en": "Only the lab's logo and signature"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Cosmetic."
           }
         }
       ],
@@ -123732,18 +123732,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "341836441dac7b52c9e0dee5a101c21cbc1084c745fc4c8bfbffcee96a97bef5"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "d5f96a341c00a3d2463b81aa8542c646d7997587aaea39e3c6e5a807f1bcb15d"
       }
     },
     {
@@ -123763,12 +123763,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "لأنها أسهل",
-            "en": "They are easier"
+            "ar": "لأنها أسهل في الحساب والعرض على الإدارة",
+            "en": "They are easier to compute and present"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس السبب.",
+            "en": "Not the reason."
           }
         },
         {
@@ -123785,8 +123785,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "لا فرق",
-            "en": "No difference"
+            "ar": "لا فرق بين المطلق والمنسوب للإنتاج",
+            "en": "No difference between absolute and per-unit"
           },
           "why": {
             "ar": "خطأ.",
@@ -123812,18 +123812,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "1ce55f68d2b9823f5b302889aed1583e5cf6d53eec831e0ccb34840f7a12195b"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "483cc884923265bfaa337d4650cdd2285a935f2de1ed8cbfc65d8c0951237a72"
       }
     },
     {
@@ -123843,8 +123843,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "تحليل السبب الجذري (المعدة، الجدولة، العزل) وإجراء يمنع التكرار ومراجعة فعاليته",
-            "en": "Root-cause analysis (equipment, scheduling, insulation), action preventing recurrence, effectiveness review"
+            "ar": "تحليل السبب الجذري وإجراء يمنع التكرار ومراجعة الفعالية",
+            "en": "Root cause, action against recurrence, effectiveness check"
           },
           "why": {
             "ar": "صحيح.",
@@ -123854,12 +123854,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "خفض الإنتاج للأبد",
-            "en": "Cut output forever"
+            "ar": "خفض الإنتاج نهائيًا في الفترات الحارة لتجنب تجاوز الحد المسموح به",
+            "en": "Cut output for good in hot periods so the permitted limit is never passed"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "مبالغة.",
+            "en": "Overkill."
           }
         },
         {
@@ -123876,12 +123876,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "الاستمرار",
-            "en": "Continue"
+            "ar": "الاستمرار مع زيادة القياس",
+            "en": "Continue with more testing"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يعالج.",
+            "en": "No fix."
           }
         }
       ],
@@ -123892,18 +123892,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "d8095a478234ca1ab37243373e66191a353eb5190259867d66fad7987473bdde"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "8148fc984c81d79b00b3622a73a9c455f1e24a1c9ac208ed15fc0ab343435531"
       }
     },
     {
@@ -123923,12 +123923,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "تذكير العمال بإغلاق الصمام",
-            "en": "Remind workers to close the valve"
+            "ar": "تذكير العاملين بإغلاق الصمام بعد كل استخدام",
+            "en": "Remind workers to close the valve after use"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ضعيف.",
+            "en": "Weak."
           }
         },
         {
@@ -123956,12 +123956,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "ملصق",
-            "en": "A poster"
+            "ar": "ملصق تحذيري بجوار الصمام بلغتين",
+            "en": "A bilingual warning poster beside the valve"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ضعيف.",
+            "en": "Weak."
           }
         }
       ],
@@ -123972,18 +123972,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "7ce0a8b98f663e8d967875835066f782215ea1944a8acd6e4363b91b0d271726"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "de3ab0b163c7133d0640df9c1da2e3781e9dd456ae737d7adc9d2d1d0f6f31d7"
       }
     },
     {
@@ -124003,8 +124003,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "تغير القضايا والالتزامات والجوانب والمخاطر، والأهداف، والأداء، والامتثال، واتصالات الأطراف والشكاوى، والموارد",
-            "en": "Changes in issues, obligations, aspects and risks; objectives; performance; compliance; stakeholder communications and complaints; resources"
+            "ar": "التغيرات والأهداف والأداء والامتثال والشكاوى والموارد",
+            "en": "Changes, objectives, performance, compliance, complaints, resources"
           },
           "why": {
             "ar": "صحيح.",
@@ -124014,12 +124014,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "الحضور فقط",
-            "en": "Attendance"
+            "ar": "كشف الحضور وجدول الأعمال",
+            "en": "Attendance and agenda"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المدخلات.",
+            "en": "Not the inputs."
           }
         },
         {
@@ -124036,12 +124036,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "نتائج المؤشرات البيئية فقط",
-            "en": "Only environmental indicator results"
+            "ar": "نتائج المؤشرات البيئية فقط مقارنة بالأهداف المعتمدة للعام",
+            "en": "Only environmental indicator results against this year's approved targets"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         }
       ],
@@ -124052,18 +124052,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "8f15ec82988459c7afa1e23c5ca0fcc898d56369a5368f3f7248cfb48fe9ec3e"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "39415d78d294be4c2c2b82b2f1e797905f0bf54fd23a3319170594221ce69b72"
       }
     },
     {
@@ -124083,23 +124083,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "عرض فقط",
-            "en": "A presentation only"
+            "ar": "عرض تقديمي شامل للمؤشرات البيئية والإنجازات خلال العام بالصور والرسوم البيانية",
+            "en": "A full presentation of the year's indicators and achievements with photos and charts"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المخرج.",
+            "en": "Not the output."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "محضر حضور",
-            "en": "Attendance minutes"
+            "ar": "محضر بأسماء الحضور فقط",
+            "en": "Minutes listing attendees"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المخرج.",
+            "en": "Not the output."
           }
         },
         {
@@ -124116,8 +124116,8 @@
         {
           "id": "d",
           "text": {
-            "ar": "قرارات تشمل التحسين والموارد والدمج في العمل والاتجاه الاستراتيجي",
-            "en": "Decisions on improvement, resources, business integration and strategic direction"
+            "ar": "قرارات التحسين والموارد والدمج في العمل والاتجاه الاستراتيجي",
+            "en": "Decisions on improvement, resources, business integration, strategic direction"
           },
           "why": {
             "ar": "صحيح.",
@@ -124132,18 +124132,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "62b779f46606b838e85c03b54ba98e4ef98d08fd536f45bcdfef66e138d1a3d5"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "85b75f1823cd4113d4407ab0656b1054f653ecaec7484a6beb58103f91188984"
       }
     },
     {
@@ -124163,30 +124163,30 @@
         {
           "id": "a",
           "text": {
-            "ar": "رغبة المدير",
-            "en": "Manager's wish"
+            "ar": "رغبة المدير المسؤول عن البيئة",
+            "en": "The environmental manager's wish"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المعيار.",
+            "en": "Not the criterion."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "تدقيق كل العمليات بالتكرار نفسه سنويًا",
-            "en": "Audit every process at the same frequency yearly"
+            "ar": "تدقيق كل عملية بالتكرار نفسه سنويًا لضمان العدالة في التغطية",
+            "en": "Audit every process at the same frequency yearly for fair coverage"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا يعكس الأهمية.",
+            "en": "Not by importance."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "الأهمية البيئية للعمليات والتغييرات ونتائج التدقيقات السابقة",
-            "en": "Environmental importance of processes, changes and previous results"
+            "ar": "الأهمية البيئية للعمليات والتغييرات والنتائج السابقة",
+            "en": "Processes' environmental importance, changes, past results"
           },
           "why": {
             "ar": "صحيح.",
@@ -124212,18 +124212,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "ba7408c869bafc495d473fca254d7b76090ae8a9fd36e5d3cda7c5d4a7937f25"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "8bdb50166948561c6d10385b85bf8e30f764438f8dd4b03040f00f07367e2a63"
       }
     },
     {
@@ -124243,23 +124243,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "خلل في الصيانة فقط",
-            "en": "Maintenance only"
+            "ar": "الصيانة فقط وإصلاح المعدة المتسببة",
+            "en": "Maintenance only, fixing the equipment"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "خلل قانوني فقط",
-            "en": "Legal only"
+            "ar": "الجانب القانوني فقط والرد على الجهة الرقابية",
+            "en": "Only the legal side and replying to the regulator"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -124292,18 +124292,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "bf35abd5b97e363eb841975416110c4f093c4b0100832152c6f657e4786a7354"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "69f24e91e0e0c85823a016cabd49f1e3af0c6798eafa5e1c7a180be885384aa3"
       }
     },
     {
@@ -124323,23 +124323,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "الشهادة فقط",
-            "en": "Certification only"
+            "ar": "الحصول على الشهادة وتجديدها في موعدها دون ملاحظات",
+            "en": "Getting and renewing the certificate with no findings"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المخرج.",
+            "en": "Not the outcome."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "زيادة الوثائق",
-            "en": "More documents"
+            "ar": "وثائق أكثر وسجلات محدثة لكل الأقسام",
+            "en": "More documents and current records everywhere"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المخرج.",
+            "en": "Not the outcome."
           }
         },
         {
@@ -124356,8 +124356,8 @@
         {
           "id": "d",
           "text": {
-            "ar": "تحسين الأداء البيئي والوفاء بالالتزامات وتحقيق الأهداف",
-            "en": "Better environmental performance, meeting obligations, achieving objectives"
+            "ar": "أداء بيئي أفضل والوفاء بالالتزامات والأهداف",
+            "en": "Better performance, obligations met, objectives hit"
           },
           "why": {
             "ar": "صحيح.",
@@ -124372,18 +124372,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "f671904a624a29445cb7a92f00029fa2e3ab09d378defdf062c5209bf361a50f"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "196b9ef5cc83087f6468afebab0555f2ab36d272d3d5e054e6bef676a2f61a56"
       }
     },
     {
@@ -124414,23 +124414,23 @@
         {
           "id": "b",
           "text": {
-            "ar": "لون الزي",
+            "ar": "لون الزي الموحد",
             "en": "Uniform colour"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا أثر.",
+            "en": "No effect."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "موعد الإجازة",
+            "ar": "مواعيد الإجازات السنوية",
             "en": "Holiday dates"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا أثر.",
+            "en": "No effect."
           }
         },
         {
@@ -124452,18 +124452,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "e1f5c254823457b06a0bf80df24fdaefeff9f5765e1dcdbdd7f5c1a84e93bc33"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "b042cb369b434e66f24ab67cbbd89c3b4fb6c0d4ded47a0119a2c7a543303a54"
       }
     },
     {
@@ -124483,12 +124483,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "مشكلة نظافة",
-            "en": "Housekeeping"
+            "ar": "مشكلة نظافة وترتيب في المنطقة فقط",
+            "en": "Only a housekeeping issue in the area"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -124505,8 +124505,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "عدم معالجة المصدر بالصيانة، والرمل الملوث نفايات خطرة تحتاج إدارة",
-            "en": "The source is not fixed by maintenance, and oily sand is hazardous waste to manage"
+            "ar": "المصدر لم يُصلح، والرمل الملوث نفايات خطرة",
+            "en": "The source is unfixed and oily sand is hazardous waste"
           },
           "why": {
             "ar": "صحيح.",
@@ -124516,12 +124516,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "المشكلة في نوع الرمل المستخدم فقط",
-            "en": "The only problem is the type of sand used"
+            "ar": "المشكلة الوحيدة هي نوع الرمل المستخدم، والحل رمل أكثر امتصاصًا",
+            "en": "The only problem is the sand type; a more absorbent sand fixes it"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "يغفل المصدر.",
+            "en": "Misses the source."
           }
         }
       ],
@@ -124532,18 +124532,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "2d71753d7220537bd9efbfa76077eeceaf82cccb132ac5ba933686d81ee16dce"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "c60c57873c063d1ab62b8e360056221db0b6c62f216526d2deabf0155055754a"
       }
     },
     {
@@ -124574,8 +124574,8 @@
         {
           "id": "b",
           "text": {
-            "ar": "مسألة تسويقية",
-            "en": "A marketing matter"
+            "ar": "مسألة تسويقية تُستخدم في الإعلان عن المنظمة",
+            "en": "A marketing matter for promotion"
           },
           "why": {
             "ar": "خطأ.",
@@ -124585,8 +124585,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "قانون",
-            "en": "A law"
+            "ar": "قانون ملزم تفرضه الجهة الرقابية",
+            "en": "A binding law set by the regulator"
           },
           "why": {
             "ar": "خطأ.",
@@ -124612,18 +124612,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "2c7b116367ae958bef71ae1a9716389c0e7db0484ec0f9bf239ba6f80f22823f"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "0d366a65727b8785ec07796b15d06f6878ff96faf83a8b6dc8aad64a526bb145"
       }
     },
     {
@@ -124665,23 +124665,23 @@
         {
           "id": "c",
           "text": {
-            "ar": "ارتفاع فاتورة الكهرباء",
-            "en": "A higher electricity bill"
+            "ar": "ارتفاع فاتورة الكهرباء الشهرية على المنظمة",
+            "en": "A higher monthly electricity bill for the company"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "أثر مالي.",
+            "en": "Financial."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "الضوضاء",
-            "en": "Noise"
+            "ar": "الضوضاء الصادرة عن أجهزة التكييف",
+            "en": "Noise from the air conditioners"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الأثر.",
+            "en": "Not the impact."
           }
         }
       ],
@@ -124692,18 +124692,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "cbe9c57c078c88d16474c7a7c2e8bb912dd2da82e8e5a2d321be5cf6df35ae8a"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "284257d92dce871f1cfb95a3da92b3029433505d4c5a1d61c6f06a1db704346c"
       }
     },
     {
@@ -124734,12 +124734,12 @@
         {
           "id": "b",
           "text": {
-            "ar": "للأرشفة",
-            "en": "For archiving"
+            "ar": "للأرشفة والرجوع إليها عند الحاجة",
+            "en": "For archiving and later reference"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Formal."
           }
         },
         {
@@ -124756,12 +124756,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "للحفظ وتقديمها عند التدقيق",
-            "en": "To file and show at audits"
+            "ar": "لحفظها في الملفات وعرضها على المدققين في الزيارات",
+            "en": "To file them and show auditors at visits"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Formal."
           }
         }
       ],
@@ -124772,18 +124772,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "1575275821d81536bf1b08f3426efaabdd3e9b36b383eb5bf08806b2626371e4"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "ca188739ea6a86d323a21f3f884632f1d710e582d921aa0d92c67b66408146f7"
       }
     },
     {
@@ -124803,12 +124803,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "في عرض سنوي",
-            "en": "An annual slide"
+            "ar": "في شريحة سنوية تُعرض في اجتماع الإدارة",
+            "en": "In a yearly slide at the management meeting"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Formal."
           }
         },
         {
@@ -124836,12 +124836,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "في ملف منفصل",
-            "en": "A separate file"
+            "ar": "في ملف منفصل يديره قسم البيئة ويُعرض في التدقيق",
+            "en": "In a separate file run by the environment team for audits"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "نظام موازٍ.",
+            "en": "Parallel."
           }
         }
       ],
@@ -124852,18 +124852,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "c6dd78e14975b29cc18d7c3eb745086c2c163d26f04bad190784e6229a1b263c"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "cfd9b3acc2a172d5a65c88e26b49df3509553bcbbe748f1f8b6337bfba67562a"
       }
     },
     {
@@ -124883,19 +124883,19 @@
         {
           "id": "a",
           "text": {
-            "ar": "بالشعارات",
-            "en": "Slogans"
+            "ar": "بالشعارات والملصقات البيئية في الممرات والمكاتب ومشاركة الإدارة في المناسبات",
+            "en": "Through slogans, posters in corridors and offices and joining events"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Cosmetic."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "بإدراج الاعتبارات البيئية في قرارات الاستثمار والشراء",
-            "en": "By including environmental factors in investment and purchasing decisions"
+            "ar": "بإدراج البيئة في قرارات الاستثمار والشراء",
+            "en": "By weighing the environment in investment and buying"
           },
           "why": {
             "ar": "صحيح.",
@@ -124916,12 +124916,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "بتفويض كل شيء",
-            "en": "Delegating all"
+            "ar": "بتفويض كل المسؤولية لمدير البيئة",
+            "en": "By delegating all to the environment manager"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "تفويض.",
+            "en": "Delegation."
           }
         }
       ],
@@ -124932,18 +124932,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "3e1d9308096aa36bd8c0f21981613788628c8a50af657e50db26a998a35a9224"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "3018506ea4ab5b8ce22296baa633c2a37533613abeeb2b8373cc05f7a71424c8"
       }
     },
     {
@@ -124963,12 +124963,12 @@
         {
           "id": "a",
           "text": {
-            "ar": "شروط الدفع والسلامة العامة فقط",
-            "en": "Only payment terms and general safety"
+            "ar": "شروط الدفع وقواعد السلامة العامة فقط عند دخول الموقع",
+            "en": "Only payment terms and general safety rules for entering site"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
@@ -124985,19 +124985,19 @@
         {
           "id": "c",
           "text": {
-            "ar": "المواعيد فقط",
-            "en": "Dates only"
+            "ar": "مواعيد العمل وتواريخ تسليم الأعمال فقط حسب العقد",
+            "en": "Only working hours and delivery dates per the contract"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "الجوانب المهمة في عملهم والضوابط المطلوبة والالتزامات ذات الصلة",
-            "en": "Significant aspects in their work, required controls and relevant obligations"
+            "ar": "الجوانب المهمة في عملهم وضوابطها والتزاماتها",
+            "en": "Their work's significant aspects, controls and obligations"
           },
           "why": {
             "ar": "صحيح.",
@@ -125012,18 +125012,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "f36fc7b014305065656df91085ec3bf3180798d39e78220c5372160cc074f50a"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "803fc7244e0dce718204a1a99cb91391b5f4ee7968bf0bfd6db4b856f8fa009c"
       }
     },
     {
@@ -125043,8 +125043,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "الاستجابة السريعة لاحتواء الانسكاب قبل وصوله للتربة أو الصرف",
-            "en": "Rapid response to contain spills before reaching soil or drains"
+            "ar": "احتواء الانسكاب بسرعة قبل التربة أو الصرف",
+            "en": "Containing spills fast before soil or drains"
           },
           "why": {
             "ar": "صحيح.",
@@ -125065,23 +125065,23 @@
         {
           "id": "c",
           "text": {
-            "ar": "الجرد",
-            "en": "Inventory"
+            "ar": "جرد المواد الكيميائية في المستودع بشكل دوري",
+            "en": "Periodic chemical stock counts"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس الغرض.",
+            "en": "Not the purpose."
           }
         },
         {
           "id": "d",
           "text": {
-            "ar": "استيفاء قائمة التحقق في التدقيق",
-            "en": "Satisfying the audit checklist"
+            "ar": "استيفاء قائمة التحقق في التدقيق القادم ووجود الحقيبة في مكانها",
+            "en": "Meeting the audit checklist and having the kit in its place"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "شكلي.",
+            "en": "Formal."
           }
         }
       ],
@@ -125092,18 +125092,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "0c31542c15aa5ba59564ee08d43c58f3df4ffc6c212f7e830862322376ffa48b"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "b183ec80dcfd2c839e1fe4e246730aca4921b17f609892e806eed4152ed80cb1"
       }
     },
     {
@@ -125123,8 +125123,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "مقبول",
-            "en": "Acceptable"
+            "ar": "مقبول إذا وافق مدير البيئة",
+            "en": "Acceptable if the manager agrees"
           },
           "why": {
             "ar": "خطأ.",
@@ -125134,8 +125134,8 @@
         {
           "id": "b",
           "text": {
-            "ar": "خلط بين الامتثال والأهمية؛ الجانب قد يكون مهمًا وإن كان مضبوطًا",
-            "en": "Confuses compliance with significance; an aspect can be significant even when controlled"
+            "ar": "خلط بين الامتثال والأهمية؛ المضبوط قد يظل مهمًا",
+            "en": "It confuses compliance with significance; controlled can still matter"
           },
           "why": {
             "ar": "صحيح.",
@@ -125156,12 +125156,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "صحيح لأن الامتثال يلغي الأهمية",
-            "en": "Correct because compliance removes significance"
+            "ar": "صحيح لأن الامتثال يزيل الأهمية ويكفي ضبط الجانب حتى يُستبعد من القائمة",
+            "en": "Correct, since compliance removes significance and control is enough to drop it"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "خلط.",
+            "en": "Confused."
           }
         }
       ],
@@ -125172,18 +125172,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "cdcef3e0589a7d62b086cd67e0dd0c6d589798a805e7d182c51c7f3eff070a1d"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "a4417ef6f5be19d22bbc24460542308adc692eb890cd007708f560e0c3749cc8"
       }
     },
     {
@@ -125203,8 +125203,8 @@
         {
           "id": "a",
           "text": {
-            "ar": "نعم كلها تصبح ملزمة تلقائيًا",
-            "en": "Yes, all become binding automatically"
+            "ar": "نعم، كل الالتزامات تصبح ملزمة تلقائيًا بمجرد ذكرها في أي وثيقة",
+            "en": "Yes, every commitment binds automatically once named in any document"
           },
           "why": {
             "ar": "خطأ.",
@@ -125214,8 +125214,8 @@
         {
           "id": "b",
           "text": {
-            "ar": "حسب المدقق",
-            "en": "Up to the auditor"
+            "ar": "يحددها المدقق الخارجي في كل زيارة",
+            "en": "The external auditor decides each visit"
           },
           "why": {
             "ar": "خطأ.",
@@ -125225,8 +125225,8 @@
         {
           "id": "c",
           "text": {
-            "ar": "لا؛ تقرر المنظمة أيها تتبنى، إضافة لما هو إلزامي قانونيًا",
-            "en": "No; the organization decides which to adopt, besides legally binding ones"
+            "ar": "لا؛ المنظمة تختار ما تتبناه، إضافة للإلزامي",
+            "en": "No; the organisation picks which to adopt, plus legal ones"
           },
           "why": {
             "ar": "صحيح.",
@@ -125252,18 +125252,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "a61abafc07dfd1893dc75da948ac9f17d994d46285bc1275868af8e1dca68621"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "fd8f3cd1da8efa9495d8304043e1bd7814f1c2e7739c8ae48e876c5dceb163ac"
       }
     },
     {
@@ -125283,23 +125283,23 @@
         {
           "id": "a",
           "text": {
-            "ar": "انتظار التفتيش",
-            "en": "Wait for inspection"
+            "ar": "انتظار زيارة التفتيش القادمة للتأكد",
+            "en": "Wait for the next inspection"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "متأخر.",
+            "en": "Too late."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "إعادة التقييم بعد سنة لمعرفة هل تكررت",
+            "ar": "إعادة التقييم بعد سنة لمعرفة إن كان سيتكرر",
             "en": "Reassess in a year to see if it recurs"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "متأخر.",
+            "en": "Too late."
           }
         },
         {
@@ -125332,18 +125332,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "3a58eea309a1b66b6d1141b1048e402a0d00bcfb2139d5d0048e946deabbfd43"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "d6028668e90efded63720bc90aebcc521a7bc1eb88fb6cb12d84b529a933c51c"
       }
     },
     {
@@ -125375,18 +125375,18 @@
           "id": "b",
           "text": {
             "ar": "تركه كما هو",
-            "en": "Leave it"
+            "en": "Leave it as is"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "لا تحسين.",
+            "en": "No improvement."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "خفض النفايات المرسلة للمكب لكل طن منتج 20% خلال سنة بخطة فصل وإعادة تدوير",
-            "en": "Cut landfill waste per tonne 20% in a year through segregation and recycling"
+            "ar": "خفض نفايات المكب لكل طن 20% خلال سنة",
+            "en": "Cut landfill waste per tonne 20% within a year"
           },
           "why": {
             "ar": "صحيح.",
@@ -125396,12 +125396,12 @@
         {
           "id": "d",
           "text": {
-            "ar": "تقليل النفايات كثيرًا",
-            "en": "Reduce waste a lot"
+            "ar": "تقليل النفايات بشكل كبير في كل الأقسام بمشاركة جميع العاملين",
+            "en": "Cut waste a lot in every department with everyone taking part"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "غير قابل للقياس.",
+            "en": "Not measurable."
           }
         }
       ],
@@ -125412,18 +125412,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "3524789c9abe68e5063ee433531a564ea400879e70365ab0a635b04f49ab9b38"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "70506efc2d48860ba0541ab5fb56ccf3c76541346c130ef755a34579b34e375b"
       }
     },
     {
@@ -125443,30 +125443,30 @@
         {
           "id": "a",
           "text": {
-            "ar": "مشروع واحد",
-            "en": "One project"
+            "ar": "مشروع تحسين واحد كبير",
+            "en": "One big improvement project"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ناقص.",
+            "en": "Incomplete."
           }
         },
         {
           "id": "b",
           "text": {
-            "ar": "تحسين الوثائق كل سنة",
-            "en": "Improving the documents every year"
+            "ar": "تحسين الوثائق كل عام وتحديث الإجراءات لتعكس أحدث متطلبات المواصفة والقوانين",
+            "en": "Improving documents yearly and updating procedures to the latest standard and laws"
           },
           "why": {
-            "ar": "خطأ.",
-            "en": "Wrong."
+            "ar": "ليس المعنى.",
+            "en": "Not the meaning."
           }
         },
         {
           "id": "c",
           "text": {
-            "ar": "تعزيز ملاءمة النظام وكفايته وفعاليته لتحسين الأداء البيئي",
-            "en": "Enhancing the system's suitability, adequacy and effectiveness to improve environmental performance"
+            "ar": "تعزيز ملاءمة النظام وكفايته وفعاليته",
+            "en": "Making the system more suitable, adequate and effective"
           },
           "why": {
             "ar": "صحيح.",
@@ -125492,18 +125492,18 @@
       },
       "reference": "SRC-CIA-ISO",
       "weight": 1,
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "governance": {
         "content_status": "published",
         "content_source": "owner",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "reviewer": "مدثر سلامه",
-        "review_date": "2026-12-06",
+        "review_date": "2026-12-12",
         "drafted_by": "ai_draft",
         "approval_basis": "owner_approval_after_ai_prereview",
-        "change_note": "Phase 20 depth pilot: lessons and question bank written by AI on the owner's request in conversation (6 Dec 2026), checked by the AI pre-review (structure, bilingual text, no standard text, no certification claims) and published on the platform owner's approval; not an independent expert review.",
-        "approved_hash": "0544b4fbe803c99b07395f50679597a74e9ea12cbd7cfbe0336346d5ae160df9"
+        "change_note": "Phase 24 CMQ/OE mock in the 2026 exam format, on the owner's request in conversation (12 Dec 2026): \"implement the whole plan and publish the page\". New questions written by AI, checked by the AI pre-review and published on the platform owner's approval; not an independent expert review and not ASQ exam questions.",
+        "approved_hash": "578c6a890ed5d2c933a0b0c267e93e835258544603fecebeeaf2a3e40d9f1cad"
       }
     },
     {
