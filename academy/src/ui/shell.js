@@ -105,6 +105,10 @@ export function renderShell(ctx, { currentPath, crumbs }) {
       /* Phase 14: the account entry exists only when the owner configured a backend (signed-out mode is unchanged otherwise). */
       ctx.backend ? h('li', null, h('a', { href: '#/account', dataset: { nav: 'account' }, 'aria-current': currentPath === '/account' ? 'page' : null }, icon('lock'), ' ',
         session.signedIn ? t('p14.account.menuSignedIn', { name: session.user.display_name || session.user.email }) : t('p14.account.menuSignIn'))) : null,
+      /* Phase 25: without the Academy's own API, progress is saved to the platform account when signed in there. */
+      !ctx.backend ? h('li', { class: 'cloud-state', dataset: { cloud: ctx.cloudEmail ? 'on' : 'off' } }, ctx.cloudEmail
+        ? h('span', { class: 'note' }, icon('check'), ' ', t('p25.cloud.on', { email: ctx.cloudEmail }))
+        : h('a', { href: ctx.config.platformBase + '?signin=1', dataset: { nav: 'cloud-signin' } }, icon('lock'), ' ', t('p25.cloud.signIn'))) : null,
       user.map(e => h('li', null, navLink(e, ctx, currentPath, ''))))));
   popover({ btn: userBtn, panel: userPanel });
 

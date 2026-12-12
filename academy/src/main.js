@@ -52,6 +52,8 @@ import { companyView, companyPlanPrintView } from './views/company.js';
 import { interviewView } from './views/coach.js';
 /* Phase 14: accounts, server records, administration (active only when config.backend.apiBase is set). */
 import { ApiClient, ServerAdapter, SyncedAdapter } from './data/adapters/server.js';
+import { CloudMirrorAdapter } from './data/adapters/cloud-mirror.js';
+import { hubClient, hubSessionStored } from './data/adapters/hub-cloud.js';
 import { AccountSession } from './session/account-session.js';
 import { accountView, moveRecordsView, companyLiveView } from './views/account.js';
 import { adminView } from './views/admin.js';
@@ -172,7 +174,17 @@ async function boot() {
     local: new LocalStorageAdapter({ storage, userId: session.user.id }), server: new ServerAdapter({ api }),
     onChange: analytics ? (c, before, after) => analytics.push(eventsFromChange(c, before, after)) : null,
     onStatus: s => { document.documentElement.dataset.sync = s; } }) : null;
-  const userAdapter = synced || (storage ? new LocalStorageAdapter({ storage, userId: session.user.id }) : new MemoryAdapter());
+  /* Phase 25 (owner, 12 Dec 2026: start with free hosting): without the Academy's own API, a learner signed in on the platform
+     keeps their progress in their platform account (the free Supabase project the hub already uses). Pulled once before the
+     first page, then each change is sent a moment after it is saved. Signed out, nothing changes. */
+  const hubUser = async () => { try { const c = await hubClient(); const { data } = c ? await c.auth.getSession() : { data: null }; return data?.session?.user || null; } catch { return null; } };
+  const cloudMirror = !api && storage && hubSessionStored(storage) ? new CloudMirrorAdapter({
+    local: new LocalStorageAdapter({ storage, userId: session.user.id }), client: () => hubClient().catch(() => null),
+    userId: async () => (await hubUser())?.id || null,
+    onStatus: s => { document.documentElement.dataset.cloud = s; } }) : null;
+  if (cloudMirror) await Promise.race([cloudMirror.pull(), new Promise(r => setTimeout(r, 5000))]);
+  const cloudAccount = cloudMirror && cloudMirror.state !== 'signed_out' ? await Promise.race([hubUser(), new Promise(r => setTimeout(() => r(null), 3000))]) : null;
+  const userAdapter = synced || cloudMirror || (storage ? new LocalStorageAdapter({ storage, userId: session.user.id }) : new MemoryAdapter());
   const content = new StaticJsonAdapter({ base: './data/seed' });
   const competencyContent = new StaticJsonAdapter({ base: './data/seed/competency' });
   const guideContent = new StaticJsonAdapter({ base: './data/guides' });
@@ -192,6 +204,8 @@ async function boot() {
     config, i18n, session, taxonomies, userAdapter, nav: navDoc.items, split,
     /* Phase 14: the API client (null without a backend), the synced adapter (null signed out), the device's signed-out records. */
     api, synced, analytics, backend: !!api,
+    /* Phase 25: progress saved to the platform account (null signed out); cloudEmail names the account in the menu. */
+    cloud: cloudMirror, cloudEmail: cloudAccount?.email || null,
     deviceAdapter: storage ? new LocalStorageAdapter({ storage, userId: 'local' }) : null,
     track: (name, dim) => analytics?.push([{ name, dim }]),
     platformSystems: {},

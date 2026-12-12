@@ -436,3 +436,6 @@ html[dir="rtl"] .lo-item a[aria-current="page"] { box-shadow: inset -3px 0 0 var
 .termlist .term-ar { color: var(--muted); font-weight: 500; }
 .termlist dt .term-ar::before { content: "· "; }
 .termlist dd { margin: var(--s-1) 0 0; font-size: var(--fs-sm); line-height: 1.7; }
+/* Phase 25: cloud progress line in the account menu */
+.pop-user .cloud-state { border-block-start: 1px solid var(--line); margin-block-start: var(--s-2); padding-block-start: var(--s-2); font-size: var(--fs-sm); }
+.pop-user .cloud-state .note { display: block; padding: var(--s-2) var(--s-3); overflow-wrap: anywhere; }

@@ -5,18 +5,9 @@
  * The library loads only when a learner opens a review action. Row-level security in supabase/019_reviews.sql decides
  * what each person can read or change; this module only calls it.
  */
-const LIB = '../assets/vendor/supabase-2.117.2.js';
-const CFG = '../cloud-config.js';
-const STORAGE_KEY = 'cia-cloud-auth'; // the hub's key (index.html, CLOUD_AUTH)
+import { hubClient } from './hub-cloud.js';
 const T = 'cia_review_requests';
 const COLS = 'id, reference, kind, item_id, attempt_id, learner_name, payload, status, reviewer_name, result, created_at, assigned_at, completed_at';
-
-function loadScript(src) {
-  return new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = new URL(src, location.href).href; s.async = true;
-    s.onload = () => res(); s.onerror = () => rej(new Error('offline')); document.head.append(s);
-  });
-}
 
 export class ReviewError extends Error { constructor(code, cause) { super(code); this.code = code; this.cause = cause; } }
 const codeOf = e => {
@@ -28,21 +19,8 @@ const codeOf = e => {
   return 'failed';
 };
 
-let client = null, loading = null;
-
 export function reviewCloud() {
-  async function sb() {
-    if (client) return client;
-    if (!loading) loading = (async () => {
-      if (!window.CIA_CLOUD) await loadScript(CFG).catch(() => {});
-      const cc = window.CIA_CLOUD || {};
-      if (!cc.url || !cc.key) return null;
-      if (!window.supabase?.createClient) await loadScript(LIB);
-      client = window.supabase.createClient(String(cc.url).replace(/\/+$/, ''), cc.key, { auth: { storageKey: STORAGE_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-      return client;
-    })().catch(e => { loading = null; throw new ReviewError('offline', e); });
-    return loading;
-  }
+  const sb = () => hubClient().catch(e => { throw new ReviewError('offline', e); });
   const need = async () => { const c = await sb(); if (!c) throw new ReviewError('off'); return c; };
   const run = async p => { const { data, error } = await p; if (error) throw new ReviewError(codeOf(error), error); return data; };
   const rpc = async (fn, args) => run((await need()).rpc(fn, args));

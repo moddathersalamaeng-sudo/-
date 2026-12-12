@@ -7915,6 +7915,9 @@ if(cloudOn){
   if(/error_description=|error_code=/.test(h)){
     try{ history.replaceState(null, "", location.pathname + location.search + "#home"); }catch(e){}
     setTimeout(() => cloudDialog("expired"), 400);
+  } else if(!localStorage.getItem(CLOUD_AUTH) && /[?&]signin=1(&|$)/.test(location.search)){
+    /* the Academy's "save my progress" link opens the sign-in window here (Phase 25) */
+    setTimeout(() => cloudDialog("signin"), 400);
   } else if(localStorage.getItem(CLOUD_AUTH) || /access_token=/.test(h)){
     cloudLoad().then(() => SB.auth.getSession()).then(({data}) => {
       if(/access_token=/.test(location.hash)) try{ history.replaceState(null, "", location.pathname + location.search + "#home"); }catch(e){}
