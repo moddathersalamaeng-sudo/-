@@ -117,6 +117,32 @@ crs["glossary"] = [{"term": en, "ar": ar, "def": {"ar": dar, "en": den}} for en,
 if content_hash(crs) != before:
     crs["governance"] = gov("1.3.0", crs.get("governance")); seal(crs)
 
+# ---- 1d. Phase 27 (owner request, 13 Dec 2026): concept blocks whose second paragraph restated the first become one explanation
+import concept_dedupe_a, concept_dedupe_b  # noqa: E402
+DEDUPE = {**concept_dedupe_a.D, **concept_dedupe_b.D}
+deduped = 0
+for crs_ in courses.values():
+    before_ = content_hash(crs_); hit = False
+    for m in crs_.get("modules") or []:
+        for l in m.get("lessons") or []:
+            if l["id"] not in DEDUPE: continue
+            ar, en = DEDUPE[l["id"]]
+            for b in l["content_blocks"]:
+                if b["type"] == "concept":
+                    b["text"] = {**b["text"], "ar": ar, "en": en}; hit = True
+            deduped += 1
+    if hit and content_hash(crs_) != before_:
+        parts = ((crs_.get("governance") or {}).get("version") or crs_.get("version") or "1.0.0").split(".")
+        nv = f"{parts[0]}.{int(parts[1]) + 1}.0"
+        drafted = (crs_.get("governance") or {}).get("drafted_by")
+        crs_["governance"] = gov(nv, crs_.get("governance"))
+        if drafted: crs_["governance"]["drafted_by"] = drafted
+        crs_["governance"]["review_date"] = "2026-12-13"
+        crs_["governance"]["change_note"] = ("Phase 27: lesson explanations that repeated themselves merged into one, on the owner's request in conversation "
+            "(13 Dec 2026). Every fact kept once; nothing added. Edited by AI and published on the platform owner's approval; not an independent expert review.")
+        seal(crs_)
+assert deduped == len(DEDUPE), (deduped, len(DEDUPE))
+
 final_id = courses[COURSE].get("assessments", {}).get("final")
 if final_id in asms:
     f = asms[final_id]
@@ -166,4 +192,4 @@ D["questions"]["items"] = list(qs.values()); D["assessments"]["items"] = list(as
 for nme in ("questions", "assessments", "courses"):
     p = P[nme]; raw = p.read_text(encoding="utf-8")
     p.write_text(json.dumps(D[nme], ensure_ascii=False, indent=2) + "\n" if raw.lstrip().startswith("{\n") else json.dumps(D[nme], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"Phase 24: {len(new_ids)} new questions, {fixed} older items with stronger wrong options, {focused} lessons with an exam-focus block; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
+print(f"Phase 24: {deduped} lesson explanations de-duplicated; {len(new_ids)} new questions, {fixed} older items with stronger wrong options, {focused} lessons with an exam-focus block; {MOCK_ID}: {SIZE} of {len(bok)} questions, by area {dict(sorted(count.items()))}")
