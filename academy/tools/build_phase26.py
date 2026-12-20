@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Phase 26 builder: finished feedback for the question bank (idempotent). Run on the current seed, then build_phase10a.mjs.
+
+Reads the reviewed feedback files in tools/phase26/feedback/*.jsonl, one JSON object per question:
+  {"id": ..., "explanation": {"ar","en"}?, "why": {"<letter>": {"ar","en"}}?, "replace": {"<letter>": {"ar","en","why_ar","why_en"}}?}
+and applies them to data/seed/questions.json:
+  1. explanation  - a full explanation replaces a one-to-three-word one;
+  2. why          - a specific reason replaces "غير صحيح."-style feedback on a wrong option;
+  3. replace      - a one-word filler distractor becomes a plausible same-domain misconception (never the correct option,
+                    never a duplicate of another option).
+The answer key and the option order are never changed. A changed question gets a patch version, a Phase 26 change note and
+a fresh approved_hash (owner approval after the AI pre-review, as in Phases 20-25; not an independent expert review).
+CIA-original wording; no standard, PMBOK, PMI, ASQ or award-body text reproduced.
+
+  python3 tools/build_phase26.py            # apply
+  python3 tools/build_phase26.py --check    # report only
+"""
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from review_hash import content_hash  # noqa: E402
+
+TODAY = "2026-12-20"
+OWNER = "مدثر سلامه"
+NOTE = ("Phase 26 feedback: full explanations, a specific reason for every wrong option and plausible replacements for one-word "
+        "filler distractors, written by AI on the owner's request in conversation (17 Dec 2026: \"finish everything, fully and "
+        "professionally\"), checked by the AI pre-review and published on the platform owner's approval; not an independent "
+        "expert review. Answer keys unchanged.")
+GENERIC = {"غير صحيح.", "خطأ.", "خيار غير صحيح.", "ناقص.", "غير مرتبط.", "غير ذي صلة.", ""}
+BANNED = ("غير صحيح", "خطأ.", "إجابة خاطئة")
+QP = ROOT / "data" / "seed" / "questions.json"
+FB = ROOT / "tools" / "phase26" / "feedback"
+
+
+def keyset(q):
+    k = q.get("correct_answer")
+    return set(k) if isinstance(k, list) else {k}
+
+
+def bump(v):
+    p = (v or "1.0.0").split(".")
+    while len(p) < 3:
+        p.append("0")
+    p[2] = str(int(p[2]) + 1) if p[2].isdigit() else "1"
+    return ".".join(p[:3])
+
+
+def ok_text(t):
+    return isinstance(t, str) and len(t.strip()) >= 3
+
+
+def main(check=False):
+    data = json.loads(QP.read_text(encoding="utf-8"))
+    qs = {q["id"]: q for q in data["items"]}
+    stats = {"questions": 0, "explanations": 0, "whys": 0, "replacements": 0, "skipped": []}
+    for f in sorted(FB.glob("*.jsonl")):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            fb = json.loads(line)
+            q = qs.get(fb.get("id"))
+            if not q or not q.get("options"):
+                stats["skipped"].append(f"{f.name}:{n} unknown id {fb.get('id')}")
+                continue
+            ks, opts = keyset(q), {o["id"]: o for o in q["options"]}
+            before = content_hash(q)
+            e = fb.get("explanation")
+            if e and ok_text(e.get("ar")) and ok_text(e.get("en")) and len(q.get("explanation", {}).get("ar", "").split()) <= 3:
+                q["explanation"] = {"ar": e["ar"].strip(), "en": e["en"].strip()}
+                stats["explanations"] += 1
+            for letter, r in (fb.get("replace") or {}).items():
+                o = opts.get(letter)
+                if not o or letter in ks or not all(ok_text(r.get(k)) for k in ("ar", "en", "why_ar", "why_en")):
+                    stats["skipped"].append(f"{fb['id']} replace {letter}")
+                    continue
+                others = {x["text"]["ar"].strip() for x in q["options"] if x["id"] != letter}
+                if r["ar"].strip() in others or len(o["text"]["ar"].split()) > 1:
+                    stats["skipped"].append(f"{fb['id']} replace {letter} (duplicate or not a one-word option)")
+                    continue
+                o["text"] = {"ar": r["ar"].strip(), "en": r["en"].strip()}
+                o["why"] = {"ar": r["why_ar"].strip(), "en": r["why_en"].strip()}
+                stats["replacements"] += 1
+            for letter, w in (fb.get("why") or {}).items():
+                o = opts.get(letter)
+                if not o or letter in ks or not ok_text(w.get("ar")) or not ok_text(w.get("en")) \
+                        or any(b == w["ar"].strip() for b in BANNED):
+                    stats["skipped"].append(f"{fb['id']} why {letter}")
+                    continue
+                if o.get("why", {}).get("ar", "").strip() in GENERIC:
+                    o["why"] = {"ar": w["ar"].strip(), "en": w["en"].strip()}
+                    stats["whys"] += 1
+            if content_hash(q) != before:
+                g = q.setdefault("governance", {})
+                g.update({"content_status": "published", "content_source": "owner", "version": bump(g.get("version")),
+                          "reviewer": OWNER, "review_date": TODAY, "approval_basis": "owner_approval_after_ai_prereview",
+                          "change_note": NOTE})
+                g.setdefault("drafted_by", "ai_draft")
+                g["approved_hash"] = content_hash(q)
+                stats["questions"] += 1
+    # invariants
+    for q in data["items"]:
+        if q.get("options"):
+            t = [o["text"]["ar"].strip() for o in q["options"]]
+            assert len(t) == len(set(t)), f"duplicate option text in {q['id']}"
+    print(json.dumps({k: (v if k != "skipped" else len(v)) for k, v in stats.items()}, ensure_ascii=False))
+    for s in stats["skipped"][:40]:
+        print("  skipped:", s)
+    if not check:
+        QP.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main("--check" in sys.argv)
