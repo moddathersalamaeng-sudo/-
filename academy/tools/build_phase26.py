@@ -49,7 +49,55 @@ def ok_text(t):
     return isinstance(t, str) and len(t.strip()) >= 3
 
 
+# Arabic language pass: exact fixes found by the Phase 26 scan (terminology and a doubled word).
+TEXT_FIXES = {
+    "courses.json": [("الأطراف المهتمة", "الأطراف المعنية")],
+    "knowledge-articles.json": [("التفكير المبني على المخاطر", "التفكير القائم على المخاطر")],
+    "questions.json": [("كيف يربط قائد الجودة الجودة بالإدارة العليا؟", "كيف يربط قائد الجودة أولويات الجودة بالإدارة العليا؟")],
+}
+
+
+def fix_strings(x, pairs):
+    if isinstance(x, dict):
+        return {k: (fix_strings(v, pairs) if k != "governance" else v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [fix_strings(v, pairs) for v in x]
+    if isinstance(x, str):
+        for a, b in pairs:
+            x = x.replace(a, b)
+    return x
+
+
+def reseal(rec):
+    g = rec.get("governance")
+    if isinstance(g, dict) and g.get("approved_hash") and g["approved_hash"] != content_hash(rec):
+        g.update({"version": bump(g.get("version")), "review_date": TODAY, "change_note": NOTE})
+        g["approved_hash"] = content_hash(rec)
+
+
+def language_pass(check):
+    n = 0
+    for name, pairs in TEXT_FIXES.items():
+        p = ROOT / "data" / "seed" / name
+        raw = p.read_text(encoding="utf-8")
+        nl = "\n" if raw.endswith("\n") else ""
+        d = json.loads(raw)
+        items = d.get("items") if isinstance(d, dict) else None
+        if not isinstance(items, list):
+            continue
+        for i, rec in enumerate(items):
+            new = fix_strings(rec, pairs)
+            if new != rec:
+                reseal(new)
+                items[i] = new
+                n += 1
+        if not check:
+            p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + nl, encoding="utf-8")
+    print(json.dumps({"language_fixes_records": n}))
+
+
 def main(check=False):
+    language_pass(check)
     data = json.loads(QP.read_text(encoding="utf-8"))
     qs = {q["id"]: q for q in data["items"]}
     stats = {"questions": 0, "explanations": 0, "whys": 0, "replacements": 0, "skipped": []}
