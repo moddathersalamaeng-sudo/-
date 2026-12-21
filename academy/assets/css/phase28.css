@@ -10,26 +10,26 @@
   background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
   background-size: 44px 44px; mask-image: linear-gradient(180deg, #000 30%, transparent 100%); }
 .home-band::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.band-inner { position: relative; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem);
+.band-inner { position: relative; padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem); row-gap: var(--s-4);
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .band-text .eyebrow { color: var(--gold); display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 600; letter-spacing: .02em; }
-.band-text h1 { color: #fff; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.25; margin: var(--s-3) 0 var(--s-4); }
+.band-text h1 { color: #fff; font-size: clamp(1.75rem, 2.6vw, 2.3rem); line-height: 1.25; margin: var(--s-2) 0 var(--s-3); }
 .band-text h1 em { font-style: normal; color: var(--gold); }
-.band-text .lede { color: var(--on-navy-soft); font-size: var(--fs-lg); max-inline-size: 34rem; }
-.band-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-block: var(--s-5) var(--s-5); }
+.band-text .lede { color: var(--on-navy-soft); font-size: 1.0625rem; max-inline-size: 34rem; margin: 0; }
+.band-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-block: var(--s-4) var(--s-4); }
 .band-cta .btn { min-block-size: 3rem; padding-inline: var(--s-5); font-weight: 700; display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; }
 .btn-gold { background: var(--gold); color: var(--navy); border: 1px solid var(--gold); border-radius: var(--r-md); }
 .btn-gold:hover { background: #D4B272; }
 .btn-ghost-light { background: rgba(255, 255, 255, .04); color: #fff; border: 1px solid rgba(255, 255, 255, .45); border-radius: var(--r-md); }
 .btn-ghost-light:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
 .band-cta .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.hero-stats { list-style: none; margin: 0; padding: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); border-block-start: 1px solid rgba(255, 255, 255, .14); }
-.hero-stats li { display: grid; gap: 2px; }
-.hero-stats strong { font-family: var(--font-latin-display, Georgia, serif); font-size: 1.6rem; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero-stats { list-style: none; margin: 0; padding: var(--s-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); border-block-start: 1px solid rgba(255, 255, 255, .14); }
+.hero-stats li { display: flex; align-items: baseline; gap: var(--s-2); }
+.hero-stats strong { font-family: var(--font-latin-display, Georgia, serif); font-size: 1.4rem; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .hero-stats span { color: var(--on-navy-soft); font-size: var(--fs-sm); }
 
 /* Real screens of the academy, stacked like printed pages on a desk. */
-.hero-screens { position: relative; margin: 0; min-block-size: clamp(18rem, 32vw, 26rem); }
+.hero-screens { position: relative; margin: 0; min-block-size: clamp(15rem, 24vw, 19.5rem); }
 .hero-screens .scr { position: absolute; display: block; border-radius: 12px; background: #fff; border: 1px solid rgba(255, 255, 255, .5);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55), 0 10px 20px -10px rgba(0, 0, 0, .35); block-size: auto; }
 .hero-screens .scr-back { inline-size: 92%; inset-block-start: 0; inset-inline-start: 8%; opacity: .97; }
@@ -54,28 +54,60 @@
   .hero-screens .scr-front { inline-size: 62%; }
 }
 
-/* the goal question now sits under the band */
-.home-band + .home-hero { padding-block-start: var(--s-6); }
-.home-hero h2 { margin-block-end: var(--s-2); font-size: clamp(1.5rem, 2.4vw, 2rem); }
+/* the goal question now sits at the foot of the band: four compact doors */
+.home-band.home-hero { padding: 0; }
+.band-goals { grid-column: 1 / -1; padding-block-start: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, .14); }
+.band-goals h2 { color: #fff; font-size: var(--fs-lg); margin: 0 0 var(--s-2); }
+.band-goals h2 span { color: var(--on-navy-soft); font-size: var(--fs-sm); font-weight: 400; margin-inline-start: var(--s-2); }
+.band-goals .goal-cards { margin: 0; gap: var(--s-3); }
+.band-goals .goal-card { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--s-3); row-gap: 0; padding: var(--s-2) var(--s-3);
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-block-start: 3px solid var(--gold); color: #fff; }
+.band-goals .goal-card:hover { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .35); box-shadow: none; }
+.band-goals .goal-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.band-goals .goal-card .gi { grid-row: 1 / span 3; inline-size: 2.4rem; block-size: 2.4rem; background: rgba(198, 161, 91, .18); color: var(--gold); }
+.band-goals .goal-card strong { font-size: var(--fs-md); color: #fff; }
+.band-goals .goal-card span:not(.gi):not(.go) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.band-goals .goal-card { position: relative; grid-template-rows: auto auto; }
+.band-goals .goal-card .gi { grid-row: 1 / span 2; }
+.band-goals .goal-card .go { color: var(--gold); font-size: var(--fs-sm); margin: 0; }
 
-/* ---------- Home: meet the instructor ---------- */
-.meet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
-  background: var(--surface); border: 1px solid var(--line); border-block-start: 4px solid var(--gold); border-radius: var(--r-lg, 16px);
-  padding: clamp(1.5rem, 4vw, 2.5rem); }
-.meet-photo { inline-size: clamp(9rem, 16vw, 13rem); block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
-  border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--gold), 0 16px 32px -16px rgba(11, 30, 61, .45); }
-.meet-body .eyebrow { color: var(--accent-ink); margin: 0; }
-.meet-body h2 { margin: var(--s-1) 0 var(--s-1); }
-.meet-role { color: var(--accent-ink); font-weight: 600; margin-block-start: 0; }
-.meet-facts { list-style: none; padding: 0; margin: var(--s-4) 0 var(--s-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
-.meet-facts li { display: grid; gap: 2px; padding: var(--s-3); background: var(--surface-2); border-radius: var(--r-md); }
-.meet-facts strong { font-family: var(--font-latin-display, Georgia, serif); font-size: 1.5rem; color: var(--ink); line-height: 1.1; }
-.meet-facts span { font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.45; }
-.meet .btn { display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; }
-@media (max-width: 800px) {
-  .meet { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
-  .meet-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: start; inline-size: 100%; }
+/* ---------- Home: meet the instructor (compact: photo, name and role, one line of record, the facts in a row) ---------- */
+.meet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) clamp(1.25rem, 3vw, 2.25rem); align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: var(--r-lg);
+  padding: var(--s-5) clamp(1.25rem, 3vw, 2rem); }
+.meet-photo { inline-size: 8.5rem; block-size: 8.5rem; object-fit: cover; border-radius: 50%; grid-row: span 2;
+  border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--gold), 0 12px 24px -12px rgba(11, 30, 61, .45); }
+.meet-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-5); align-items: start; }
+.meet-body > .eyebrow, .meet-body > h2, .meet-body > .meet-role, .meet-body > p:not(.eyebrow):not(.meet-role), .meet-facts { grid-column: 1; }
+.meet-body .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; white-space: nowrap; }
+.meet-body .eyebrow { color: var(--accent-ink); margin: 0; font-size: var(--fs-sm); }
+.meet-body h2 { margin: 0; font-size: var(--fs-xl); }
+.meet-role { color: var(--accent-ink); font-weight: 600; margin: 0 0 var(--s-2); }
+.meet-body > p:not(.eyebrow):not(.meet-role) { margin: 0; color: var(--ink-soft); font-size: var(--fs-sm); max-inline-size: 60rem; }
+.meet-facts { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.meet-facts li { display: flex; align-items: baseline; gap: var(--s-2); }
+.meet-facts strong { direction: ltr; unicode-bidi: isolate; font-family: var(--font-latin-display, Georgia, serif); font-size: 1.35rem; color: var(--ink); line-height: 1.1; }
+.meet-facts span { font-size: var(--fs-sm); color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .meet { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; border-inline-start-width: 1px; border-block-start: 4px solid var(--gold); }
+  .meet-photo { grid-row: auto; inline-size: 7rem; block-size: 7rem; }
+  .meet-body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .meet-body .btn { grid-column: 1; grid-row: auto; margin-block-start: var(--s-4); white-space: normal; }
+  .meet-facts { justify-content: center; }
 }
+
+/* shorter covers on the home page, so the page stays about three screens long */
+.home .acad-tile .cover { aspect-ratio: 16 / 4.6; overflow: hidden; }
+.home .feat-card .cover { aspect-ratio: 16 / 6; }
+.home .how-steps li { padding-block: var(--s-3); }
 
 /* ---------- Icons: Lucide draws on a 24 grid with 2px strokes; 1.75 reads cleaner at our sizes ---------- */
 .ico { flex: none; }
+.home .section { margin-block: var(--s-5); }
+@media (min-width: 901px) { .meet-photo { inline-size: 7.5rem; block-size: 7.5rem; } }
+@media (max-width: 600px) {
+  .band-goals h2 span { display: block; margin: var(--s-1) 0 0; }
+  .band-goals .goal-card { column-gap: var(--s-2); }
+  .band-goals .goal-card .gi { inline-size: 2rem; block-size: 2rem; }
+  .band-goals .goal-card strong { font-size: var(--fs-sm); }
+}

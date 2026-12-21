@@ -57,7 +57,15 @@ export function homeView(ctx) {
     h('img', { class: 'scr scr-fig', src: `./assets/img/screens/fig-${lang}.webp`, alt: '', width: 760, height: 537, decoding: 'async' }),
     h('img', { class: 'scr scr-front', src: `./assets/img/screens/kc-${lang}.webp`, alt: '', width: 760, height: 720, decoding: 'async' }),
     h('figcaption', null, icon('eye'), ' ', t('p28.screens.note')));
-  const band = h('section', { class: 'home-band', 'aria-labelledby': 'band-h' },
+  const goals = h('div', { class: 'band-goals', role: 'group', 'aria-labelledby': 'goal-h' },
+    h('h2', { id: 'goal-h' }, t('x10a.home.question'), ' ', h('span', null, t('x10a.home.lede'))),
+    dataRegion({ t, load: () => data, render: ({ learner }) => h('ul', { class: 'goal-cards' }, GOALS.map(g => h('li', null,
+      h('a', { class: 'goal-card', href: goalHref(g, learner.profile), dataset: { goal: g } },
+        h('span', { class: 'gi' }, icon(GOAL_ICON[g])),
+        h('strong', null, t('x10a.goal.' + g + '.t')),
+        h('span', null, t('x10a.goal.' + g + '.d')),
+        h('span', { class: 'go' }, t(learner.profile?.target_role ? 'x10a.goal.open' : 'x10a.goal.start'), ' ', icon('chevron')))))) }));
+  const band = h('section', { class: 'home-band home-hero', 'aria-labelledby': 'band-h' },
     h('div', { class: 'band-inner' },
       h('div', { class: 'band-text' },
         h('p', { class: 'eyebrow' }, icon('award'), ' ', t('app.name')),
@@ -67,19 +75,8 @@ export function homeView(ctx) {
           h('a', { class: 'btn btn-gold', href: '#/assessments', dataset: { action: 'hero-readiness' } }, icon('gauge'), ' ', t('p28.hero.cta1')),
           h('a', { class: 'btn btn-ghost-light', href: '#/academy/courses' }, icon('book'), ' ', t('p28.hero.cta2'))),
         stats),
-      screens));
-
-  const goals = h('section', { class: 'home-hero', 'aria-labelledby': 'goal-h' },
-    h('div', { class: 'hero-top' },
-      h('div', null,
-        h('h2', { id: 'goal-h' }, t('x10a.home.question')),
-        h('p', { class: 'lede' }, t('x10a.home.lede')))),
-    dataRegion({ t, load: () => data, render: ({ learner }) => h('ul', { class: 'goal-cards' }, GOALS.map(g => h('li', null,
-      h('a', { class: 'goal-card', href: goalHref(g, learner.profile), dataset: { goal: g } },
-        h('span', { class: 'gi' }, icon(GOAL_ICON[g])),
-        h('strong', null, t('x10a.goal.' + g + '.t')),
-        h('span', null, t('x10a.goal.' + g + '.d')),
-        h('span', { class: 'go' }, t(learner.profile?.target_role ? 'x10a.goal.open' : 'x10a.goal.start'), ' ', icon('chevron')))))) }));
+      screens,
+      goals));
 
   /* Phase 28: who teaches here — a named person with a face and a record is what makes a training site credible. */
   const coach = h('section', { class: 'section meet', 'aria-labelledby': 'meet-h', dataset: { meet: 'instructor' } },
@@ -137,5 +134,5 @@ export function homeView(ctx) {
   /* Phase 12B (L-B5): the readiness band — its own region, so the rest of the page never waits for the assessment list. */
   const readiness = dataRegion({ t, load: async () => { const d = await data; const assessments = await ctx.repos.assessments.listVisible(ctx.session.roles).catch(() => []); return { ...d, assessments }; },
     render: ({ content, assessments }) => readinessBand(ctx, { courses: content.courses, assessments }, null) || h('span', { hidden: true }) });
-  return h('div', { class: 'home' }, band, goals, cont, how, readiness, academies, coach, featured);
+  return h('div', { class: 'home' }, band, cont, how, readiness, academies, coach, featured);
 }
