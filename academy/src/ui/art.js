@@ -170,7 +170,7 @@ export function academyBanner(family, iconName, seed = family) {
   svg.appendChild(el('rect', { width: 1200, height: 300, fill: `url(#${gid}g)` }));
   svg.appendChild(el('rect', { width: 1200, height: 300, fill: `url(#${gid}p)` }));
   for (let i = 0; i < 6; i++) svg.appendChild(el('circle', { cx: 980, cy: 150, r: 40 + i * 38, fill: 'none', stroke: i % 2 ? fam.hue : '#C6A15B', 'stroke-opacity': 0.5 - i * 0.07, 'stroke-width': 1.5 }));
-  const g = el('g', { transform: 'translate(926 96) scale(4.5)' }, el('path', { d: iconPath(iconName), fill: 'none', stroke: '#F7F5F0', 'stroke-width': 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9 }));
+  const g = el('g', { class: 'banner-icon', transform: 'translate(926 96) scale(4.5)' }, el('path', { d: iconPath(iconName), fill: 'none', stroke: '#F7F5F0', 'stroke-width': 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9 }));
   svg.appendChild(g);
   svg.appendChild(el('path', { d: 'M0 292 Q 560 250 1200 286', fill: 'none', stroke: '#C6A15B', 'stroke-width': 2, opacity: 0.55 }));
   return svg;

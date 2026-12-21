@@ -40,3 +40,12 @@ test('course labels no longer show internal wording', () => {
   assert.notEqual(ar.courses.eyebrow, 'محرك التعلم');
   assert.notEqual(en.courses.eyebrow, 'Learning engine');
 });
+
+test('academy pages: real training photos from the owner, with alt text and captions in both languages', () => {
+  const land = read('src/ui/landing.js');
+  for (const ph of ['training-iso14001', 'training-handover-1', 'training-handover-2']) {
+    assert.ok(land.includes(`'${ph}'`), ph);
+    assert.ok(existsSync(new URL(`assets/img/photos/${ph}.webp`, root)), ph);
+    for (const d of [ar, en]) assert.ok(d.p28.photo[ph].alt && d.p28.photo[ph].cap, ph);
+  }
+});

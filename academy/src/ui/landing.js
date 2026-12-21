@@ -33,11 +33,18 @@ export function orderRoutes(routes, mineId) {
  *   preview, next, routes:{items, card, title, mineId, pendingTitle}, courses:{items, card, title, seeAll, pendingTitle},
  *   certs:{title, body}|null, tools:{title, items:Node[]}, about:string[] }}
  */
+const ACADEMY_PHOTO = { iso: 'training-iso14001', quality: 'training-handover-1', pmi: 'training-handover-2' };
+
 export function academyLanding(ctx, o) {
   const { t, i18n } = ctx;
   const p = o.prefix;
   const btn = (b, variant) => b ? linkBtn(b.href, b.label, variant, b.action ? { 'data-action': b.action } : {}) : null;
-  const hero = h('header', { class: ['iso-hero', ...(o.heroCls || [o.cls])], dataset: { family: o.family, tpl: 'hero' } }, academyBanner(o.family, o.iconName, o.cls),
+  /* Phase 28: a real photograph from the owner's own training rooms sits where the banner's icon was. */
+  const ph = ACADEMY_PHOTO[o.key];
+  const photo = ph ? h('figure', { class: 'hero-photo', dataset: { photo: ph } },
+    h('img', { src: `./assets/img/photos/${ph}.webp`, alt: t('p28.photo.' + ph + '.alt'), width: 960, height: 720, decoding: 'async' }),
+    h('figcaption', null, icon('image'), ' ', t('p28.photo.' + ph + '.cap'))) : null;
+  const hero = h('header', { class: ['iso-hero', ...(o.heroCls || [o.cls]), photo && 'has-photo'], dataset: { family: o.family, tpl: 'hero' } }, academyBanner(o.family, o.iconName, o.cls), photo,
     h('p', { class: 'eyebrow' }, icon(o.iconName), ' ', o.eyebrow), h('h1', null, o.title), h('p', null, o.lede),
     o.stats?.length ? h('ul', { class: 'stats', 'aria-label': o.statsLabel }, o.stats) : null,
     h('div', { class: 'btnrow' }, btn(o.primary, 'primary'), btn(o.secondary, 'secondary')));
