@@ -96,6 +96,85 @@ def language_pass(check):
     print(json.dumps({"language_fixes_records": n}))
 
 
+def touch(q, stats):
+    g = q.setdefault("governance", {})
+    g.update({"content_status": "published", "content_source": "owner", "version": bump(g.get("version")),
+              "reviewer": OWNER, "review_date": TODAY, "approval_basis": "owner_approval_after_ai_prereview", "change_note": NOTE})
+    g.setdefault("drafted_by", "ai_draft")
+    g["approved_hash"] = content_hash(q)
+    stats["questions"] += 1
+
+
+TRIAGE = ROOT / "tools" / "phase26" / "triage.jsonl"
+
+
+def apply_triage(qs, stats):
+    """Fixes decided after the independent blind check (tools/phase26/triage.jsonl, reviewed before use)."""
+    if not TRIAGE.exists():
+        return
+    stats.setdefault("triage", {})
+    for line in TRIAGE.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        t = json.loads(line)
+        q = qs.get(t["id"])
+        if not q:
+            continue
+        before = content_hash(q)
+        opts = {o["id"]: o for o in q["options"]}
+        for a in t.get("actions", []):
+            kind = a.get("type")
+            if kind == "rewrite_option" and a.get("opt") in opts and a["opt"] not in keyset(q):
+                if a["ar"].strip() not in {o["text"]["ar"].strip() for o in q["options"] if o["id"] != a["opt"]}:
+                    opts[a["opt"]]["text"] = {"ar": a["ar"].strip(), "en": a["en"].strip()}
+                    opts[a["opt"]]["why"] = {"ar": a["why_ar"].strip(), "en": a["why_en"].strip()}
+            elif kind == "rewrite_prompt":
+                q["prompt"] = {"ar": a["ar"].strip(), "en": a["en"].strip()}
+                q.pop("scenario", None) if a.get("drop_scenario") else None
+            elif kind == "change_key" and a.get("key") in opts:
+                q["correct_answer"] = a["key"]
+                q["explanation"] = {"ar": a["explanation_ar"].strip(), "en": a["explanation_en"].strip()}
+            elif kind == "fix_text":
+                f = a.get("field", "")
+                val = {"ar": a["ar"].strip(), "en": a["en"].strip()}
+                if f == "prompt":
+                    q["prompt"] = val
+                elif f == "explanation":
+                    q["explanation"] = val
+                elif f.startswith("option:") and f[7:] in opts:
+                    opts[f[7:]]["text"] = val
+            else:
+                continue
+            stats["triage"][kind] = stats["triage"].get(kind, 0) + 1
+        if content_hash(q) != before:
+            touch(q, stats)
+
+
+def balance_keys(data, stats):
+    """The CMQ/OE bank added in Phases 22-24 had 53 of its 70 new questions keyed "a". Move the correct option of those
+    questions to a rotating position (b, c, d, a) so the key letter cannot be guessed. Text and reasons move together;
+    option letters stay in display order. Idempotent: a question already balanced is left alone."""
+    targets = sorted(q["id"] for q in data["items"] if q["id"].startswith("Q-CMQOE-PREP-N") and q.get("options"))
+    order = "bcda"
+    by = {q["id"]: q for q in data["items"]}
+    n = 0
+    for i, qid in enumerate(targets):
+        q = by[qid]
+        want = order[i % 4]
+        have = q["correct_answer"]
+        if have != "a" or want == "a":
+            continue
+        o = {x["id"]: x for x in q["options"]}
+        if want not in o:
+            continue
+        for k in ("text", "why"):
+            o[have][k], o[want][k] = o[want][k], o[have][k]
+        q["correct_answer"] = want
+        touch(q, stats)
+        n += 1
+    stats["keys_rebalanced"] = n
+
+
 def main(check=False):
     language_pass(check)
     data = json.loads(QP.read_text(encoding="utf-8"))
@@ -145,6 +224,8 @@ def main(check=False):
                 g.setdefault("drafted_by", "ai_draft")
                 g["approved_hash"] = content_hash(q)
                 stats["questions"] += 1
+    apply_triage(qs, stats)
+    balance_keys(data, stats)
     # invariants
     for q in data["items"]:
         if q.get("options"):
