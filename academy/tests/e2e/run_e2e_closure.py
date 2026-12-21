@@ -126,7 +126,7 @@ with sync_playwright() as p:
     step = page.get_attribute('[data-step="CRS-ISO-READ"]', 'data-status')
     # The Phase 6 path engine marks a step with skip_if_completed as "skipped" once it is completed; both count as done.
     record('learner completes a course: 4 lessons marked, guide panel on the mapped lesson, final passed (100 %), course shows Completed, route step done',
-           panel >= 1 and att and att[-1]['passed'] and att[-1]['score'] == 100 and state[:2] == ['CIA internal course', 'Completed'] and step in ('completed', 'skipped'), f'{panel} {att[-1]["score"] if att else None} {state} {step}')
+           panel >= 1 and att and att[-1]['passed'] and att[-1]['score'] == 100 and state[:2] == ['CIA Academy course', 'Completed'] and step in ('completed', 'skipped'), f'{panel} {att[-1]["score"] if att else None} {state} {step}')
 
     # guide-based course as learner
     go(page, '/academy/courses/pdca-method/L01')
@@ -173,7 +173,7 @@ with sync_playwright() as p:
         offline = get('./academy/sw-probe.txt')
         ctx.set_offline(False)
         record('service worker: hub files stay stale-while-revalidate; Academy files are network-first (new build on the first visit) and still served offline from cache',
-               first == ('v1', 'v1') and second == ('v1', 'v2') and offline == 'v2' and any('1.0.9-2026-12-12-academy' in k for k in version), f'{version} {first} {second} {offline}')
+               first == ('v1', 'v1') and second == ('v1', 'v2') and offline == 'v2' and any('1.1.0-2026-12-21-academy' in k for k in version), f'{version} {first} {second} {offline}')
         ctx.close()
     finally:
         hub_probe.unlink(missing_ok=True); aca_probe.unlink(missing_ok=True)

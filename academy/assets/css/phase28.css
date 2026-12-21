@@ -1,0 +1,81 @@
+/* Phase 28 — visual polish: hero band with real screens, instructor section, one consistent icon set (Lucide, ISC). */
+
+/* ---------- Home: navy hero band ---------- */
+.home-band { position: relative; border-radius: var(--r-lg); color: var(--on-navy); overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(198, 161, 91, .16), transparent 60%),
+    radial-gradient(50rem 30rem at 0% 110%, rgba(80, 120, 190, .18), transparent 60%),
+    linear-gradient(160deg, #0B1E3D 0%, #102A52 55%, #0B1E3D 100%); }
+.home-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: linear-gradient(180deg, #000 30%, transparent 100%); }
+.home-band::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.band-inner { position: relative; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem);
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.band-text .eyebrow { color: var(--gold); display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 600; letter-spacing: .02em; }
+.band-text h1 { color: #fff; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.25; margin: var(--s-3) 0 var(--s-4); }
+.band-text h1 em { font-style: normal; color: var(--gold); }
+.band-text .lede { color: var(--on-navy-soft); font-size: var(--fs-lg); max-inline-size: 34rem; }
+.band-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-block: var(--s-5) var(--s-5); }
+.band-cta .btn { min-block-size: 3rem; padding-inline: var(--s-5); font-weight: 700; display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; }
+.btn-gold { background: var(--gold); color: var(--navy); border: 1px solid var(--gold); border-radius: var(--r-md); }
+.btn-gold:hover { background: #D4B272; }
+.btn-ghost-light { background: rgba(255, 255, 255, .04); color: #fff; border: 1px solid rgba(255, 255, 255, .45); border-radius: var(--r-md); }
+.btn-ghost-light:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
+.band-cta .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.hero-stats { list-style: none; margin: 0; padding: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); border-block-start: 1px solid rgba(255, 255, 255, .14); }
+.hero-stats li { display: grid; gap: 2px; }
+.hero-stats strong { font-family: var(--font-latin-display, Georgia, serif); font-size: 1.6rem; color: #fff; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero-stats span { color: var(--on-navy-soft); font-size: var(--fs-sm); }
+
+/* Real screens of the academy, stacked like printed pages on a desk. */
+.hero-screens { position: relative; margin: 0; min-block-size: clamp(18rem, 32vw, 26rem); }
+.hero-screens .scr { position: absolute; display: block; border-radius: 12px; background: #fff; border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55), 0 10px 20px -10px rgba(0, 0, 0, .35); block-size: auto; }
+.hero-screens .scr-back { inline-size: 92%; inset-block-start: 0; inset-inline-start: 8%; opacity: .97; }
+.hero-screens .scr-fig { inline-size: 52%; inset-block-end: 2%; inset-inline-start: 0; }
+.hero-screens .scr-front { inline-size: 50%; inset-block-end: -6%; inset-inline-end: 0; }
+.hero-screens figcaption { position: absolute; inset-block-start: -2rem; inset-inline-end: 0; display: inline-flex; align-items: center; gap: var(--s-1);
+  color: var(--on-navy-soft); font-size: var(--fs-xs, .8rem); }
+.hero-screens figcaption .ico { inline-size: 1em; block-size: 1em; color: var(--gold); }
+
+@media (max-width: 960px) {
+  .band-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-screens { min-block-size: 0; aspect-ratio: 16 / 11; max-inline-size: 36rem; margin-block-start: var(--s-4); }
+}
+@media (max-width: 600px) {
+  .band-inner { padding-inline: var(--s-4); }
+  .band-text .lede { font-size: var(--fs-md); }
+  .band-cta .btn { flex: 1 1 100%; justify-content: center; }
+  .hero-stats { gap: var(--s-2) var(--s-5); }
+  .hero-stats strong { font-size: 1.3rem; }
+  .hero-screens .scr-fig { display: none; }
+  .hero-screens .scr-back { inline-size: 100%; inset-inline-start: 0; }
+  .hero-screens .scr-front { inline-size: 62%; }
+}
+
+/* the goal question now sits under the band */
+.home-band + .home-hero { padding-block-start: var(--s-6); }
+.home-hero h2 { margin-block-end: var(--s-2); font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+/* ---------- Home: meet the instructor ---------- */
+.meet { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-block-start: 4px solid var(--gold); border-radius: var(--r-lg, 16px);
+  padding: clamp(1.5rem, 4vw, 2.5rem); }
+.meet-photo { inline-size: clamp(9rem, 16vw, 13rem); block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--gold), 0 16px 32px -16px rgba(11, 30, 61, .45); }
+.meet-body .eyebrow { color: var(--accent-ink); margin: 0; }
+.meet-body h2 { margin: var(--s-1) 0 var(--s-1); }
+.meet-role { color: var(--accent-ink); font-weight: 600; margin-block-start: 0; }
+.meet-facts { list-style: none; padding: 0; margin: var(--s-4) 0 var(--s-5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+.meet-facts li { display: grid; gap: 2px; padding: var(--s-3); background: var(--surface-2); border-radius: var(--r-md); }
+.meet-facts strong { font-family: var(--font-latin-display, Georgia, serif); font-size: 1.5rem; color: var(--ink); line-height: 1.1; }
+.meet-facts span { font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.45; }
+.meet .btn { display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; }
+@media (max-width: 800px) {
+  .meet { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+  .meet-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: start; inline-size: 100%; }
+}
+
+/* ---------- Icons: Lucide draws on a 24 grid with 2px strokes; 1.75 reads cleaner at our sizes ---------- */
+.ico { flex: none; }

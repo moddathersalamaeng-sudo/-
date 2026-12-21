@@ -11,8 +11,8 @@ import { academyTileArt, courseCover, familyOf } from '../ui/art.js';
 import { loadLight } from '../data/learner-state.js';
 import { ACADEMIES, GOALS, goalAcademy, academyOfCourse, cardProgress, continueList, academyByKey } from '../domain/academies.mjs';
 import { L, linkBtn, minutes, hours } from '../ui/academy.js';
-import { academyEmblem } from '../ui/emblem.js';
 import { readinessBand } from '../ui/readiness.js';
+import { arabicCountLabel } from '../core/i18n.js';
 
 const GOAL_ICON = { standard: 'shield', certification: 'award', improve: 'trend', team: 'users' };
 const lessonKey = (c, l) => (l.id.startsWith(c.id + '-') ? l.id.slice(c.id.length + 1) : l.id);
@@ -40,19 +40,58 @@ export function homeView(ctx) {
   const { t, i18n } = ctx;
   const data = loadLight(ctx);
 
+  /* Phase 28: a navy hero band — the promise, two ways in, the real size of the academy, and real screens of it
+     (captured from the academy itself, not stock art). The goal cards follow it, under the same question as before. */
+  const lang = ctx.i18n.locale === 'en' ? 'en' : 'ar';
+  const countLabel = (n, key) => (lang === 'ar' ? arabicCountLabel(n, t(key)) : t(key));
+  const stats = dataRegion({ t, load: () => data, render: ({ content }) => {
+    const cs = content.courses || [];
+    const lessons = cs.reduce((a, c) => a + (c.modules || []).reduce((b, m) => b + (m.lessons || []).length, 0), 0);
+    return h('ul', { class: 'hero-stats', dataset: { stats: 'academy' } },
+      [[cs.length, 'p28.stat.courses'], [lessons, 'p28.stat.lessons'], [4, 'p28.stat.academies']].map(([n, k]) =>
+        h('li', null, h('strong', null, i18n.number(n)), h('span', null, countLabel(n, k)))),
+      h('li', null, h('strong', null, t('p28.stat.langsN')), h('span', null, t('p28.stat.langs'))));
+  } });
+  const screens = h('figure', { class: 'hero-screens', 'aria-label': t('p28.screens.alt') },
+    h('img', { class: 'scr scr-back', src: `./assets/img/screens/hero-${lang}.webp`, alt: '', width: 1200, height: lang === 'ar' ? 539 : 526, loading: 'eager', decoding: 'async' }),
+    h('img', { class: 'scr scr-fig', src: `./assets/img/screens/fig-${lang}.webp`, alt: '', width: 760, height: 537, decoding: 'async' }),
+    h('img', { class: 'scr scr-front', src: `./assets/img/screens/kc-${lang}.webp`, alt: '', width: 760, height: 720, decoding: 'async' }),
+    h('figcaption', null, icon('eye'), ' ', t('p28.screens.note')));
+  const band = h('section', { class: 'home-band', 'aria-labelledby': 'band-h' },
+    h('div', { class: 'band-inner' },
+      h('div', { class: 'band-text' },
+        h('p', { class: 'eyebrow' }, icon('award'), ' ', t('app.name')),
+        h('h1', { id: 'band-h' }, t('p28.hero.title1'), ' ', h('em', null, t('p28.hero.title2'))),
+        h('p', { class: 'lede' }, t('p28.hero.lede')),
+        h('div', { class: 'band-cta' },
+          h('a', { class: 'btn btn-gold', href: '#/assessments', dataset: { action: 'hero-readiness' } }, icon('gauge'), ' ', t('p28.hero.cta1')),
+          h('a', { class: 'btn btn-ghost-light', href: '#/academy/courses' }, icon('book'), ' ', t('p28.hero.cta2'))),
+        stats),
+      screens));
+
   const goals = h('section', { class: 'home-hero', 'aria-labelledby': 'goal-h' },
     h('div', { class: 'hero-top' },
       h('div', null,
-        h('p', { class: 'eyebrow' }, t('app.name')),
-        h('h1', { id: 'goal-h' }, t('x10a.home.question')),
-        h('p', { class: 'lede' }, t('x10a.home.lede'))),
-      academyEmblem({ motto: t('app.motto'), size: 150, cls: 'hero-emblem', label: t('x10a.emblem') })),
+        h('h2', { id: 'goal-h' }, t('x10a.home.question')),
+        h('p', { class: 'lede' }, t('x10a.home.lede')))),
     dataRegion({ t, load: () => data, render: ({ learner }) => h('ul', { class: 'goal-cards' }, GOALS.map(g => h('li', null,
       h('a', { class: 'goal-card', href: goalHref(g, learner.profile), dataset: { goal: g } },
         h('span', { class: 'gi' }, icon(GOAL_ICON[g])),
         h('strong', null, t('x10a.goal.' + g + '.t')),
         h('span', null, t('x10a.goal.' + g + '.d')),
         h('span', { class: 'go' }, t(learner.profile?.target_role ? 'x10a.goal.open' : 'x10a.goal.start'), ' ', icon('chevron')))))) }));
+
+  /* Phase 28: who teaches here — a named person with a face and a record is what makes a training site credible. */
+  const coach = h('section', { class: 'section meet', 'aria-labelledby': 'meet-h', dataset: { meet: 'instructor' } },
+    h('img', { class: 'meet-photo', src: './assets/img/instructor.webp', alt: t('p28.coach.photoAlt'), width: 320, height: 320, loading: 'lazy', decoding: 'async' }),
+    h('div', { class: 'meet-body' },
+      h('p', { class: 'eyebrow' }, t('p28.coach.eyebrow')),
+      h('h2', { id: 'meet-h' }, t('p28.coach.name')),
+      h('p', { class: 'meet-role' }, t('p28.coach.role')),
+      h('p', null, t('p28.coach.bio')),
+      h('ul', { class: 'meet-facts' }, ['years', 'iso', 'orgs', 'people'].map(k =>
+        h('li', null, h('strong', { dir: 'ltr' }, t('p28.coach.n.' + k)), h('span', null, t('p28.coach.f.' + k))))),
+      h('a', { class: 'btn btn-secondary', href: '../#request' }, icon('handshake'), ' ', t('p28.coach.cta'))));
 
   const cont = dataRegion({ t, load: () => data, render: ({ content, learner }) => {
     const xs = continueList(content.courses, learner.progress).slice(0, 3);
@@ -96,7 +135,7 @@ export function homeView(ctx) {
     })) }));
 
   /* Phase 12B (L-B5): the readiness band — its own region, so the rest of the page never waits for the assessment list. */
-  const band = dataRegion({ t, load: async () => { const d = await data; const assessments = await ctx.repos.assessments.listVisible(ctx.session.roles).catch(() => []); return { ...d, assessments }; },
+  const readiness = dataRegion({ t, load: async () => { const d = await data; const assessments = await ctx.repos.assessments.listVisible(ctx.session.roles).catch(() => []); return { ...d, assessments }; },
     render: ({ content, assessments }) => readinessBand(ctx, { courses: content.courses, assessments }, null) || h('span', { hidden: true }) });
-  return h('div', { class: 'home' }, goals, cont, how, band, academies, featured);
+  return h('div', { class: 'home' }, band, goals, cont, how, readiness, academies, coach, featured);
 }

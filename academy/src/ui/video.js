@@ -113,7 +113,7 @@ export function lessonVideos(ctx, lessonId, { forLesson }) {
     host.dataset.lessonVideos = String(vs.length); host.hidden = false;
     host.replaceChildren(h('h2', { id: 'vd-lh' }, icon('play'), ' ', ctx.t(vs.length > 1 ? 'vd18.watch' : 'vd18.inLesson')),
       ...vs.slice(0, 2).map(v => VideoPlayer(ctx, v, { progress: progress.find(p => p.id === v.id) || null })),
-      vs.length > 2 ? h('ul', { class: 'vd-grid vd-more' }, ...vs.slice(2).map(v => VideoCard(ctx, v, { watched: progress.some(p => p.id === v.id && p.watched) }))) : null);
+      ...(vs.length > 2 ? [h('ul', { class: 'vd-grid vd-more' }, ...vs.slice(2).map(v => VideoCard(ctx, v, { watched: progress.some(p => p.id === v.id && p.watched) })))] : []));
   });
   return host;
 }
