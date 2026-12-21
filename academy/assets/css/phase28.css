@@ -115,15 +115,15 @@
 /* ---------- Academy pages: a real training photo in the hero ---------- */
 .iso-hero.has-photo .banner-icon { display: none; }
 .iso-hero > .hero-photo { margin: 0; max-inline-size: none; }
-.hero-photo img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
+.hero-photo img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 14px;
   border: 3px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px var(--gold), 0 24px 48px -20px rgba(0, 0, 0, .6); }
 .hero-photo figcaption { margin-block-start: var(--s-2); font-size: var(--fs-xs); color: var(--on-navy-soft); display: flex; gap: var(--s-1); align-items: center; }
 .hero-photo figcaption .ico { inline-size: 1em; block-size: 1em; color: var(--gold); flex: none; }
 @media (min-width: 64rem) {
-  .iso-hero.has-photo > .hero-photo { position: absolute; inset-block-start: 50%; inset-inline-end: clamp(1.5rem, 3vw, 3rem); transform: translateY(-50%); inline-size: 27%; }
+  .iso-hero.has-photo > .hero-photo { position: absolute; inset-block-start: 50%; inset-inline-end: clamp(1.5rem, 3vw, 3rem); transform: translateY(-50%); inline-size: min(24%, 20rem); }
   .iso-hero.has-photo > :not(.banner-art):not(.hero-photo) { max-inline-size: 64%; }
 }
 @media (max-width: 63.99rem) {
   .iso-hero > .hero-photo { margin-block-end: var(--s-4); max-inline-size: 30rem; }
-  .hero-photo img { aspect-ratio: 16 / 9; }
+  .hero-photo img { aspect-ratio: 4 / 3; }
 }

@@ -42,7 +42,7 @@ export function academyLanding(ctx, o) {
   /* Phase 28: a real photograph from the owner's own training rooms sits where the banner's icon was. */
   const ph = ACADEMY_PHOTO[o.key];
   const photo = ph ? h('figure', { class: 'hero-photo', dataset: { photo: ph } },
-    h('img', { src: `./assets/img/photos/${ph}.webp`, alt: t('p28.photo.' + ph + '.alt'), width: 960, height: 720, decoding: 'async' }),
+    h('img', { src: `./assets/img/photos/${ph}.webp`, alt: t('p28.photo.' + ph + '.alt'), width: 720, height: 720, decoding: 'async' }),
     h('figcaption', null, icon('image'), ' ', t('p28.photo.' + ph + '.cap'))) : null;
   const hero = h('header', { class: ['iso-hero', ...(o.heroCls || [o.cls]), photo && 'has-photo'], dataset: { family: o.family, tpl: 'hero' } }, academyBanner(o.family, o.iconName, o.cls), photo,
     h('p', { class: 'eyebrow' }, icon(o.iconName), ' ', o.eyebrow), h('h1', null, o.title), h('p', null, o.lede),
